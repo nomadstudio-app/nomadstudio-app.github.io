@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · Nomad Studio</title>
+<meta name="description" content="Sign in to Nomad Studio, or create a free account.">
+<meta name="theme-color" content="#fbf8f3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght,SOFT@9..144,400;9..144,500;9..144,600,100&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+body{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.art{position:relative;background:linear-gradient(160deg,#e9dccb,#b8916b);overflow:hidden;min-height:100vh}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.18) saturate(.92)}
+.art p{position:absolute;left:36px;right:36px;bottom:32px;margin:0;color:#fff;font:400 clamp(22px,2.4vw,30px)/1.25 var(--serif);text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.art small{display:block;font:500 13px var(--sans);margin-top:8px;opacity:.9}
+main{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,6vw,80px);max-width:540px;width:100%;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}
+.top a.back{color:var(--muted);font-size:14px;text-decoration:none}.top a.back:hover{color:var(--walnut)}
+h1{font:400 40px/1.1 var(--serif);margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 24px}
+.seg{display:flex;background:var(--linen);border-radius:999px;padding:3px;margin-bottom:20px}
+.seg button{flex:1;border:0;background:transparent;border-radius:999px;padding:9px;cursor:pointer;color:var(--ink2);font:500 14px var(--sans)}
+.seg button.on{background:var(--card);color:var(--walnut);box-shadow:var(--sh)}
+label{display:block;font-size:13px;color:var(--ink2);margin:14px 0 6px}
+.pw{position:relative}.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--muted);cursor:pointer;font:500 13px var(--sans);padding:6px}
+form .btn.primary{width:100%;margin-top:22px;padding:13px}
+.msg{min-height:22px;margin-top:12px;font-size:14px}.msg.err{color:var(--danger)}.msg.ok{color:var(--moss)}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+.local{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0;font:14px var(--sans);margin-top:26px;align-self:flex-start}
+@media(max-width:860px){body{grid-template-columns:1fr}.art{display:none}}
+</style>
+</head>
+<body>
+<aside class="art" aria-hidden="true">
+ <img id="artImg" src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=70" alt="" onerror="this.remove()">
+ <p id="artLine">Plan the road, build the bed, and keep every trip in one place.<small id="artCap"></small></p>
+</aside>
+<main>
+ <div class="top"><a class="word" href="./">nomad</a><a class="back" href="./">Back to home</a></div>
+ <h1 id="title">Welcome back.</h1>
+ <p class="sub" id="sub">Sign in to open your trips on any computer.</p>
+ <div class="seg" role="tablist"><button type="button" class="on" data-mode="in" role="tab">Sign in</button><button type="button" data-mode="up" role="tab">Create account</button></div>
+ <form id="form" novalidate>
+  <div id="nameRow" hidden><label for="name">Your name</label><input class="field" id="name" autocomplete="name"></div>
+  <label for="email">Email</label><input class="field" id="email" type="email" autocomplete="email" required>
+  <label for="pass">Password</label><div class="pw"><input class="field" id="pass" type="password" autocomplete="current-password" minlength="8" required><button type="button" id="show">Show</button></div>
+  <div class="hint" id="pwHint" hidden>At least 8 characters. A short phrase is easier to remember and harder to guess.</div>
+  <button class="btn primary" id="submit" type="submit">Sign in</button>
+  <div class="msg" id="msg" aria-live="polite"></div>
+ </form>
+ <button type="button" class="local" id="local">Continue without an account (saves on this computer only)</button>
+</main>
+<script src="assets/cloud.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)},mode='in',APP='app/';
+function setMode(m){mode=m;document.querySelectorAll('.seg button').forEach(function(b){b.classList.toggle('on',b.dataset.mode===m);b.setAttribute('aria-selected',b.dataset.mode===m)});
+ $('nameRow').hidden=m!=='up';$('pwHint').hidden=m!=='up';
+ $('title').textContent=m==='up'?'Make yourself at home.':'Welcome back.';
+ $('sub').textContent=m==='up'?'Create a free account. Your trips and car designs follow you to any computer.':'Sign in to open your trips on any computer.';
+ $('submit').textContent=m==='up'?'Create account':'Sign in';$('pass').autocomplete=m==='up'?'new-password':'current-password';msg('');
+ try{history.replaceState(null,'',m==='up'?'?mode=up':location.pathname)}catch(e){}}
+function msg(t,c){$('msg').textContent=t;$('msg').className='msg '+(c||'')}
+document.querySelector('.seg').addEventListener('click',function(e){var b=e.target.closest('[data-mode]');if(b)setMode(b.dataset.mode)});
+$('show').addEventListener('click',function(){var p=$('pass');p.type=p.type==='password'?'text':'password';this.textContent=p.type==='password'?'Show':'Hide'});
+$('local').addEventListener('click',function(){try{localStorage.setItem('ns-mode','local')}catch(e){}location.href=APP});
+if(/mode=up/.test(location.search))setMode('up');
+var sb=window.nomadClient();
+if(!sb){msg('Accounts can’t be reached right now. Check your internet connection, or continue without an account.','err')}
+else sb.auth.getSession().then(function(r){if(r.data&&r.data.session)location.replace(APP)});
+$('form').addEventListener('submit',async function(e){e.preventDefault();
+ if(!sb)return msg('Accounts can’t be reached right now. Check your internet connection.','err');
+ var email=$('email').value.trim().toLowerCase(),pw=$('pass').value,name=$('name').value.trim();
+ if(!/^\S+@\S+\.\S+$/.test(email))return msg('Enter a valid email address.','err');
+ if(pw.length<8)return msg('Use a password with at least 8 characters.','err');
+ $('submit').disabled=true;msg(mode==='up'?'Creating your account…':'Signing in…');
+ try{var r;
+  if(mode==='up'){r=await sb.auth.signUp({email:email,password:pw,options:{data:{display_name:name||email.split('@')[0]}}});
+   if(!r.error&&!r.data.session)r=await sb.auth.signInWithPassword({email:email,password:pw})}
+  else r=await sb.auth.signInWithPassword({email:email,password:pw});
+  if(r.error)throw r.error;
+  try{localStorage.removeItem('ns-mode')}catch(x){}
+  msg(mode==='up'?'Account created. Opening Nomad Studio…':'Signed in. Opening Nomad Studio…','ok');location.replace(APP)}
+ catch(x){var m=String(x.message||x);
+  msg(/invalid login/i.test(m)?'That email and password don’t match. Check them, or create an account.':/already registered|already been registered/i.test(m)?'That email already has an account. Sign in instead.':/confirm/i.test(m)?'This account still needs email confirmation.':/rate limit/i.test(m)?'Too many tries. Wait a minute and try again.':m,'err')}
+ finally{$('submit').disabled=false}});
+window.nomadImages('landing').then(function(list){if(list&&list[0]){var i=$('artImg');if(!i){i=document.createElement('img');document.querySelector('.art').prepend(i)}i.src=list[0].url;if(list[0].caption)$('artCap').textContent=list[0].caption}});
+})();
+</script>
+</body>
+</html>

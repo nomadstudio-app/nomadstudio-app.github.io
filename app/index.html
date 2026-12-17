@@ -1,0 +1,1204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nomad Studio · App</title>
+<link rel="preconnect" href="https://unpkg.com"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta name="app-version" content="3.2.0-nomadstudio-app"><meta name="theme-color" content="#fbf8f3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght,SOFT@9..144,400;9..144,500;9..144,600,100&display=swap"><style id="hearth-css">
+/* Nomad Studio v3 "Hearth": warm white, walnut and caramel. One stylesheet replaces every earlier theme layer. */
+:root{--paper:#fbf8f3;--card:#fff;--linen:#f4ede4;--line:#e8ded2;--line2:#d9cab9;--ink:#2a211b;--ink2:#4a3d33;--muted:#8a7a6c;--walnut:#6b4429;--walnut2:#57361f;--caramel:#b07a4f;--cream:#f8f1e7;--moss:#5f6f4a;--danger:#a8432f;
+--r:14px;--r-sm:9px;--sh:0 1px 2px rgba(60,40,20,.05),0 8px 24px rgba(60,40,20,.06);--sh2:0 2px 6px rgba(60,40,20,.08),0 18px 48px rgba(60,40,20,.12);
+--serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--dock:84px;color-scheme:light}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:var(--paper);color:var(--ink);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}a{color:var(--walnut)}
+:focus-visible{outline:2px solid var(--caramel);outline-offset:2px}
+.hidden{display:none!important}.snowfall,.drag-grip,.panel-resize-handle,#hubOpen,#carOpen,#mapSettingsBtn,#hubClose,#hubDone,#closeTrips,#closeFeatures,#closeMapSettings,.hub-nav-note{display:none!important}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:var(--line2);border-radius:9px;border:2px solid var(--paper)}::-webkit-scrollbar-track{background:transparent}
+/* ---------- base controls ---------- */
+.action,.primary,.danger,.success,.iconbtn,.tiny,.panel-close,.tab,.layer-wide,.layers-launch,.ns-btn{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:500;line-height:1.2;transition:background .15s,border-color .15s,color .15s}
+.action:hover,.iconbtn:hover,.tiny:hover,.panel-close:hover,.tab:hover,.layer-wide:hover,.layers-launch:hover,.ns-btn:hover{border-color:var(--line2);background:var(--cream)}
+.primary,.ns-primary{background:var(--walnut);border-color:var(--walnut);color:#fff}.primary:hover,.ns-primary:hover{background:var(--walnut2)!important;border-color:var(--walnut2)!important;color:#fff}
+.danger{color:var(--danger);border-color:#ecc9bf}.success{color:var(--moss)}
+.tiny,.iconbtn,.panel-close{padding:3px 9px;font-size:12px}.panel-close{width:28px;height:28px;padding:0;display:grid;place-items:center}
+.full{width:100%;margin-top:8px}button:disabled{opacity:.45;cursor:not-allowed}
+.field,textarea,.textarea,select.field,input[type=number],input[type=text],input[type=datetime-local]{width:100%;border:1px solid var(--line);background:var(--card);border-radius:var(--r-sm);padding:8px 11px;outline:none}
+.field:focus,textarea:focus{border-color:var(--caramel);box-shadow:0 0 0 3px rgba(176,122,79,.15)}textarea{min-height:76px;resize:vertical}
+input[type=range]{accent-color:var(--walnut)}input[type=checkbox]{accent-color:var(--walnut);width:16px;height:16px}
+.muted{color:var(--muted);font-size:13px}.eyebrow{color:var(--caramel);font-size:12px;font-weight:600;letter-spacing:.01em}.heading{font:500 19px/1.25 var(--serif);color:var(--ink)}
+.pill,.tag{display:inline-flex;align-items:center;gap:5px;border-radius:999px;background:var(--linen);color:var(--ink2);padding:3px 10px;font-size:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.section{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}.sectiontitle{font:600 15px var(--serif);margin-bottom:8px}
+.detailslabel{font-size:12px;color:var(--muted);margin:10px 0 4px}.notice{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 12px;font-size:13px;color:var(--ink2);margin:10px 0}
+.empty{display:flex;flex-direction:column;gap:3px;color:var(--muted);text-align:center;padding:22px 14px;border:1px dashed var(--line2);border-radius:var(--r);font-size:13px}.empty b{color:var(--ink2);font:500 15px var(--serif)}
+.glass,.panel,.frame{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+/* ---------- trip planner workspace ---------- */
+.app{position:fixed;inset:0 0 var(--dock) 0;display:grid;grid-template-rows:56px minmax(0,1fr);gap:10px;padding:10px 12px 0;background:var(--paper)}
+body:not([data-app=plan]) .app{visibility:hidden;pointer-events:none}
+.top{display:flex;align-items:center;gap:14px;padding:0 6px;background:transparent;border:0;box-shadow:none}
+.brand{display:flex;align-items:baseline;gap:6px;font:600 20px var(--serif);color:var(--walnut)}.brand .logo,.brand .pill{display:none}.brand-sub{color:var(--muted);font:400 14px var(--sans)}
+.trip-control{flex:1;min-width:0;display:flex;align-items:center;gap:8px}.trip-control .eyebrow{display:none}
+.tripname{border:0;background:transparent;font:500 18px var(--serif);color:var(--ink);padding:6px 8px;border-radius:8px;width:min(420px,100%)}.tripname:hover,.tripname:focus{background:var(--linen);outline:none}
+.topright{display:flex;align-items:center;gap:8px}.topright #saveState{background:transparent;color:var(--muted)}#tripPicker{width:170px!important;border-radius:999px!important;padding:6px 12px!important}
+.main{display:grid;grid-template-columns:62px 340px minmax(0,1fr) 300px;gap:10px;min-height:0;position:relative}
+.main.journey-closed{grid-template-columns:62px 0 minmax(0,1fr) 300px}.main.details-closed{grid-template-columns:62px 340px minmax(0,1fr) 0}.main.journey-closed.details-closed{grid-template-columns:62px 0 minmax(0,1fr) 0}
+.panel-collapsed{display:none!important}
+.panel{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;transform:none!important;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.sidehead{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:14px 14px 8px;cursor:default}.sidehead .eyebrow{display:none}.head-actions{display:flex;gap:6px;align-items:center}
+.tabs{display:flex;gap:4px;margin:0 14px 8px;background:var(--linen);border-radius:999px;padding:3px}.tab{flex:1;border:0;background:transparent;padding:6px}.tab.active{background:var(--card);box-shadow:var(--sh);color:var(--walnut)}
+.scroll,.rightcontent{overflow:auto;padding:4px 14px 16px;min-height:0;flex:1}
+.searchrow{display:flex;gap:6px;margin-bottom:8px}
+.stop{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:var(--r-sm);margin-bottom:6px;background:var(--card);cursor:pointer;transition:border-color .15s}
+.stop:hover{border-color:var(--line2)}.stop.selected{border-color:var(--caramel);background:var(--cream)}
+.num{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--walnut);color:#fff;font-size:12px;font-weight:600}
+.stopname{font-weight:600;font-size:13.5px}.stopmeta{font-size:12px;color:var(--muted)}.tinyactions{display:flex;gap:3px}
+.routeitem{padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm);margin-bottom:6px;background:var(--card)}
+.workspace-rail{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.rail-brand,.rail-status{display:none}.rail-spacer{flex:1}
+.rail-tab{width:50px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 0;border:0;background:transparent;border-radius:11px;cursor:pointer;color:var(--muted)}
+.rail-tab:hover{background:var(--linen);color:var(--ink2)}.rail-tab.active{background:var(--cream);color:var(--walnut)}.rail-icon{font-size:17px;line-height:1}.rail-label{font-size:10px}
+.mapwrap{position:relative;min-height:0;overflow:hidden;border-radius:var(--r);border:1px solid var(--line);box-shadow:var(--sh);padding:0!important}#map{position:absolute;inset:0;background:var(--linen)}
+.mapglass{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:10px;z-index:500;pointer-events:none}
+.mapchip,.maptools{pointer-events:auto;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:12px;padding:8px 12px;box-shadow:var(--sh)}.maptools{display:flex;gap:6px;padding:6px}
+.maptitle{font:500 14px var(--serif)}.maphint{font-size:12px;color:var(--muted)}
+.bottomstats{position:absolute;left:12px;bottom:12px;z-index:500;display:flex;gap:6px}
+.stat{background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:12px;padding:7px 12px;box-shadow:var(--sh)}.stat small{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.02em}.stat strong{font:500 16px var(--serif)}
+.overlayControl{position:absolute;right:12px;bottom:12px;z-index:600}.layers-launch{display:flex;gap:8px;align-items:center;box-shadow:var(--sh)}
+.layer-count{background:var(--walnut);color:#fff;border-radius:999px;padding:0 7px;font-size:11px}
+.layer-popover{display:none;position:absolute;right:0;bottom:46px;width:min(380px,80vw);background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh2);padding:12px}
+.overlayControl.open .layer-popover{display:block}.layer-popover-head{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}.layer-popover-head span{display:block;font-size:12px;color:var(--muted)}
+.layer-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.layer-wide{border-radius:var(--r-sm);text-align:left;font-size:12.5px;padding:8px 10px}.layer-wide.active{background:var(--cream);border-color:var(--caramel);color:var(--walnut)}
+.layers-footer{font-size:11.5px;color:var(--muted);margin-top:10px}
+.suggest-panel{position:absolute;left:12px;top:70px;z-index:550;width:min(330px,calc(100% - 24px));background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh2);padding:12px;display:none}
+.suggest-panel.open,.suggest-panel.visible,.suggest-panel.show{display:block}.suggest-actions{display:flex;gap:6px;margin:8px 0}
+.closure-toast{position:fixed;right:16px;bottom:calc(var(--dock) + 10px);z-index:2600;max-width:340px;display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--caramel);border-radius:var(--r-sm);box-shadow:var(--sh2);padding:12px 14px;font-size:13px}
+.leaflet-container{font-family:var(--sans)}.leaflet-popup-content-wrapper{border-radius:12px;box-shadow:var(--sh2)}.leaflet-popup-content{margin:12px 14px;font-size:13px}.leaflet-bar a{color:var(--ink2)}
+/* ---------- modals (still used by a few flows) ---------- */
+#featureModal,#mapSettingsModal,#tripModal{background:rgba(42,33,27,.28)!important;backdrop-filter:none!important}
+/* ---------- field kit as an app ---------- */
+#nomadHub{position:fixed;inset:0 0 var(--dock) 0;display:none;background:var(--paper);z-index:20;padding:18px 20px 0}
+body[data-app=kit] #nomadHub{display:block}
+.hub-window{height:100%;display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:0 20px;max-width:1280px;margin:0 auto}
+.hub-head{grid-column:1/3;padding:4px 0 16px}.hub-head .eyebrow{display:none}.hub-title{font:500 30px/1.15 var(--serif)}
+.hub-tabs{display:flex;flex-direction:column;gap:2px;overflow:auto}.nav-group summary{list-style:none;font-size:12px;color:var(--muted);padding:10px 10px 4px;cursor:pointer}.nav-group summary::-webkit-details-marker{display:none}
+.hub-tab{display:block;width:100%;text-align:left;border:0;background:transparent;padding:8px 12px;border-radius:10px;cursor:pointer;color:var(--ink2)}.hub-tab:hover{background:var(--linen)}.hub-tab.active{background:var(--cream);color:var(--walnut);font-weight:600}
+.hub-body{overflow:auto;min-height:0;padding-bottom:20px}.hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;align-items:start}
+.frame{padding:18px}.frame h3{font:500 18px var(--serif);margin:2px 0 8px}.frame h4{font:600 14px var(--sans);margin:14px 0 6px}
+.hub-foot{grid-column:1/3;padding:8px 0;font-size:12px;color:var(--muted)}
+.checklist{display:flex;flex-direction:column;gap:4px;margin:6px 0}.checkline,.checklist label{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:8px;font-size:13px;cursor:pointer}.checkline:hover,.checklist label:hover{background:var(--linen)}
+.spec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.spec-grid>div{background:var(--linen);border-radius:10px;padding:8px 10px}.spec-grid small{display:block;font-size:11px;color:var(--muted)}.spec-grid b{font:500 16px var(--serif)}
+.layer-row,.legend-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.layer-row small,.legend-row small{display:block;color:var(--muted);font-size:12px}
+.legend-row{justify-content:flex-start}.legend-dot{width:12px;height:12px;border-radius:50%;background:var(--caramel);flex:none}.legend-dot.free{background:var(--moss)}.legend-dot.scout{background:var(--walnut)}.legend-dot.service{background:#c9a173}
+.stack-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}.stack-item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 11px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:13px}
+.quick-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.clean-list{padding-left:18px;margin:6px 0}.clean-list li{margin:4px 0}.swatch-row{display:flex;gap:6px;margin:8px 0}.swatch-row>*{width:34px;height:34px;border-radius:9px;border:1px solid var(--line)}
+.feature{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.switch,.featureSwitch{accent-color:var(--walnut)}
+/* ---------- home hub ---------- */
+.ns-home{position:fixed;inset:0;overflow:auto;background:var(--paper);z-index:30;padding:26px clamp(18px,5vw,64px) 40px}
+body:not([data-app=home]) .ns-home{display:none}
+.ns-top{display:flex;align-items:center;gap:14px;max-width:1180px;margin:0 auto}.ns-word{font:600 22px var(--serif);color:var(--walnut)}.ns-date{color:var(--muted);font-size:13px;margin-right:auto}
+.ns-k{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 8px 7px 14px;color:var(--muted);cursor:pointer;min-width:220px;justify-content:space-between}kbd{font:500 11px var(--sans);background:var(--linen);border-radius:6px;padding:2px 6px;color:var(--ink2)}
+.ns-hero{max-width:1180px;margin:clamp(24px,6vh,64px) auto 30px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center}
+.ns-hero h1{font:400 clamp(38px,5.4vw,68px)/1.04 var(--serif);letter-spacing:-.02em;margin:0 0 16px;color:var(--ink);font-variation-settings:"SOFT" 100}
+.ns-hero p{font-size:16px;color:var(--ink2);max-width:46ch;margin:0 0 22px}.ns-cta{display:flex;gap:8px;flex-wrap:wrap}.ns-cta .ns-btn{padding:11px 20px;font-size:14.5px}
+.ns-photo{margin:0;aspect-ratio:4/3.2;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#e9dccb,#c7a27e);position:relative;box-shadow:var(--sh)}
+.ns-photo img{width:100%;height:100%;object-fit:cover;filter:sepia(.18) saturate(.92) brightness(1.02)}.ns-photo figcaption{position:absolute;left:14px;bottom:12px;color:#fff;font-size:12px;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.ns-stats{display:flex;gap:26px;margin:0 0 24px}.ns-stats div{display:flex;flex-direction:column}.ns-stats b{font:400 26px var(--serif)}.ns-stats span{font-size:12px;color:var(--muted)}
+.ns-label{max-width:1180px;margin:0 auto 12px;font:500 15px var(--serif);color:var(--ink2)}
+/* app tiles: full grid on home, a dock everywhere else */
+.ns-hub{position:fixed;z-index:3000;view-transition-name:ns-hub}
+.ns-home .ns-hub{position:static;transform:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1180px;margin:0 auto}
+.ns-tile{display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s,border-color .2s;min-height:150px;color:var(--ink)}
+.ns-tile:hover{transform:translateY(-2px);box-shadow:var(--sh2);border-color:var(--line2)}
+.ns-ico{width:42px;height:42px;border-radius:12px;background:var(--cream);display:grid;place-items:center;color:var(--walnut);flex:none}.ns-ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ns-name{font:500 17px var(--serif)}.ns-desc{font-size:12.5px;color:var(--muted);line-height:1.45}
+.ns-tile[data-go=home]{display:none}
+body:not([data-app=home]) .ns-hub{left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:2px;padding:6px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:999px;box-shadow:var(--sh2)}
+body:not([data-app=home]) .ns-tile{min-height:0;padding:0;border:0;box-shadow:none;background:transparent;border-radius:999px;flex-direction:row;align-items:center;gap:0;transform:none}
+body:not([data-app=home]) .ns-tile[data-go=home]{display:flex}
+body:not([data-app=home]) .ns-ico{width:44px;height:44px;border-radius:999px;background:transparent}
+body:not([data-app=home]) .ns-tile:hover .ns-ico{background:var(--linen)}
+body:not([data-app=home]) .ns-name{font:600 12.5px var(--sans);max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .25s,padding .25s;color:var(--walnut)}
+body:not([data-app=home]) .ns-tile.on{background:var(--cream)}body:not([data-app=home]) .ns-tile.on .ns-name{max-width:110px;padding-right:14px}
+body:not([data-app=home]) .ns-desc{display:none}
+.ns-dsep{width:1px;background:var(--line);margin:8px 4px;display:none}body:not([data-app=home]) .ns-dsep{display:block}
+/* ---------- simple app pages ---------- */
+.ns-page{position:fixed;inset:0 0 var(--dock) 0;overflow:auto;background:var(--paper);z-index:20;padding:26px clamp(18px,5vw,64px) 30px;display:none}
+body[data-app=trips] #ns-trips,body[data-app=settings] #ns-settings{display:block}
+.ns-page h2{font:400 clamp(30px,3.6vw,44px)/1.1 var(--serif);margin:0 0 6px;letter-spacing:-.01em}.ns-page>.ns-in{max-width:1080px;margin:0 auto}.ns-page .ns-sub{color:var(--muted);margin:0 0 24px}
+.ns-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;align-items:start}
+.ns-page .glass{background:var(--card)!important;max-height:none!important}.ns-page .modalGlass{width:auto!important;padding:18px!important;border-radius:var(--r)!important}.ns-page .modalGlass .eyebrow{display:none}
+.ns-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px}.ns-card h3{font:500 18px var(--serif);margin:0 0 6px}.ns-card p{color:var(--muted);font-size:13px;margin:0 0 12px}
+.ns-btnrow{display:flex;gap:8px;flex-wrap:wrap}.frame .eyebrow{display:none}.ns-keys kbd{justify-self:start;align-self:start}.mapglass{right:58px!important}.ns-photo:not(:has(img)) figcaption{display:none}.ns-keys{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px}
+/* ---------- command palette ---------- */
+.ns-pal{position:fixed;inset:0;z-index:4000;background:rgba(42,33,27,.25);display:none;align-items:flex-start;justify-content:center;padding-top:14vh}.ns-pal.open{display:flex}
+.ns-pal-box{width:min(560px,92vw);background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh2);overflow:hidden}
+.ns-pal-box input{width:100%;border:0;border-bottom:1px solid var(--line);padding:16px 18px;font-size:16px;outline:none}
+.ns-pal-list{max-height:50vh;overflow:auto;padding:6px}.ns-pal-list button{display:flex;justify-content:space-between;width:100%;border:0;background:transparent;text-align:left;padding:10px 12px;border-radius:10px;cursor:pointer}
+.ns-pal-list button span{color:var(--muted);font-size:12px}.ns-pal-list button.sel{background:var(--cream)}
+::view-transition-group(*){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}::view-transition-group(*){animation:none!important}}
+@media (max-width:1100px){.main{grid-template-columns:56px 300px minmax(0,1fr) 0}.main #detailsPanel{display:none}.ns-hero{grid-template-columns:1fr}.ns-photo{display:none}.ns-home .ns-hub{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.main{grid-template-columns:1fr;grid-template-rows:auto 1fr}.workspace-rail{flex-direction:row;overflow:auto}.main #journeyPanel{display:none}.hub-window{grid-template-columns:1fr}.hub-tabs{flex-direction:row;overflow:auto}.topright>*:not(#saveState):not(#exportMenuBtn){display:none}}
+</style>
+</head>
+<body>
+<div class="app winter-app"><div hidden class="snowfall" aria-hidden="true"></div>
+<header class="top glass">
+ <div class="brand"><div class="logo">❄</div><span>nomad</span><span class="brand-sub">studio</span><span class="pill" title="Himalayan Winter Edition">WINTER EDITION</span></div>
+ <div class="trip-control"><div class="eyebrow">CURRENT TRIP</div><input id="tripName" class="tripname" value="Untitled road trip" aria-label="Trip name"></div>
+ <div class="topright"><span class="pill" id="saveState" aria-live="polite">Saved locally</span><select id="tripPicker" class="field" style="width:145px;padding:7px" title="Switch saved trips" aria-label="Switch saved trips"></select><button class="action" id="exportMenuBtn" title="Export trip as CSV, GPX, JSON or print">Export</button><button class="action" id="saveFileBtn" title="Download a backup of your trips">Backup ↓</button><button class="action" id="openFileBtn" title="Restore a Roadtrip Studio backup">Restore ↑</button><input id="importFile" type="file" accept=".json,application/json" hidden><input id="mode" type="hidden" value="driving"><button class="action" id="carOpen" title="Interactive 3D Civic conversion studio">Car conversion 3D</button><button class="action" id="hubOpen">Field kit ↗</button><button class="action" id="mapSettingsBtn">Map settings</button><button class="primary" id="newTrip">＋ New trip</button></div>
+</header>
+<main class="main" id="mainWorkspace">
+ <nav class="workspace-rail" aria-label="Workspace tabs">
+  <div class="rail-brand" aria-hidden="true">❄</div>
+  <button class="rail-tab" id="railPlan" type="button" data-worktab="plan" title="Main Route"><span class="rail-icon">⌖</span><span class="rail-label">Route</span></button>
+  <button class="rail-tab" id="railFind" type="button" data-worktab="find" title="Find places"><span class="rail-icon">⌕</span><span class="rail-label">Discover</span></button>
+  <button class="rail-tab" id="railBudget" type="button" data-worktab="budget" title="Trip costs"><span class="rail-icon">＄</span><span class="rail-label">Costs</span></button>
+  <button class="rail-tab active" id="railJourney" type="button" aria-label="Journey panel" aria-controls="journeyPanel" aria-pressed="true"><span class="rail-icon">⌁</span><span class="rail-label">Journey</span></button>
+  <button class="rail-tab active" id="railDetails" type="button" aria-label="Trip details panel" aria-controls="detailsPanel" aria-pressed="true"><span class="rail-icon">◈</span><span class="rail-label">Details</span></button>
+  <button class="rail-tab" id="railLayers" type="button" aria-label="Map layers" aria-controls="layerPopover" aria-pressed="false"><span class="rail-icon">▤</span><span class="rail-label">Layers</span></button>
+  <div class="rail-spacer"></div>
+  <button class="rail-tab" id="railFieldKit" type="button" aria-label="Open field kit"><span class="rail-icon">✧</span><span class="rail-label">Field kit</span></button>
+  <div class="rail-status"><i></i><span>LOCAL</span></div>
+ </nav>
+ <section class="panel glass leftpanel" id="journeyPanel">
+  <div class="sidehead"><div><div class="eyebrow">Your journey / 01</div><div class="heading" id="stopCount">Stops</div></div><div class="head-actions"><button class="action" id="addBlank">＋ Add stop</button><button class="panel-close" id="closeJourney" aria-label="Close journey panel" title="Close panel">×</button></div></div>
+  <div class="tabs"><button class="tab active" data-tab="plan">Plan</button><button class="tab" data-tab="find">Find</button><button class="tab" data-tab="budget">Budget</button></div>
+  <div class="scroll" id="planPane">
+   <div class="searchrow"><input class="field" id="placeSearch" placeholder="Search a city or address…"><button class="primary" id="searchBtn">Go</button></div>
+   <div class="muted" style="margin:0 0 10px">Add a destination from search, or click anywhere on the map.</div>
+   <div id="stopList"></div>
+   <div class="section"><div class="sectiontitle">Trip timeline</div><div id="timeline" class="muted">Add stops to build your itinerary.</div></div>
+  </div>
+  <div class="scroll hidden" id="findPane">
+   <div class="sectiontitle">Explore around the map</div><div class="muted" style="margin-bottom:10px">Search nearby OpenStreetMap places in the visible map area.</div>
+   <select class="field" id="findType"><option value="restaurant">Restaurants & cafés</option><option value="fuel">Fuel stations</option><option value="hotel">Hotels & lodging</option><option value="tourism">Attractions</option><option value="charging_station">EV chargers</option><option value="camp_site">Campgrounds</option><option value="supermarket">Grocery stores</option><option value="park">Parks & green spaces</option><option value="toilets">Public restrooms</option><option value="drinking_water">Drinking water</option><option value="rest_area">Rest areas</option><option value="custom">Custom OSM tag…</option></select><input id="customFindTag" class="field hidden" placeholder="OSM key=value (e.g. shop=bakery)" style="margin-top:8px">
+   <button class="primary full" id="findBtn" style="margin:9px 0">Find places in map view</button><div id="findResults"></div>
+   <div class="muted">Uses the public Overpass API. Availability and response speed vary.</div>
+  </div>
+  <div class="scroll hidden" id="budgetPane">
+   <div class="sectiontitle">Trip costs</div><div class="muted">A simple estimate based on routed mileage and stop expenses.</div>
+   <div class="detailslabel">Vehicle fuel economy (MPG)</div><input class="field" id="mpg" type="number" min="1" value="28">
+   <div class="detailslabel">Fuel price per gallon ($)</div><input class="field" id="fuelPrice" type="number" min="0" step=".01" value="3.50">
+   <div class="detailslabel">Other trip expenses ($)</div><input class="field" id="otherCost" type="number" min="0" step=".01" value="0">
+   <div class="section"><div class="row"><span>Estimated fuel</span><strong id="fuelCost">$0.00</strong></div><div class="row"><span>Stop expenses</span><strong id="stopCosts">$0.00</strong></div><div class="row"><span>Other expenses</span><strong id="otherCosts">$0.00</strong></div><div class="row" style="font-size:16px"><strong>Estimated total</strong><strong id="totalCost">$0.00</strong></div></div>
+  </div>
+ </section>
+ <section class="mapwrap glass">
+  <div id="map"></div>
+  <div class="mapglass"><div class="mapchip"><div class="maptitle">Your route</div><div class="maphint">Double-click the map to add a stop</div></div><div class="maptools"><button id="fitMap">Fit route</button><button id="mapAdd">＋ Stop</button></div></div>
+  <div class="suggest-panel" id="suggestPanel" aria-live="polite"><div class="row"><b>Suggested public-land sleep route</b><button class="tiny" id="hideSuggestPanel" aria-label="Hide suggestion details">×</button></div><div class="muted" id="suggestStatus">Turn on the layer to find candidate overnight areas on BLM or Forest Service-owned land.</div><div class="muted" id="suggestStats"></div><div class="suggest-actions"><button class="action" id="confirmSuggested">Use in this plan</button><button class="primary" id="saveSuggestedPlan">Save as new plan</button></div><input class="field" id="suggestPlanName" placeholder="Name the new plan" value="Public lands route" aria-label="New suggested plan name"><div class="muted">Land points are candidate sleeping areas, not established campsites. Verify road access, camping permission, fire rules and closures before staying.</div></div>
+  <div class="bottomstats"><div class="stat"><small>ROUTE DISTANCE</small><strong id="distanceStat">—</strong></div><div class="stat"><small>DRIVE TIME</small><strong id="timeStat">—</strong></div><div class="stat"><small>TRIP STOPS</small><strong id="mapStops">0</strong></div></div>
+ <div class="overlayControl" id="layerDock">
+  <button id="layersToggle" class="layers-launch" type="button" aria-expanded="false" aria-controls="layerPopover"><span>Map layers</span><span class="layer-count" id="activeLayerCount">0</span><span aria-hidden="true">⌃</span></button>
+  <div class="layer-popover" id="layerPopover" role="region" aria-label="Map layers">
+   <div class="layer-popover-head"><div><b>Choose what appears on the map</b><span>Toggle each layer</span></div><button class="panel-close" id="closeLayers" aria-label="Close map layers">×</button></div>
+   <div class="layer-grid">
+    <button id="toggleUSFS" type="button">National Forest boundaries</button>
+    <button id="toggleBLM" type="button">BLM land boundaries</button>
+    <button id="toggleMVUM" type="button">USFS motor vehicle routes</button>
+    <button id="toggleFreeCamp" type="button">Free campgrounds</button>
+    <button id="toggleFreeCandidate" type="button">Dispersed camping leads</button>
+    <button id="toggleFreeStops" type="button">Free rest / parking leads</button>
+    <button id="toggleFreeServices" type="button">Water & restroom leads</button>
+    <button id="toggleSavedCamps" type="button">Saved Camp Scout sites</button>
+    <button id="toggleSuggestedRoute" class="layer-wide" type="button">Suggested public-land sleep route</button>
+    <button id="campInfo" class="layer-wide" type="button">Camping rules & data notes</button>
+   </div>
+   <div class="layers-footer">Mapped leads are not legal permission. Confirm the land manager, road designation, local orders and current closures.</div>
+  </div>
+ </div>
+ </section>
+ <aside class="panel glass rightpanel" id="detailsPanel">
+  <div class="sidehead"><div><div class="eyebrow">Trip systems / 02</div><div class="heading">Details & controls</div></div><div class="head-actions"><button class="iconbtn" id="resetSettings" title="Reset settings">↺</button><button class="panel-close" id="closeDetails" aria-label="Close details panel" title="Close panel">×</button></div></div>
+  <div class="rightcontent">
+   <div id="selectedDetails"><div class="empty"><b>Select a stop</b>Choose a stop on the list or map to edit its details.</div></div>
+   <div class="section"><div class="sectiontitle">Scheduling</div>
+    <div class="row"><span>Daily driving limit</span><strong><span id="limitVal">8</span> h</strong></div><input id="dailyLimit" type="range" min="2" max="14" value="8" style="width:100%;accent-color:var(--walnut)">
+    <div class="row"><span>My speed</span><strong><span id="speedVal">100</span>%</strong></div><input id="speed" type="range" min="60" max="140" value="100" style="width:100%;accent-color:var(--walnut)">
+    <div class="muted">Daily limit warnings are estimates; the app does not automatically select overnight lodging.</div>
+   </div>
+   <div class="section"><div class="sectiontitle">Route options</div><div class="row"><span>Routing mode</span><strong>Driving</strong></div><div class="row"><span>Non-stop travel</span><input id="nonstop" class="switch" type="checkbox"></div><button class="action full" id="recalc">Recalculate route</button><div id="routeNotice" class="muted" style="margin-top:8px">Driving routes use OSRM. Map tiles use your selected provider.</div></div>
+   <div class="section"><div class="sectiontitle">Features</div><div class="muted">Turn modules on or off. Your choices are saved on this device.</div><div id="miniFeatures"></div><button class="action full" id="openFeatures" style="margin-top:9px">Manage all features →</button></div>
+  </div>
+ </aside>
+</main>
+</div>
+<div id="featureModal" style="position:fixed;inset:0;z-index:1000;background:#17272466;backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px">
+ <div class="glass" style="width:min(680px,100%);max-height:85vh;border-radius:24px;overflow:auto;padding:20px;background:#f5faf7ed">
+  <div class="row"><div><div class="eyebrow">Customize your workspace</div><div class="heading">Feature manager</div></div><button class="iconbtn" id="closeFeatures">✕</button></div>
+  <p class="muted">Disable anything you don't want in your version. Some integrations need a backend or API key.</p>
+  <div id="allFeatures"></div>
+  <div class="row" style="margin-top:14px"><button class="action" id="resetFeatures">Restore defaults</button><button class="primary" id="doneFeatures">Done</button></div>
+ </div>
+</div>
+
+<div id="mapSettingsModal" style="position:fixed;inset:0;z-index:1200;background:#0009;backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:16px"><div class="glass modalGlass" style="width:min(460px,100%);border-radius:22px;padding:22px"><div class="row"><div><div class="eyebrow">MAP PROVIDER</div><div class="heading">Map settings</div></div><button class="iconbtn" id="closeMapSettings">✕</button></div><p class="muted">Add a MapTiler key for an alternate basemap. Without a key, the app uses a light CARTO basemap. Map, route, geocoding and weather requests send the relevant map area or stop coordinates to those services.</p><div class="detailslabel">MapTiler API key</div><input class="field" id="mapKeyInput" placeholder="Paste your MapTiler key"><div class="muted">Create a key at <a href="https://cloud.maptiler.com/account/keys/" target="_blank" rel="noopener">MapTiler Cloud</a>. Usage limits and terms depend on your plan. The public geocoding service is throttled and cached; do not use it for bulk searches.</div><div class="row" style="margin-top:16px"><button class="action" id="useFallback">Use fallback map</button><button class="primary" id="saveMapKey">Save map settings</button></div></div></div>
+<div id="tripModal" style="position:fixed;inset:0;z-index:1200;background:#0009;backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:16px"><div class="glass modalGlass" style="width:min(520px,100%);border-radius:22px;padding:22px"><div class="row"><div><div class="eyebrow">YOUR TRIPS</div><div class="heading">Saved road trips</div></div><button class="iconbtn" id="closeTrips">✕</button></div><div id="tripListManager"></div><button class="primary full" id="newTripFromModal">＋ Create another trip</button></div></div>
+
+<div id="nomadHub" class="hub-backdrop" aria-hidden="true">
+ <section class="hub-window" role="dialog" aria-modal="true" aria-labelledby="hubTitle">
+  <header class="hub-head"><div><div class="eyebrow">ROADTRIP STUDIO / FIELD KIT</div><div class="hub-title" id="hubTitle">Field kit</div><div class="muted">One calm place to manage the practical parts of the trip.</div></div><button class="hub-close" id="hubClose" aria-label="Close">×</button></header>
+  <nav class="hub-tabs" aria-label="Field kit sections">
+   <div class="hub-nav-note">FIELD KIT INDEX</div>
+   <details class="nav-group" open><summary>Explore & camp</summary><button class="hub-tab active" data-hub="scout">Camp Scout</button><button class="hub-tab" data-hub="free">Completely free options</button></details>
+   <details class="nav-group" open><summary>Your Civic</summary><button class="hub-tab" data-hub="sleep">Sleep setup & layout</button><button class="hub-tab" data-hub="cozy">Cozy car details</button></details>
+   <details class="nav-group" open><summary>On the road</summary><button class="hub-tab" data-hub="safety">Safety & check-ins</button><button class="hub-tab" data-hub="living">Daily living</button></details>
+   <details class="nav-group" open><summary>Conditions</summary><button class="hub-tab" data-hub="conditions">Weather & closures</button></details>
+  </nav>
+  <div class="hub-body">
+   <section class="hub-pane" id="hub-scout"><div class="hub-grid">
+    <article class="frame"><div class="eyebrow">SITE INTELLIGENCE</div><h3>Camp Scout</h3><p class="muted">Save a campsite or candidate, then score the things that matter before you commit.</p><div class="detailslabel">Site name</div><input class="field" id="campName" placeholder="e.g. Forest road pull-off"><div class="detailslabel">Land manager / area</div><input class="field" id="campManager" placeholder="BLM field office, National Forest…"><div class="grid2"><div><div class="detailslabel">Camping permission</div><select class="field" id="campPermission"><option>Unverified</option><option>Confirmed allowed</option><option>Restricted / designated only</option><option>Closed / prohibited</option></select></div><div><div class="detailslabel">Road access</div><select class="field" id="campRoad"><option>Unknown</option><option>Paved</option><option>Gravel — sedan suitable</option><option>Dirt — check conditions</option><option>Rough / high clearance likely</option></select></div></div><div class="grid2"><div><div class="detailslabel">Privacy (1–5)</div><input class="field" type="number" min="1" max="5" id="campPrivacy" value="3"></div><div><div class="detailslabel">Cell service (1–5)</div><input class="field" type="number" min="1" max="5" id="campSignal" value="3"></div></div><div class="grid2"><div><div class="detailslabel">Safety (1–5)</div><input class="field" type="number" min="1" max="5" id="campSafety" value="3"></div><div><div class="detailslabel">Comfort (1–5)</div><input class="field" type="number" min="1" max="5" id="campComfort" value="3"></div><div><div class="detailslabel">Accessibility (1–5)</div><input class="field" type="number" min="1" max="5" id="campAccessScore" value="3"></div><div><div class="detailslabel">Overall (1–5)</div><input class="field" type="number" min="1" max="5" id="campOverall" value="3"></div></div><div class="grid2"><div><div class="detailslabel">Terrain</div><select class="field" id="campTerrain"><option>Unknown</option><option>Flat</option><option>Mostly level</option><option>Sloped</option><option>Uneven / rocky</option></select></div><div><div class="detailslabel">Facilities</div><input class="field" id="campFacilities" placeholder="Water, toilets, trash, none…"></div></div><div class="detailslabel">Notes / source / verification date</div><textarea class="field textarea" id="campNotes" placeholder="Official page checked, road condition, levelness, noise, shade…"></textarea><button class="primary full" id="saveCamp">Save site to this trip</button><div id="campSaved" class="stack-list"></div>
+    </article>
+    <article class="frame"><div class="eyebrow">HOW TO READ THE MAP</div><h3>Candidate ≠ permission</h3><p>Map markers are discovery leads, not legal campsite approvals. Public-land boundaries do not prove camping is allowed, and a flat pull-off is not automatically a campsite.</p><div class="legend-row"><span class="legend-dot free"></span><div><b>Free campground</b><small>OpenStreetMap lists a campground with fee=no.</small></div></div><div class="legend-row"><span class="legend-dot scout"></span><div><b>Dispersed candidate</b><small>Mapped camping-related feature; rules need local confirmation.</small></div></div><div class="legend-row"><span class="legend-dot service"></span><div><b>Free services</b><small>Mapped toilets, drinking water or rest areas; check access/hours.</small></div></div><div class="notice">Before staying: confirm the managing agency, local order, road designation, fire restrictions, stay limit and current closure status.</div><button class="action full" id="hubRefreshMap">Refresh markers in current map view</button>
+    </article></div></section>
+   <section class="hub-pane hidden" id="hub-free"><div class="hub-grid"><article class="frame"><div class="eyebrow">NO-FEE DISCOVERY</div><h3>Completely free options</h3><p class="muted">Toggle the map layers to find mapped no-fee campgrounds and useful no-fee services around the current map view.</p><div class="layer-row"><div><b>Free campgrounds</b><small>Mapped as fee=no. Not every free site is mapped.</small></div><input class="switch" id="freeCampSwitch" type="checkbox"></div><div class="layer-row"><div><b>Free dispersed-camping candidates</b><small>Camping-related OSM features; legality is not implied.</small></div><input class="switch" id="freeCandidateSwitch" type="checkbox"></div><div class="layer-row"><div><b>Free rest areas & parking leads</b><small>Mapped rest areas and parking; overnight parking rules vary.</small></div><input class="switch" id="freeStopSwitch" type="checkbox"></div><div class="layer-row"><div><b>Free water & public toilets</b><small>Mapped facilities; verify availability and opening hours.</small></div><input class="switch" id="freeServiceSwitch" type="checkbox"></div><div class="notice">“Free” means the map source labels it no-fee or it is a public facility lead. It does not mean unrestricted overnight use.</div><button class="primary full" id="freeSearch">Search free options in map view</button><div id="freeStatus" class="muted" aria-live="polite">No search run yet.</div></article><article class="frame"><h3>Free-first strategy</h3><ol class="clean-list"><li>Start with official BLM / Forest Service pages and maps.</li><li>Use free campground markers as leads, then verify fees and season.</li><li>Check free rest areas for posted overnight limits before stopping.</li><li>Keep a backup location before driving onto remote roads.</li><li>Do not treat free dispersed land as permission for long-term residence.</li></ol><p class="muted">BLM stay limits and local restrictions vary by field office. National Forest rules can also vary by district.</p></article></div></section>
+   <section class="hub-pane hidden" id="hub-sleep"><div class="hub-grid"><article class="frame"><div class="eyebrow">VEHICLE PROFILE</div><h3>2013 Honda Civic LX sedan</h3><p class="muted">Factory-published interior reference dimensions. These are passenger measurements, not a guaranteed flat sleeping-platform footprint.</p><div class="spec-grid"><div><small>Rear legroom</small><b>36.2 in</b></div><div><small>Rear shoulder room</small><b>53.3 in</b></div><div><small>Rear hip room</small><b>51.4 in</b></div><div><small>Rear headroom</small><b>37.1 in</b></div><div><small>Trunk volume</small><b>12.5 cu ft</b></div><div><small>Rear seat</small><b>60/40 fold-down</b></div></div><div class="notice">Measure your actual car before cutting wood: trim, wheel wells, seatbacks and front-seat position change usable dimensions.</div><h4>Record your measured sleep platform</h4><div class="grid2"><div><label class="detailslabel" for="sleepLength">Usable length (in)</label><input class="field" id="sleepLength" type="number" min="0" placeholder="Measure"></div><div><label class="detailslabel" for="sleepWidth">Narrowest width (in)</label><input class="field" id="sleepWidth" type="number" min="0" placeholder="Measure"></div><div><label class="detailslabel" for="sleepHeight">Platform height (in)</label><input class="field" id="sleepHeight" type="number" min="0" placeholder="Optional"></div><div><label class="detailslabel" for="sleepMattress">Mattress thickness (in)</label><input class="field" id="sleepMattress" type="number" min="0" placeholder="Optional"></div></div><button class="action full" id="saveSleep">Save measurements</button></article><article class="frame"><h3>Night setup checklist</h3><div id="sleepChecklist" class="checklist"></div><h3>Build notes</h3><p class="muted">Prioritize a level, secure, removable platform with rounded/sanded edges and no interference with seat belts, airbags, door operation or emergency exit. Keep heavy items low and restrained.</p><div class="notice">Never run a fuel-burning heater, stove, lantern or generator inside the vehicle—even with windows cracked. Carbon monoxide can be fatal. Use only appropriately rated battery-powered lighting and ventilation.</div></article></div></section>
+   <section class="hub-pane hidden" id="hub-safety"><div class="hub-grid"><article class="frame"><div class="eyebrow">CHECK-IN</div><h3>Trip safety card</h3><div class="detailslabel">Emergency contact</div><input class="field" id="safetyContact" placeholder="Name and phone"><div class="detailslabel">Expected check-in time</div><input class="field" id="safetyTime" type="datetime-local"><div class="detailslabel">Next destination / backup</div><input class="field" id="safetyDestination" placeholder="Next stop and alternate"><div class="detailslabel">Last known campsite / notes</div><textarea class="field textarea" id="safetyNotes" placeholder="Coordinates, road name, ranger office…"></textarea><button class="primary full" id="saveSafety">Save check-in details</button><button class="action full" id="copySafety" style="margin-top:8px">Copy check-in card</button></article><article class="frame"><h3>Vehicle emergency kit</h3><div id="safetyChecklist" class="checklist"></div><h3>2013 Civic maintenance check</h3><div id="maintenanceChecklist" class="checklist"></div><div class="notice">Remote areas can have limited signal and rough roads. Download offline maps, tell someone your route and return time, and turn back if road conditions exceed the Civic’s capability.</div></article></div></section>
+   <section class="hub-pane hidden" id="hub-living"><div class="hub-grid"><article class="frame"><h3>Daily living inventory</h3><div class="grid2"><div><label class="detailslabel" for="waterCapacity">Water on hand (gal)</label><input class="field" id="waterCapacity" type="number" min="0" step=".25"></div><div><label class="detailslabel" for="waterTarget">Daily target (gal)</label><input class="field" id="waterTarget" type="number" min="0" step=".25" placeholder="1.0"></div><div><label class="detailslabel" for="powerPercent">Power remaining (%)</label><input class="field" id="powerPercent" type="number" min="0" max="100"></div><div><label class="detailslabel" for="foodDays">Food reserve (days)</label><input class="field" id="foodDays" type="number" min="0"></div></div><button class="action full" id="saveLiving">Save supplies</button><div id="livingSummary" class="notice">Add your supplies to see a simple reserve summary.</div></article><article class="frame"><h3>Refill & reset checklist</h3><div id="livingChecklist" class="checklist"></div><h3>Useful nearby searches</h3><div class="quick-actions"><button class="action" data-find="drinking_water">Water</button><button class="action" data-find="toilets">Restrooms</button><button class="action" data-find="laundromat">Laundry</button><button class="action" data-find="fuel">Fuel</button><button class="action" data-find="supermarket">Groceries</button><button class="action" data-find="park">Parks</button></div></article></div></section>
+   <section class="hub-pane hidden" id="hub-conditions"><div class="hub-grid"><article class="frame"><div class="eyebrow">WEATHER / ACCESS</div><h3>Conditions checklist</h3><p class="muted">Live weather and agency closure feeds are not embedded in this offline HTML build. This panel keeps the checks visible and gives you a place to record verified conditions.</p><div id="conditionsChecklist" class="checklist"></div><h3>3-day stop forecast</h3><button class="action full" id="getWeather">Get forecast for selected / next stop</button><div id="weatherOutput" class="stack-list"><div class="muted">Choose a stop to load a forecast.</div></div><div class="detailslabel">Verified forecast / road / fire notes</div><textarea class="field textarea" id="conditionsNotes" placeholder="Overnight low, wind, precipitation, fire restrictions, road closure source + timestamp…"></textarea><button class="action full" id="saveConditions">Save conditions</button></article><article class="frame"><h3>Closure alerts near stops</h3><div id="closureSummary" class="notice">Closure scan checks map-reported construction and access restrictions near saved stops. It is not an official agency alert feed.</div><button class="primary full" id="runClosureScan">Check near my stops</button><div class="muted" id="closureUpdated">Not checked yet.</div><div id="closureResults"></div><div class="detailslabel">Official verification sources</div><div class="stack-list"><div class="stack-item"><b>U.S. Forest Service MVUM</b><div>Check the designated road and seasonal vehicle rules for the specific forest.</div><a href="https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_02/MapServer" target="_blank" rel="noopener">Open official MVUM map service ↗</a></div><div class="stack-item"><b>BLM geospatial & land status</b><div>National BLM map services and agency data links.</div><a href="https://www.blm.gov/services/geospatial" target="_blank" rel="noopener">Open BLM Geospatial Program ↗</a></div></div></article></div></section>
+   <section class="hub-pane hidden" id="hub-cozy"><div class="hub-grid"><article class="frame"><div class="eyebrow">CIVIC CABIN FEEL</div><h3>Cozy, removable car decor</h3><p class="muted">Warm, sage-and-natural textures that can be removed quickly and do not block visibility, controls or airbags.</p><div id="cozyChecklist" class="checklist"></div></article><article class="frame"><h3>Style direction</h3><div class="swatch-row"><span style="background:#879b79"></span><span style="background:#d9d1bd"></span><span style="background:#a77d5a"></span><span style="background:#f0eee6"></span><span style="background:#454c43"></span></div><ul class="clean-list"><li>Sage or olive seat-back organizer with soft pockets.</li><li>Oatmeal fleece throw and a washable cushion cover.</li><li>Warm, low-glare USB rechargeable LED puck or strip, secured away from driver sightlines.</li><li>Removable fabric window shades for parked use only; remove/adjust before driving.</li><li>Small soft storage cubes, felt tray liners and a washable mini rug for the parked sleep area.</li><li>Neutral curtains or privacy panels that do not interfere with airbags or safe visibility. A small photo card in a secured fabric pocket adds a personal touch without loose objects.</li><li>Battery-powered fan with a secure mount and clear ventilation path.</li></ul><div class="notice">No loose heavy decor on the dash, steering wheel, windshield, or airbag deployment zones. Secure every item before driving.</div></article></div></section>
+  </div>
+  <footer class="hub-foot"><span id="hubSaveState" class="muted">Saved on this device</span><button class="action" id="hubDone">Close workspace</button></footer>
+ </section>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/esri-leaflet@3.0.15/dist/esri-leaflet.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+// Local-first persistence with an in-memory fallback for privacy-restricted browser contexts.
+const memoryStore=new Map(),memorySessionStore=new Map();
+const makeMemoryStorage=store=>({getItem:k=>store.has(k)?store.get(k):null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k),clear:()=>store.clear(),key:i=>[...store.keys()][i]??null,get length(){return store.size}});
+let persistentStorageAvailable=true;
+function getSafeStorage(kind,fallback){
+ try{
+  const candidate=window[kind],probe='__roadtrip_storage_probe__';
+  candidate.setItem(probe,'1');candidate.removeItem(probe);
+  return candidate;
+ }catch(error){if(kind==='localStorage')persistentStorageAvailable=false;return makeMemoryStorage(fallback)}
+}
+const storage=getSafeStorage('localStorage',memoryStore);
+const sessionStore=getSafeStorage('sessionStorage',memorySessionStore);
+const makeId=()=>window.crypto&&typeof window.crypto.randomUUID==='function'?window.crypto.randomUUID():'rt-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10)+'-'+Math.random().toString(36).slice(2,8);
+const defaults={plan:true,map:true,schedule:true,routing:true,find:true,lodging:true,expenses:true,exports:true,featureFlags:true,weather:false,elevation:false,sun:false,sharing:false,offline:false,variants:false};
+const featureInfo=[
+['plan','Trip & stop planning','Add, edit, reorder and skip destinations','built'],['map','Interactive map','Map clicks, draggable pins and route display','built'],['schedule','Trip scheduling','Arrival estimates and daily driving limit','built'],['routing','Road routing','OSRM driving routes with a straight-line fallback','built'],['find','Find nearby places','Overpass search for food, fuel, lodging and sights','built'],['lodging','Nearby lodging discovery','Search hotels, motels, campsites and guesthouses in the map area','built'],['expenses','Trip expenses','Fuel and stop-cost estimates','built'],['exports','Import & export','GPX, CSV, JSON and print','built'],['featureFlags','Feature manager','Enable or disable app modules','built'],['weather','Weather forecasts','3-day Open-Meteo forecast for a selected stop','built'],['elevation','Elevation profile','Route elevation data','planned'],['sun','Sunrise & sunset','Sun position calculations','planned'],['sharing','Accounts & trip sharing','Cloud sync and collaboration','backend'],['offline','Offline maps','Downloadable map and route data','backend'],['variants','Trip variants','Compare alternate itineraries','planned']
+];
+let features={...defaults},stops=[],selected=null,routeLines=[],routeMiles=0,routeMinutes=0,markers=[],saveTimer,routeRequestId=0;
+let trips=[],currentTripId=null,usfsLayer=null,blmLayer=null,mvumLayer=null;
+const usfsUrl='https://apps.fs.usda.gov/fsgisx05/rest/services/wo_nfs_gtac/EDW_ForestSystemBoundaries_01/MapServer';
+const blmUrl='https://gis.blm.gov/natl/rest/services/lands/BLM_Natl_SMA_Cached_BLM_Only/MapServer';
+const mvumUrl='https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_02/MapServer';
+let map=L.map('map',{zoomControl:false}).setView([39.5,-98.35],4);
+let baseLayer=null,mapKey=storage.getItem('roadtrip-maptiler-key')||'';
+function setBaseMap(){if(baseLayer)map.removeLayer(baseLayer);if(mapKey){baseLayer=L.tileLayer(`https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=${encodeURIComponent(mapKey)}`,{maxZoom:20,attribution:'© MapTiler © OpenStreetMap contributors',crossOrigin:true});}else{baseLayer=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:20,attribution:'© OpenStreetMap contributors © CARTO'});}baseLayer.addTo(map)}setBaseMap();
+L.control.zoom({position:'topright'}).addTo(map);
+let routeLayer=L.layerGroup().addTo(map),markerLayer=L.layerGroup().addTo(map);
+let suggestedRouteLayer=L.layerGroup(),suggestedRouteEnabled=false,suggestedRouteBusy=false,suggestedRoutePoints=[],suggestedRouteRequest=0,suggestedRouteFingerprint='',suggestedRouteTimer=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function currentSnapshot(){return {id:currentTripId||makeId(),tripName:$('tripName').value,stops:JSON.parse(JSON.stringify(stops)),features:{...features},settings:{mpg:$('mpg').value,fuelPrice:$('fuelPrice').value,otherCost:$('otherCost').value,dailyLimit:$('dailyLimit').value,speed:$('speed').value,mode:'driving',nonstop:$('nonstop').checked},hub:collectHubState(),updatedAt:new Date().toISOString()}}
+function save(){
+ clearTimeout(saveTimer);
+ let snap=currentSnapshot();
+ $('saveState').textContent='Saving…';
+ saveTimer=setTimeout(()=>{
+  const i=trips.findIndex(t=>t.id===snap.id);
+  if(i>=0)trips[i]=snap;else trips.unshift(snap);
+  currentTripId=snap.id;
+  try{storage.setItem('roadtrip-studio-trips-v1',JSON.stringify(trips));storage.setItem('roadtrip-studio-v2',JSON.stringify(snap));$('saveState').textContent=persistentStorageAvailable?'Saved on this device':'Session only · download a backup';}
+  catch(e){console.error('Local save failed',e);$('saveState').textContent='Storage unavailable · download backup';}
+  renderTripPicker();
+ },220);
+}
+function applySnapshot(d){if(typeof restoreHubState==='function')restoreHubState(d.hub||{});$('tripName').value=d.tripName||d.name||'Untitled road trip';currentTripId=d.id||makeId();stops=Array.isArray(d.stops)?d.stops:[];features={...defaults,...(d.features||{})};let s=d.settings||{};Object.keys(s).forEach(k=>{let el=$(k);if(el)el.type==='checkbox'?el.checked=!!s[k]:el.value=s[k]});selected=null;renderFeatures();applyFeatures();render();route()}
+function load(){try{trips=JSON.parse(storage.getItem('roadtrip-studio-trips-v1')||'[]');if(!Array.isArray(trips))trips=[];if(!trips.length){let old=JSON.parse(storage.getItem('roadtrip-studio-v2')||'null');if(old){old.id=makeId();trips=[old]}}if(trips.length){let d=trips[0];applySnapshot(d)}else{currentTripId=makeId();renderTripPicker()}}catch(e){console.warn(e)}}
+function renderTripPicker(){let el=$("tripPicker");if(!el)return;el.innerHTML=trips.map(t=>`<option value="${esc(t.id)}" ${t.id===currentTripId?'selected':''}>${esc(t.tripName||'Untitled trip')}</option>`).join('')+'<option value="__manage">Manage trips…</option>'}
+function commitCurrentSnapshot(){
+ clearTimeout(saveTimer);
+ const snap=currentSnapshot(),defaultSettings={mpg:28,fuelPrice:3.5,otherCost:0,dailyLimit:8,speed:100,mode:'driving',nonstop:false};
+ const hasValue=v=>Array.isArray(v)?v.some(hasValue):v&&typeof v==='object'?Object.values(v).some(hasValue):typeof v==='string'?v.trim().length>0:typeof v==='boolean'?v:Number(v)!==0;
+ const meaningful=stops.length>0||snap.tripName!=='Untitled road trip'||JSON.stringify(snap.features)!==JSON.stringify(defaults)||Object.keys(defaultSettings).some(k=>typeof defaultSettings[k]==='number'?Number(snap.settings?.[k])!==defaultSettings[k]:snap.settings?.[k]!==defaultSettings[k])||hasValue(snap.hub||{});
+ const i=trips.findIndex(t=>t.id===snap.id);
+ if(i>=0)trips[i]=snap;else if(meaningful)trips.unshift(snap);
+ try{storage.setItem('roadtrip-studio-trips-v1',JSON.stringify(trips));if(i>=0||meaningful)storage.setItem('roadtrip-studio-v2',JSON.stringify(snap));$('saveState').textContent=persistentStorageAvailable?'Saved on this device':'Session only · download a backup';}catch(e){$('saveState').textContent='Storage unavailable · download backup';}
+ renderTripPicker();return snap;
+}
+function createTrip(preserveCurrent=true){
+ clearTimeout(saveTimer);
+ if(preserveCurrent)commitCurrentSnapshot();
+ const t={id:makeId(),tripName:'New road trip',stops:[],features:{...defaults},settings:{dailyLimit:8,speed:100,mode:'driving',nonstop:false,mpg:28,fuelPrice:3.5,otherCost:0},hub:{campSites:[],sleep:{},safety:{},living:{},conditions:{},checklist:{}}};
+ trips.unshift(t);applySnapshot(t);
+ try{storage.setItem('roadtrip-studio-trips-v1',JSON.stringify(trips));}catch(e){$('saveState').textContent='Storage unavailable · download backup';}
+}
+function showTripManager(){let box=$('tripListManager');box.innerHTML=trips.map(t=>`<div class="routeitem row"><span><b>${esc(t.tripName||'Untitled trip')}</b><div class="muted">${(t.stops||[]).length} stops · ${t.updatedAt?new Date(t.updatedAt).toLocaleDateString():'Saved locally'}</div></span><span><button class="action" data-open-trip="${esc(t.id)}">Open</button> <button class="action danger" data-delete-trip="${esc(t.id)}">×</button></span></div>`).join('')||'<div class="empty">No saved trips yet.</div>';box.querySelectorAll('[data-open-trip]').forEach(b=>b.onclick=()=>{commitCurrentSnapshot();let t=trips.find(x=>x.id===b.dataset.openTrip);if(t){applySnapshot(t);$('tripModal').style.display='none'}});box.querySelectorAll('[data-delete-trip]').forEach(b=>b.onclick=()=>{if(!confirm('Delete this saved trip?'))return;commitCurrentSnapshot();trips=trips.filter(t=>t.id!==b.dataset.deleteTrip);if(currentTripId===b.dataset.deleteTrip){if(trips[0])applySnapshot(trips[0]);else createTrip(false)}storage.setItem('roadtrip-studio-trips-v1',JSON.stringify(trips));showTripManager();renderTripPicker()})}
+function active(k){return features[k]!==false}
+function render(){renderStops();renderMarkers();renderDetails();renderStats();renderTimeline();renderBudget();renderFeatures();save()}
+function renderStops(){
+ $('stopCount').textContent=`${stops.length} ${stops.length===1?'stop':'stops'}`;$('mapStops').textContent=stops.length;
+ $('stopList').innerHTML=stops.length?stops.map((s,i)=>`<div class="stop ${selected===s.id?'selected':''}" draggable="true" data-id="${esc(s.id)}"><div class="num">${i+1}</div><div><div class="stopname">${esc(s.name||'Unnamed stop')} ${s.booked?'🔵':''}</div><div class="stopmeta">${s.lat.toFixed(3)}, ${s.lon.toFixed(3)} · ${s.stay||0} night(s) ${s.skipped?'· skipped':''}</div></div><div class="tinyactions"><button class="tiny" data-act="up" title="Move up">↑</button><button class="tiny" data-act="down" title="Move down">↓</button><button class="tiny" data-act="remove" title="Remove">×</button></div></div>`).join(''):`<div class="empty"><b>Your trip starts here</b>Search for a place above or double-click the map to add your first stop.</div>`;
+}
+// Delegate stop-list interactions once instead of attaching several listeners to every row on every render.
+const stopList=$('stopList');
+stopList.addEventListener('click',e=>{const row=e.target.closest('.stop');if(!row)return;const id=row.dataset.id,act=e.target.closest('[data-act]')?.dataset.act;if(act){e.stopPropagation();const i=stops.findIndex(s=>s.id===id);if(i<0)return;if(act==='remove'){stops.splice(i,1);if(selected===id)selected=null}else if(act==='up'&&i>0)[stops[i-1],stops[i]]=[stops[i],stops[i-1]];else if(act==='down'&&i<stops.length-1)[stops[i+1],stops[i]]=[stops[i],stops[i+1]];render();route();return}selected=id;renderStops();renderDetails();focusStop(id)});
+stopList.addEventListener('dragstart',e=>{const row=e.target.closest('.stop');if(row)e.dataTransfer.setData('text/plain',row.dataset.id)});
+stopList.addEventListener('dragover',e=>{if(e.target.closest('.stop'))e.preventDefault()});
+stopList.addEventListener('drop',e=>{const row=e.target.closest('.stop');if(!row)return;e.preventDefault();const from=stops.findIndex(s=>s.id===e.dataTransfer.getData('text/plain')),to=stops.findIndex(s=>s.id===row.dataset.id);if(from>=0&&to>=0&&from!==to){const [x]=stops.splice(from,1);stops.splice(to,0,x);render();route()}});
+const stopMarkerCache=new Map();
+function renderMarkers(){
+ const liveIds=new Set(stops.map(s=>s.id));
+ for(const [id,m] of stopMarkerCache){if(!liveIds.has(id)){markerLayer.removeLayer(m);stopMarkerCache.delete(id)}}
+ stops.forEach((s,i)=>{
+  const color=s.booked?'#3988c7':s.skipped?'#9ba6a3':selected===s.id?'#d18a3c':'#176b60';
+  const icon=L.divIcon({className:'',html:`<div style="width:28px;height:28px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:${color};border:2px solid white;box-shadow:0 3px 10px #0003;display:grid;place-items:center;color:white;font-weight:800"><span style="transform:rotate(45deg);font-size:11px">${i+1}</span></div>`,iconSize:[28,28],iconAnchor:[14,28]});
+  let m=stopMarkerCache.get(s.id);
+  if(!m){
+   const id=s.id;m=L.marker([s.lat,s.lon],{draggable:true,icon}).addTo(markerLayer);stopMarkerCache.set(id,m);
+   m.on('click',()=>{const current=stops.find(x=>x.id===id);if(!current)return;selected=id;const popup=`<div style="min-width:175px"><div style="display:flex;align-items:center;justify-content:space-between;gap:14px"><b>${esc(current.name)}</b><button title="Delete stop" aria-label="Delete stop" style="border:0;background:#f1e7e2;color:#8a3f2c;border-radius:50%;width:25px;height:25px;font-size:17px;line-height:20px;cursor:pointer" onclick="window.deleteRoadtripStop('${id}')">×</button></div><div style="font-size:11px;color:#718078;margin:4px 0">${current.lat.toFixed(4)}, ${current.lon.toFixed(4)}</div><button class="action" onclick="window.editRoadtripStop('${id}')">Edit stop</button></div>`;m.bindPopup(popup).openPopup();renderStops()});
+   m.on('dragend',e=>{const current=stops.find(x=>x.id===id);if(!current)return;const p=e.target.getLatLng();current.lat=p.lat;current.lon=p.lng;render();route()});
+  }else{m.setLatLng([s.lat,s.lon]);m.setIcon(icon)}
+  m.unbindTooltip();m.bindTooltip(esc(s.name));
+ });
+}
+function renderDetails(){let s=stops.find(x=>x.id===selected);if(!s){$('selectedDetails').innerHTML='<div class="empty"><b>Select a stop</b>Choose a stop on the list or map to edit its details.</div>';return}
+ $('selectedDetails').innerHTML=`<div class="sectiontitle">Stop details</div><div class="detailslabel">Name</div><input class="field" id="dName" value="${esc(s.name)}"><div class="grid2"><div><div class="detailslabel">Latitude</div><input class="field" id="dLat" type="number" step="any" value="${s.lat}"></div><div><div class="detailslabel">Longitude</div><input class="field" id="dLon" type="number" step="any" value="${s.lon}"></div></div><div class="grid2"><div><div class="detailslabel">Stay (nights)</div><input class="field" id="dStay" type="number" min="0" max="30" value="${s.stay||0}"></div><div><div class="detailslabel">Stop cost ($)</div><input class="field" id="dCost" type="number" min="0" step=".01" value="${s.cost||0}"></div></div><div class="detailslabel">Arrival time (optional)</div><input class="field" id="dArrival" type="datetime-local" value="${s.arrival||''}"><div class="detailslabel">Notes</div><textarea class="field textarea" id="dNotes">${esc(s.notes||'')}</textarea><div class="row"><label>Booked</label><input id="dBooked" class="switch" type="checkbox" ${s.booked?'checked':''}></div><div class="row"><label>Skip this stop</label><input id="dSkipped" class="switch" type="checkbox" ${s.skipped?'checked':''}></div><button class="primary full" id="saveStop">Save stop</button>`;
+ $('saveStop').onclick=()=>{s.name=$('dName').value.trim()||'Unnamed stop';s.lat=Number($('dLat').value);s.lon=Number($('dLon').value);s.stay=Math.max(0,Number($('dStay').value)||0);s.cost=Math.max(0,Number($('dCost').value)||0);s.arrival=$('dArrival').value;s.notes=$('dNotes').value;s.booked=$('dBooked').checked;s.skipped=$('dSkipped').checked;if(!Number.isFinite(s.lat)||!Number.isFinite(s.lon)||Math.abs(s.lat)>90||Math.abs(s.lon)>180){alert('Enter valid coordinates.');return}render();route()};
+}
+window.editRoadtripStop=id=>{selected=id;renderDetails();let s=stops.find(x=>x.id===id);if(s)map.panTo([s.lat,s.lon]);};
+window.deleteRoadtripStop=id=>{const i=stops.findIndex(x=>x.id===id);if(i<0)return;stops.splice(i,1);if(selected===id)selected=stops[0]?.id||null;map.closePopup();render();route()};
+function focusStop(id){let s=stops.find(x=>x.id===id);if(s)map.flyTo([s.lat,s.lon],Math.max(map.getZoom(),8),{duration:.5})}
+async function nearestCityName(lat,lon){try{const u=`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&zoom=10&addressdetails=1`;const r=await fetch(u,{headers:{'Accept-Language':'en'},signal:AbortSignal.timeout(10000)});if(!r.ok)throw new Error('Reverse geocoding unavailable');const j=await r.json(),a=j.address||{};return a.city||a.town||a.village||a.municipality||a.hamlet||a.county||a.state_district||null}catch(e){console.warn('Could not find nearest city for stop',e);return null}}
+function addStop(lat,lon,name='New stop'){let s={id:makeId(),lat,lon,name,stay:0,cost:0,notes:'',booked:false,skipped:false,arrival:''};stops.push(s);selected=s.id;render();route();if(['New stop','Map stop'].includes(name)){nearestCityName(lat,lon).then(city=>{if(!city)return;const live=stops.find(x=>x.id===s.id);if(live&&['New stop','Map stop','Finding nearest city…'].includes(live.name)){live.name=city;render();}})}return s}
+map.doubleClickZoom.disable();map.on('dblclick',e=>{if(!active('plan'))return;addStop(e.latlng.lat,e.latlng.lng,'Finding nearest city…')});
+let lastGeocodeAt=0;
+async function geocode(q){
+ const key=q.trim().toLowerCase();
+ if(geocodeCache.has(key))return geocodeCache.get(key);
+ try{const saved=JSON.parse(storage.getItem('rt-geocode-'+encodeURIComponent(key))||'null');if(saved&&Date.now()-saved.time<30*24*60*60*1000){geocodeCache.set(key,saved.data);return saved.data}}catch{}
+ const wait=Math.max(0,1100-(Date.now()-lastGeocodeAt));if(wait)await new Promise(resolve=>setTimeout(resolve,wait));
+ lastGeocodeAt=Date.now();
+ const u='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&q='+encodeURIComponent(q);
+ const r=await fetch(u,{headers:{'Accept-Language':'en'},signal:AbortSignal.timeout(12000)});
+ if(!r.ok)throw Error('Place search unavailable');
+ const data=await r.json();geocodeCache.set(key,data);
+ if(geocodeCache.size>60)geocodeCache.delete(geocodeCache.keys().next().value);
+ try{storage.setItem('rt-geocode-'+encodeURIComponent(key),JSON.stringify({time:Date.now(),data}))}catch{}
+ return data;
+}
+async function searchPlace(){let q=$('placeSearch').value.trim();if(!q)return; $('searchBtn').textContent='Searching…';$('searchBtn').disabled=true;try{let hits=await geocode(q);if(!hits.length){alert('No matching places found.');return}let h=hits[0];let s=addStop(+h.lat,+h.lon,h.name||h.display_name.split(',')[0]);map.flyTo([s.lat,s.lon],10);$('placeSearch').value=''}catch(e){alert(e.message+' Please try again shortly.')}finally{$('searchBtn').textContent='Go';$('searchBtn').disabled=false}}
+function fmtTime(m){if(!Number.isFinite(m))return'—';let h=Math.floor(m/60),mi=Math.round(m%60);return h?`${h}h ${mi}m`:`${mi}m`}
+async function route(){const requestId=++routeRequestId;routeLayer.clearLayers();routeMiles=0;routeMinutes=0;let pts=stops.filter(s=>!s.skipped);if(pts.length<2){renderStats();renderTimeline();renderBudget();return}
+ let mode='driving',profile='driving';let coords=pts.map(s=>`${s.lon},${s.lat}`).join(';');let url=`https://router.project-osrm.org/route/v1/${profile}/${coords}?overview=full&geometries=geojson&steps=false`;
+ $('routeNotice').textContent='Calculating route…';
+ try{let d=routeResponseCache.get(url);if(!d){let r=await fetch(url,{signal:AbortSignal.timeout(16000)});if(!r.ok)throw Error('Routing service unavailable');d=await r.json();routeResponseCache.set(url,d);if(routeResponseCache.size>12)routeResponseCache.delete(routeResponseCache.keys().next().value)}if(requestId!==routeRequestId)return;if(d.code!=='Ok'||!d.routes?.length)throw Error('No route found');let rr=d.routes[0];routeMiles=rr.distance/1609.344;routeMinutes=rr.duration/60/(Number($('speed').value)/100);L.geoJSON(rr.geometry,{style:{color:'#6e9380',weight:5,opacity:.92}}).addTo(routeLayer);$('routeNotice').textContent='Road route calculated · OSRM public demo service.';}catch(e){if(requestId!==routeRequestId)return;let line=pts.map(s=>[s.lat,s.lon]);L.polyline(line,{color:'#bd9460',weight:4,dashArray:'7 8'}).addTo(routeLayer);routeMiles=line.slice(1).reduce((sum,p,i)=>sum+map.distance(line[i],p)/1609.344,0);routeMinutes=routeMiles/50*60/(Number($('speed').value)/100);$('routeNotice').textContent='Road route unavailable · showing an approximate straight-line estimate.'}
+ renderStats();renderTimeline();renderBudget();save()}
+function renderStats(){$('distanceStat').textContent=routeMiles?`${Math.round(routeMiles)} mi`:'—';$('timeStat').textContent=routeMinutes?fmtTime(routeMinutes):'—'}
+function renderTimeline(){let pts=stops.filter(s=>!s.skipped);if(!pts.length){$('timeline').textContent='Add stops to build your itinerary.';return}let lim=Number($('dailyLimit').value)*60,drive=routeMinutes,days=Math.max(1,Math.ceil(drive/lim));$('timeline').innerHTML=`<div class="row"><span>Estimated driving</span><strong>${fmtTime(drive)}</strong></div><div class="row"><span>Daily limit</span><strong>${$('dailyLimit').value} hours</strong></div><div class="row"><span>Minimum driving days</span><strong>${days}</strong></div>${drive>lim?'<div class="notice">Your driving estimate exceeds one day’s limit. Plan an overnight break; lodging is not selected automatically.</div>':''}`+pts.map((s,i)=>`<div class="routeitem"><b>${i+1}. ${esc(s.name)}</b><div class="muted">${s.stay?`${s.stay} night stay`: 'Pass-through / no overnight'}${s.arrival?' · arrival locked':''}</div></div>`).join('')}
+function renderBudget(){let mpg=Math.max(1,Number($('mpg').value)||28),price=Math.max(0,Number($('fuelPrice').value)||0),fuel=routeMiles/mpg*price,stopsCost=stops.reduce((a,s)=>a+(Number(s.cost)||0),0),other=Math.max(0,Number($('otherCost').value)||0);$('fuelCost').textContent='$'+fuel.toFixed(2);$('stopCosts').textContent='$'+stopsCost.toFixed(2);$('otherCosts').textContent='$'+other.toFixed(2);$('totalCost').textContent='$'+(fuel+stopsCost+other).toFixed(2)}
+function renderFeatures(){let html=featureInfo.map(([id,n,d,status])=>`<div class="feature"><div><strong>${n}<span class="tag ${status==='built'?'built':status==='backend'?'backend':''}">${status==='built'?'Built':status==='backend'?'Needs backend':'Planned'}</span></strong><small>${d}</small></div><input class="switch featureSwitch" data-feature="${id}" type="checkbox" ${features[id]?'checked':''} ${status!=='built'?'disabled title="Not available in this standalone release"':''}></div>`).join('');$('miniFeatures').innerHTML=featureInfo.slice(0,8).map(([id,n,d,status])=>`<div class="feature"><div><strong>${n}</strong><small>${status==='built'?'Available':status==='backend'?'Backend required':'Planned'}</small></div><input class="switch featureSwitch" data-feature="${id}" type="checkbox" ${features[id]?'checked':''}></div>`).join('');$('allFeatures').innerHTML=html;document.querySelectorAll('.featureSwitch').forEach(el=>el.onchange=()=>{features[el.dataset.feature]=el.checked;applyFeatures();renderFeatures();save()})}
+function applyFeatures(){document.querySelector('[data-tab="find"]').classList.toggle('hidden',!active('find'));document.querySelector('[data-tab="budget"]').classList.toggle('hidden',!active('expenses'));$('findPane').classList.toggle('hidden',!active('find'));$('budgetPane').classList.toggle('hidden',!active('expenses'));$('planPane').classList.toggle('hidden',!active('plan'));$('selectedDetails').parentElement.style.display=active('plan')?'block':'none';$('recalc').disabled=!active('routing');$('findBtn').disabled=!active('find');}
+function persistTrips(){
+ try{storage.setItem('roadtrip-studio-trips-v1',JSON.stringify(trips));storage.setItem('roadtrip-studio-v2',JSON.stringify(currentSnapshot()));return true}
+ catch(e){console.error('Local save failed',e);$('saveState').textContent='Local storage unavailable — download a backup';return false}
+}
+function exportJSON(){
+ clearTimeout(saveTimer);
+ const current=currentSnapshot();currentTripId=current.id;
+ const idx=trips.findIndex(t=>t.id===current.id);if(idx>=0)trips[idx]=current;else trips.unshift(current);
+ const backup={app:'Roadtrip Studio',format:'roadtrip-studio-library',schemaVersion:1,appVersion:'2.1.0',exportedAt:new Date().toISOString(),currentTripId,trips:JSON.parse(JSON.stringify(trips))};
+ const stamp=new Date().toISOString().replace(/[:.]/g,'-');
+ download(`roadtrip-studio-v2.1.0-backup-${stamp}.json`,JSON.stringify(backup,null,2),'application/json');
+ persistTrips();$('saveState').textContent=`Backup downloaded · ${trips.length} trip(s)`;
+}
+function download(name,content,type){
+ const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function exportCSV(){let rows=[['name','latitude','longitude','stay_nights','cost','notes'],...stops.map(s=>[s.name,s.lat,s.lon,s.stay,s.cost,s.notes])];download('roadtrip-studio-v2.0.0-stops.csv',rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}
+function exportGPX(){let w=stops.map(s=>`<wpt lat="${s.lat}" lon="${s.lon}"><name>${esc(s.name)}</name><desc>${esc(s.notes||'')}</desc></wpt>`).join('\n');download('roadtrip-studio-v2.0.0.gpx',`<?xml version="1.0"?><gpx version="1.1" creator="Roadtrip Studio" xmlns="http://www.topografix.com/GPX/1/1">${w}</gpx>`,'application/gpx+xml')}
+function exportMenu(){let choice=(prompt('Choose: backup, csv, gpx, print, or restore','backup')||'').trim().toLowerCase();if(choice==='backup'||choice==='json')exportJSON();else if(choice==='csv')exportCSV();else if(choice==='gpx')exportGPX();else if(choice==='print')window.print();else if(choice==='restore')$('importFile').click()}
+function normalizeImportedTrip(t,index){
+ if(!t||typeof t!=='object'||!Array.isArray(t.stops))throw Error(`Trip ${index+1} is missing its stops list`);
+ const normalized=t.stops.map((stop,j)=>{
+  if(!stop||typeof stop!=='object')throw Error(`Trip ${index+1}, stop ${j+1} is invalid`);
+  const lat=Number(stop.lat),lon=Number(stop.lon);
+  if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)throw Error(`Trip ${index+1}, stop ${j+1} has invalid coordinates`);
+  return {...stop,id:stop.id||makeId(),lat,lon};
+ });
+ return {id:t.id||makeId(),tripName:String(t.tripName||t.name||`Imported trip ${index+1}`),stops:normalized,features:{...defaults,...(t.features||{})},settings:t.settings&&typeof t.settings==='object'?t.settings:{},hub:t.hub&&typeof t.hub==='object'?t.hub:{},updatedAt:t.updatedAt||new Date().toISOString()};
+}
+function importJSON(file){
+ if(!file)return;
+ const reader=new FileReader();reader.onload=()=>{
+  try{
+   const data=JSON.parse(reader.result);let importedTrips=[],wantedCurrent=null;
+   if(data&&data.app==='Roadtrip Studio'&&data.format==='roadtrip-studio-library'&&Array.isArray(data.trips)){
+    if(data.schemaVersion!==1)throw Error('This backup version is not supported by this app version.');
+    if(!data.trips.length)throw Error('This backup contains no trips.');
+    importedTrips=data.trips.map(normalizeImportedTrip);wantedCurrent=data.currentTripId;
+   }else{
+    if(data&&data.app&&data.app!=='Roadtrip Studio')throw Error('This file was not created by Roadtrip Studio.');
+    const legacy=Array.isArray(data)?{stops:data}:data;
+    if(!legacy||!Array.isArray(legacy.stops))throw Error('No trip data was found in this file.');
+    importedTrips=[normalizeImportedTrip({tripName:legacy.name||legacy.tripName||'Imported trip',stops:legacy.stops,features:legacy.features,settings:legacy.settings},0)];
+   }
+   const choice=prompt(`Found ${importedTrips.length} trip(s).\n\nType MERGE to add them to your existing trips.\nType REPLACE to replace your current trip library.\nCancel or enter anything else to stop without changing anything.`, 'MERGE');
+   if(!choice||!['MERGE','REPLACE'].includes(choice.trim().toUpperCase()))throw Error('Import cancelled. Your existing trips were left unchanged.');
+   if(choice.trim().toUpperCase()==='MERGE'){
+    const existingIds=new Set(trips.map(t=>t.id));
+    importedTrips.forEach(t=>{if(existingIds.has(t.id))t.id=makeId();trips.push(t)});
+   }else{trips=importedTrips}
+   const target=importedTrips.find(t=>t.id===wantedCurrent)||importedTrips[0];
+   if(target){currentTripId=target.id;applySnapshot(target)}
+   clearTimeout(saveTimer);
+   try{storage.setItem('roadtrip-studio-trips-v1',JSON.stringify(trips));storage.setItem('roadtrip-studio-v2',JSON.stringify(currentSnapshot()))}
+   catch(storageError){console.warn('Browser storage could not hold the imported library; the imported trips are loaded for this session. Download a fresh backup.',storageError)}
+   renderTripPicker();render();$('saveState').textContent=`Imported ${importedTrips.length} trip(s)`;
+   alert(`Successfully imported ${importedTrips.length} trip(s).\n\nDownload a fresh backup now to keep a copy of this library.`);
+  }catch(e){alert('Could not import this backup. Your existing trips have not been intentionally replaced.\n\n'+e.message)}
+  finally{$('importFile').value=''}
+ };
+ reader.onerror=()=>{alert('The backup file could not be read. Try downloading it again.');$('importFile').value=''};
+ reader.readAsText(file);
+}
+$('searchBtn').onclick=searchPlace;$('placeSearch').addEventListener('keydown',e=>{if(e.key==='Enter')searchPlace()});$('addBlank').onclick=()=>{let c=map.getCenter();addStop(c.lat,c.lng,'New stop')};$('mapAdd').onclick=()=>{let c=map.getCenter();addStop(c.lat,c.lng,'Map stop')};$('fitMap').onclick=()=>{if(stops.length)map.fitBounds(L.latLngBounds(stops.map(s=>[s.lat,s.lon])).pad(.25))};
+// Export, backup and restore controls are available on desktop; the Export menu also exposes them on compact screens.
+$('exportMenuBtn').onclick=exportMenu;
+$('saveFileBtn').onclick=exportJSON;
+$('openFileBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=e=>importJSON(e.target.files?.[0]);
+$('findType').onchange=()=>{const custom=$('findType').value==='custom';$('customFindTag').classList.toggle('hidden',!custom);if(custom)$('customFindTag').focus()};$('customFindTag').classList.add('hidden');
+$('recalc').onclick=route;$('mode').value='driving';$('mode').disabled=true;$('speed').oninput=()=>{$('speedVal').textContent=$('speed').value;route()};$('dailyLimit').oninput=()=>{$('limitVal').textContent=$('dailyLimit').value;renderTimeline();save()};$('nonstop').onchange=save;
+['mpg','fuelPrice','otherCost'].forEach(id=>$(id).oninput=()=>{renderBudget();save()});$('tripName').oninput=save;
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['plan','find','budget'].forEach(k=>$(`${k}Pane`).classList.toggle('hidden',k!==b.dataset.tab));if(b.dataset.tab==='find')map.invalidateSize()});
+$('findBtn').onclick=async()=>{
+ let b=map.getBounds(),type=$('findType').value,val;
+ if(type==='custom'){let raw=$('customFindTag').value.trim(),m=raw.match(/^([a-zA-Z0-9_:]+)\s*=\s*([a-zA-Z0-9_:-]+)$/);if(!m){$('findResults').innerHTML='<div class="notice">Enter a tag like amenity=drinking_water.</div>';return}val=`["${m[1]}"="${m[2]}"]`}
+ else if(type==='restaurant')val='["amenity"~"restaurant|cafe|fast_food"]';
+ else if(type==='hotel')val='["tourism"~"hotel|motel|guest_house|hostel|camp_site"]';
+ else if(type==='tourism')val='["tourism"]';
+ else if(type==='park')val='["leisure"="park"]';
+ else if(type==='supermarket')val='["shop"~"supermarket|grocery"]';
+ else if(type==='rest_area')val='["highway"="rest_area"]';
+ else val=`["${type==='fuel'||type==='charging_station'||type==='toilets'||type==='drinking_water'?'amenity':type==='camp_site'?'tourism':'amenity'}"="${type}"]`;
+ let query=`[out:json][timeout:20];(node${val}(${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()});way${val}(${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()}););out center tags 30;`;
+ let box=$('findResults');box.innerHTML='<div class="muted">Searching…</div>';$('findBtn').disabled=true;
+ try{let key=`find:${type}:${b.getSouth().toFixed(2)}:${b.getWest().toFixed(2)}:${b.getNorth().toFixed(2)}:${b.getEast().toFixed(2)}:${val}`;let d=await cachedOverpass(key,query),results=d.elements||[];
+ box.innerHTML=results.length?results.map((x,i)=>{let n=x.tags?.name||type.replace('_',' ');return `<div class="routeitem"><b>${esc(n)}</b><div class="muted">${esc(x.tags?.['addr:street']||x.tags?.cuisine||'OpenStreetMap place')}</div><button class="action" data-add="${i}">＋ Add to trip</button></div>`}).join(''):'<div class="empty">No places found in this map view.</div>';
+ box.querySelectorAll('[data-add]').forEach(btn=>btn.onclick=()=>{let x=results[+btn.dataset.add],lat=x.lat??x.center?.lat,lon=x.lon??x.center?.lon;if(Number.isFinite(lat)&&Number.isFinite(lon))addStop(lat,lon,x.tags?.name||'Found place')});
+ }catch(e){box.innerHTML='<div class="notice">Search service is busy or unavailable. Try again in a moment.</div>'}finally{$('findBtn').disabled=!active('find')}
+};
+$('resetSettings').onclick=()=>{if(!confirm('Reset route and scheduling settings?'))return;$('dailyLimit').value=8;$('speed').value=100;$('mode').value='driving';$('nonstop').checked=false;$('limitVal').textContent=8;$('speedVal').textContent=100;route()};
+$('openFeatures').onclick=()=>{$('featureModal').style.display='flex';$('featureModal').classList.remove('hidden')};$('closeFeatures').onclick=()=>{$('featureModal').style.display='none'};$('doneFeatures').onclick=()=>{$('featureModal').style.display='none';applyFeatures()};$('resetFeatures').onclick=()=>{features={...defaults};renderFeatures();applyFeatures();save()};
+
+
+function togglePublicLayer(kind){
+ const configs={usfs:{url:usfsUrl,layers:[0,1],btn:'toggleUSFS',field:'usfsLayer',opacity:.42},blm:{url:blmUrl,layers:[2],btn:'toggleBLM',field:'blmLayer',opacity:.42},mvum:{url:mvumUrl,layers:[1,2],btn:'toggleMVUM',field:'mvumLayer',opacity:.88}};
+ const cfg=configs[kind];if(!cfg)return;let layer=(kind==='usfs'?usfsLayer:kind==='blm'?blmLayer:mvumLayer),btn=$(cfg.btn);
+ if(layer){map.removeLayer(layer);if(kind==='usfs')usfsLayer=null;else if(kind==='blm')blmLayer=null;else mvumLayer=null;btn.classList.remove('active');btn.setAttribute('aria-pressed','false');updateLayerCount();return}
+ if(!L.esri||!L.esri.dynamicMapLayer){alert('The public-land map layer library did not load. Check your internet connection.');return}
+ try{layer=L.esri.dynamicMapLayer({url:cfg.url,layers:cfg.layers,opacity:cfg.opacity,useCors:true});layer.addTo(map);if(kind==='usfs')usfsLayer=layer;else if(kind==='blm')blmLayer=layer;else mvumLayer=layer;btn.classList.add('active');btn.setAttribute('aria-pressed','true');updateLayerCount();}
+ catch(e){alert('Could not load this public-land layer right now. Try again later.');}
+}
+
+$('toggleUSFS').onclick=()=>togglePublicLayer('usfs');$('toggleBLM').onclick=()=>togglePublicLayer('blm');$('toggleMVUM').onclick=()=>togglePublicLayer('mvum');
+$('toggleSavedCamps').onclick=()=>{savedCampLayerVisible=!savedCampLayerVisible;if(savedCampLayerVisible){if(!map.hasLayer(campMarkerLayer))campMarkerLayer.addTo(map)}else if(map.hasLayer(campMarkerLayer))map.removeLayer(campMarkerLayer);$('toggleSavedCamps').classList.toggle('active',savedCampLayerVisible);$('toggleSavedCamps').setAttribute('aria-pressed',String(savedCampLayerVisible));updateLayerCount()};
+$('campInfo').onclick=()=>openHub('free');
+function updateLayerCount(){const ids=['toggleUSFS','toggleBLM','toggleMVUM','toggleFreeCamp','toggleFreeCandidate','toggleFreeStops','toggleFreeServices','toggleSavedCamps','toggleSuggestedRoute'];const n=ids.filter(id=>$(id)?.classList.contains('active')).length;$('activeLayerCount').textContent=n;}
+$('layersToggle').onclick=()=>{const isOpen=$('layerDock').classList.toggle('open');$('layersToggle').setAttribute('aria-expanded',String(isOpen));$('layersToggle').querySelector('span:last-child').textContent=isOpen?'⌄':'⌃';};
+document.addEventListener('click',e=>{if(!$('layerDock').contains(e.target)){$('layerDock').classList.remove('open');$('layersToggle').setAttribute('aria-expanded','false');$('layersToggle').querySelector('span:last-child').textContent='⌃';$('railLayers')?.classList.remove('active');$('railLayers')?.setAttribute('aria-pressed','false');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('layerDock').classList.contains('open')){$('layerDock').classList.remove('open');$('layersToggle').setAttribute('aria-expanded','false');$('layersToggle').focus();}});
+
+$('mapSettingsBtn').onclick=()=>{$('mapKeyInput').value=mapKey;$('mapSettingsModal').style.display='flex'};$('closeMapSettings').onclick=()=>{$('mapSettingsModal').style.display='none'};$('saveMapKey').onclick=()=>{mapKey=$('mapKeyInput').value.trim();storage.setItem('roadtrip-maptiler-key',mapKey);setBaseMap();$('mapSettingsModal').style.display='none';setTimeout(()=>map.invalidateSize(),200)};$('useFallback').onclick=()=>{mapKey='';storage.removeItem('roadtrip-maptiler-key');setBaseMap();$('mapSettingsModal').style.display='none'};
+$('tripPicker').onchange=e=>{const requestedId=e.target.value;if(requestedId==='__manage'){commitCurrentSnapshot();showTripManager();$('tripModal').style.display='flex';renderTripPicker();return}commitCurrentSnapshot();let t=trips.find(x=>x.id===requestedId);if(t)applySnapshot(t)};$('closeTrips').onclick=()=>{$('tripModal').style.display='none'};$('newTripFromModal').onclick=()=>{$('tripModal').style.display='none';createTrip()};$('newTrip').onclick=()=>createTrip();
+
+// Field systems are retained in each trip snapshot; legacy v1.0 and v1.1 backups remain importable.
+const HUB_KEY='roadtrip-studio-hub-cache-v1';
+const hubDefaults={campSites:[],sleep:{},safety:{},living:{},conditions:{},checklist:{}};
+let hubState={...hubDefaults},campMarkerLayer=L.layerGroup(),freeCampLayer=L.layerGroup(),freeCandidateLayer=L.layerGroup(),freeStopLayer=L.layerGroup(),freeServiceLayer=L.layerGroup(),savedCampLayerVisible=false;
+let closureCache={},routeResponseCache=new Map(),geocodeCache=new Map();
+const checklistDefs={
+ sleep:['Measure actual flat length and narrowest width','Confirm rear seatback and platform arrangement','Secure platform and storage for driving','Fit window shades only while parked','Set ventilation path without blocking exit','Keep lighting and fan battery-powered','Test night setup before remote travel'],
+ safety:['Spare tire, jack and lug wrench','Tire inflator and pressure gauge','Jumper pack / cables','First-aid kit and personal medications','Headlamp, reflective vest and warning triangle','Water, food and warm layer for unexpected delay','Offline maps and charging cables'],
+ vehicle:['Check tire pressure, tread and spare','Check engine oil level and service interval','Check coolant, brake fluid and washer fluid','Test headlights, brake lights and turn signals','Check battery condition and terminals','Confirm jack, lug wrench and roadside kit fit the car','Check wipers and windshield washer fluid'],
+ living:['Refill drinking water','Restock food and snacks','Empty trash and manage waste','Check power bank / power station charge','Plan shower and laundry stop','Check fuel range and next fuel option'],
+ conditions:['Check overnight low and wind','Check rain, snow, ice and flood exposure','Check official fire restrictions','Check official land-manager alerts and closures','Check MVUM / designated road status','Confirm site fee and stay-limit rules'],
+ cozy:['Sage/olive removable seat-back organizer','Oatmeal knit throw and washable cushion cover','Warm USB rechargeable LED lighting','Parked-use window shades / privacy panels','Soft storage cubes and felt tray liners','Small washable rug for parked sleep area','Removable seat covers in natural linen tones','Small framed photo card secured inside a soft organizer pocket','Battery fan with a secure mount and clear ventilation','Keep airbags, windows and driver sightlines clear']
+};
+function collectHubState(){
+ const read=id=>$(id)?.value??'';
+ const checks={};Object.keys(checklistDefs).forEach(k=>{checks[k]=[...document.querySelectorAll(`[data-check-group="${k}"]`)].map(x=>x.checked)});
+ return {campSites:hubState.campSites||[],sleep:{length:read('sleepLength'),width:read('sleepWidth'),height:read('sleepHeight'),mattress:read('sleepMattress')},safety:{contact:read('safetyContact'),time:read('safetyTime'),destination:read('safetyDestination'),notes:read('safetyNotes')},living:{water:read('waterCapacity'),target:read('waterTarget'),power:read('powerPercent'),food:read('foodDays')},conditions:{notes:read('conditionsNotes')},checklist:checks};
+}
+function restoreHubState(data={}){
+ hubState={...hubDefaults,...data,campSites:Array.isArray(data.campSites)?data.campSites:[]};
+ const set=(id,v)=>{let el=$(id);if(el&&v!==undefined&&v!==null)el.value=v};
+ let a=data.sleep||{};set('sleepLength',a.length);set('sleepWidth',a.width);set('sleepHeight',a.height);set('sleepMattress',a.mattress);
+ a=data.safety||{};set('safetyContact',a.contact);set('safetyTime',a.time);set('safetyDestination',a.destination);set('safetyNotes',a.notes);
+ a=data.living||{};set('waterCapacity',a.water);set('waterTarget',a.target);set('powerPercent',a.power);set('foodDays',a.food);
+ set('conditionsNotes',(data.conditions||{}).notes||'');renderHubLists();
+}
+function renderHubLists(){
+ Object.entries(checklistDefs).forEach(([group,items])=>{let box=$(({sleep:'sleepChecklist',safety:'safetyChecklist',vehicle:'maintenanceChecklist',living:'livingChecklist',conditions:'conditionsChecklist',cozy:'cozyChecklist'})[group]);if(!box)return;let saved=hubState.checklist?.[group]||[];box.innerHTML=items.map((item,i)=>`<label class="checkline"><input type="checkbox" data-check-group="${group}" data-check-index="${i}" ${saved[i]?'checked':''}><span>${esc(item)}</span></label>`).join('');box.querySelectorAll('input').forEach(x=>x.addEventListener('change',()=>{hubState.checklist=hubState.checklist||{};hubState.checklist[group]=[...box.querySelectorAll('input')].map(y=>y.checked);save()}));});
+ renderSavedCamps();updateLivingSummary();
+}
+function renderSavedCamps(){let box=$('campSaved');if(!box)return;box.innerHTML=(hubState.campSites||[]).map((c,i)=>`<div class="stack-item"><b>${esc(c.name)}</b><div>${esc(c.permission)} · ${esc(c.road)} · ${esc(c.terrain||'Terrain unknown')}</div><small>${esc(c.manager||'Land manager not recorded')} · ${c.lat.toFixed(4)}, ${c.lon.toFixed(4)}</small><small>Safety ${Number(c.safety)||'—'}/5 · Privacy ${Number(c.privacy)||'—'}/5 · Comfort ${Number(c.comfort)||'—'}/5 · Access ${Number(c.accessibility)||'—'}/5 · Overall ${Number(c.overall)||'—'}/5</small><small>${esc(c.facilities||'Facilities not recorded')}</small><button class="action" data-camp-focus="${i}">Show on map</button> <button class="action" data-camp-delete="${i}">Remove</button></div>`).join('')||'<div class="muted">No saved sites yet. Select a point on the map and save it here.</div>';campMarkerLayer.clearLayers();(hubState.campSites||[]).forEach((c,i)=>{let m=L.marker([c.lat,c.lon],{icon:markerIcon('#b88655','S')}).bindPopup(`<b>${esc(c.name)}</b><div>${esc(c.permission)} · ${esc(c.road)}</div><small>Saved Camp Scout site</small>`);campMarkerLayer.addLayer(m)});if(savedCampLayerVisible&&!map.hasLayer(campMarkerLayer))campMarkerLayer.addTo(map);box.querySelectorAll('[data-camp-focus]').forEach(b=>b.onclick=()=>{let c=hubState.campSites[+b.dataset.campFocus];if(c){savedCampLayerVisible=true;if(!map.hasLayer(campMarkerLayer))campMarkerLayer.addTo(map);$('toggleSavedCamps').classList.add('active');$('toggleSavedCamps').setAttribute('aria-pressed','true');updateLayerCount();map.flyTo([c.lat,c.lon],13)}});box.querySelectorAll('[data-camp-delete]').forEach(b=>b.onclick=()=>{hubState.campSites.splice(+b.dataset.campDelete,1);renderSavedCamps();save()});}
+function updateLivingSummary(){let a=hubState.living||{},water=Number(a.water)||0,target=Number(a.target)||1,days=target?water/target:0;let el=$('livingSummary');if(el)el.textContent=`Water: ${water.toFixed(2)} gal · about ${days.toFixed(1)} days at your target. Power: ${a.power||'—'}% · Food: ${a.food||'—'} days.`}
+function openHub(tab='scout'){$('nomadHub').classList.add('open');$('nomadHub').setAttribute('aria-hidden','false');selectHubTab(tab);renderHubLists();setTimeout(()=>$('hubClose').focus(),0)}
+function closeHub(){$('nomadHub').classList.remove('open');$('nomadHub').setAttribute('aria-hidden','true');save();setTimeout(()=>map.invalidateSize(),180)}
+function selectHubTab(key){document.querySelectorAll('.hub-tab').forEach(b=>b.classList.toggle('active',b.dataset.hub===key));document.querySelectorAll('.hub-pane').forEach(p=>p.classList.toggle('hidden',p.id!==`hub-${key}`));}
+$('hubOpen').onclick=()=>openHub();$('hubClose').onclick=closeHub;$('hubDone').onclick=closeHub;$('nomadHub').addEventListener('click',e=>{if(e.target===$('nomadHub'))closeHub()});document.querySelectorAll('.hub-tab').forEach(b=>b.onclick=()=>selectHubTab(b.dataset.hub));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nomadHub').classList.contains('open'))closeHub()});
+$('saveCamp').onclick=()=>{let center=map.getCenter(),s=stops.find(x=>x.id===selected);let c={name:$('campName').value.trim()||'Saved campsite candidate',manager:$('campManager').value,permission:$('campPermission').value,road:$('campRoad').value,privacy:Number($('campPrivacy').value)||3,signal:Number($('campSignal').value)||3,safety:Number($('campSafety').value)||3,comfort:Number($('campComfort').value)||3,accessibility:Number($('campAccessScore').value)||3,overall:Number($('campOverall').value)||3,terrain:$('campTerrain').value,facilities:$('campFacilities').value,notes:$('campNotes').value,lat:s?.lat??center.lat,lon:s?.lon??center.lng,savedAt:new Date().toISOString()};hubState.campSites.push(c);renderSavedCamps();$('campName').value='';$('campNotes').value='';save()};
+$('saveSleep').onclick=()=>{save();$('hubSaveState').textContent='Measurements saved with this trip'};
+$('saveSafety').onclick=()=>{save();$('hubSaveState').textContent='Safety card saved'};
+$('copySafety').onclick=()=>{let a=collectHubState().safety;let text=`ROADTRIP CHECK-IN\nContact: ${a.contact}\nExpected check-in: ${a.time}\nNext destination / backup: ${a.destination}\nLast known site / notes: ${a.notes}`;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>$('hubSaveState').textContent='Check-in card copied').catch(()=>alert(text));else alert(text)};
+$('saveLiving').onclick=()=>{hubState.living=collectHubState().living;updateLivingSummary();save()};
+$('saveConditions').onclick=()=>{save();$('hubSaveState').textContent='Conditions notes saved'};
+document.querySelectorAll('[data-find]').forEach(b=>b.onclick=()=>{let t=b.dataset.find;$('findType').value=t;closeHub();document.querySelector('[data-tab="find"]')?.click();$('findBtn').click()});
+$('hubRefreshMap').onclick=()=>$('freeSearch').click();
+function markerIcon(color,label){return L.divIcon({className:'',html:`<div style="width:25px;height:25px;border-radius:50%;background:${color};border:2px solid white;box-shadow:0 1px 5px #0004;display:grid;place-items:center;color:white;font-size:10px;font-weight:800">${label}</div>`,iconSize:[25,25],iconAnchor:[12,12]})}
+function addResultMarker(layer,el,color,label,desc){let lat=el.lat??el.center?.lat,lon=el.lon??el.center?.lon;if(!Number.isFinite(lat)||!Number.isFinite(lon))return;let name=el.tags?.name||desc;let m=L.marker([lat,lon],{icon:markerIcon(color,label)}).bindPopup(`<b>${esc(name)}</b><div style="font-size:11px">${esc(desc)} · ${esc(el.tags?.fee==='no'?'fee=no':'verify access and fees')}</div>`);layer.addLayer(m)}
+async function searchMapFreeOptions(enableAll=false){if(enableAll){['freeCampSwitch','freeCandidateSwitch','freeStopSwitch','freeServiceSwitch'].forEach(id=>$(id).checked=true)}let b=map.getBounds(),south=b.getSouth(),west=b.getWest(),north=b.getNorth(),east=b.getEast();let query=`[out:json][timeout:18];(node["tourism"="camp_site"]["fee"="no"](${south},${west},${north},${east});way["tourism"="camp_site"]["fee"="no"](${south},${west},${north},${east});node["camp_site"](${south},${west},${north},${east});way["camp_site"](${south},${west},${north},${east});node["highway"="rest_area"](${south},${west},${north},${east});way["highway"="rest_area"](${south},${west},${north},${east});node["amenity"="parking"]["fee"="no"](${south},${west},${north},${east});node["amenity"~"toilets|drinking_water"](${south},${west},${north},${east}););out center tags 200;`;
+ $('freeStatus').textContent='Searching the visible map area…';try{let data=await cachedOverpass('free:'+Math.round(south*10)+':'+Math.round(west*10)+':'+Math.round(north*10)+':'+Math.round(east*10),query);[freeCampLayer,freeCandidateLayer,freeStopLayer,freeServiceLayer].forEach(l=>l.clearLayers());let els=data.elements||[];els.forEach(el=>{let t=el.tags||{};if(t.tourism==='camp_site'&&t.fee==='no')addResultMarker(freeCampLayer,el,'#5c9b6b','F','Free campground');else if(t.camp_site||t.tourism==='camp_site')addResultMarker(freeCandidateLayer,el,'#c28c50','C','Camping candidate — fee / legality unverified');else if(t.highway==='rest_area'||(t.amenity==='parking'&&t.fee==='no'))addResultMarker(freeStopLayer,el,'#8b7b60','R','Rest / parking lead — overnight rules vary');else if(['toilets','drinking_water'].includes(t.amenity))addResultMarker(freeServiceLayer,el,'#6b91a6','+','Public service — verify access');});$('freeStatus').textContent=`Found ${els.length} mapped leads in this map view. Markers are split into toggleable layers.`;setLayerState();}catch(e){$('freeStatus').textContent='Map data service is busy or unavailable. Try again later.'}}
+const overpassInFlight=new Map();
+async function cachedOverpass(key,query){
+ const cacheKey='rt-cache-'+key;let old;
+ try{old=JSON.parse(storage.getItem(cacheKey)||'null')}catch{}
+ if(old&&Date.now()-old.time<15*60*1000)return old.data;
+ if(overpassInFlight.has(key))return overpassInFlight.get(key);
+ const task=(async()=>{
+  let lastError;
+  for(const endpoint of ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter']){
+   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),22000);
+   try{
+    const r=await fetch(endpoint,{method:'POST',body:query,signal:ctl.signal,headers:{'Content-Type':'text/plain;charset=UTF-8'}});
+    if(!r.ok)throw Error('Map search service returned '+r.status);
+    const data=await r.json();
+    try{
+     storage.setItem(cacheKey,JSON.stringify({time:Date.now(),data}));
+     const oldKeys=Object.keys(storage).filter(k=>k.startsWith('rt-cache-'));
+     if(oldKeys.length>30){oldKeys.slice(0,oldKeys.length-30).forEach(k=>storage.removeItem(k));}
+    }catch{}
+    return data;
+   }catch(e){lastError=e}finally{clearTimeout(timer)}
+  }
+  throw lastError||Error('Overpass unavailable');
+ })();
+ overpassInFlight.set(key,task);
+ try{return await task}finally{overpassInFlight.delete(key)}
+}
+function setLayerState(){[['freeCampSwitch',freeCampLayer,'toggleFreeCamp'],['freeCandidateSwitch',freeCandidateLayer,'toggleFreeCandidate'],['freeStopSwitch',freeStopLayer,'toggleFreeStops'],['freeServiceSwitch',freeServiceLayer,'toggleFreeServices']].forEach(([id,layer,btnId])=>{let on=$(id)?.checked;if(on){if(!map.hasLayer(layer))layer.addTo(map)}else if(map.hasLayer(layer))map.removeLayer(layer);$(btnId).classList.toggle('active',!!on);$(btnId).setAttribute('aria-pressed',String(!!on))});if(typeof updateLayerCount==='function')updateLayerCount()}
+function toggleLayerCheckbox(id){$(id).checked=!$(id).checked;setLayerState();if($(id).checked&&freeCampLayer.getLayers().length===0&&freeCandidateLayer.getLayers().length===0)searchMapFreeOptions()}
+$('toggleFreeCamp').onclick=()=>toggleLayerCheckbox('freeCampSwitch');$('toggleFreeCandidate').onclick=()=>toggleLayerCheckbox('freeCandidateSwitch');$('toggleFreeStops').onclick=()=>toggleLayerCheckbox('freeStopSwitch');$('toggleFreeServices').onclick=()=>toggleLayerCheckbox('freeServiceSwitch');['freeCampSwitch','freeCandidateSwitch','freeStopSwitch','freeServiceSwitch'].forEach(id=>$(id).onchange=()=>{setLayerState();if($(id).checked&&freeCampLayer.getLayers().length===0&&freeCandidateLayer.getLayers().length===0)searchMapFreeOptions()});$('freeSearch').onclick=()=>searchMapFreeOptions(true);
+$('freeStopSwitch').checked=false;$('freeServiceSwitch').checked=false;$('freeCampSwitch').checked=false;$('freeCandidateSwitch').checked=false;setLayerState();
+function closureQueryForStops(){let pts=stops.filter(s=>!s.skipped).slice(0,8);if(!pts.length)return null;let around=pts.map(s=>`way(around:4000,${s.lat},${s.lon})["highway"]["access"="no"];way(around:4000,${s.lat},${s.lon})["highway"]["motor_vehicle"="no"];way(around:4000,${s.lat},${s.lon})["highway"="construction"];way(around:4000,${s.lat},${s.lon})["highway"]["construction"];`);return `[out:json][timeout:20];(${around.join('')});out center tags 150;`}
+async function runClosureScan(){let q=closureQueryForStops();if(!q){$('closureSummary').textContent='Add at least one stop to scan nearby areas.';return}$('closureSummary').textContent='Checking map-reported road restrictions near your stops…';try{let d=await cachedOverpass('closures:'+stops.filter(s=>!s.skipped).slice(0,8).map(s=>`${s.lat.toFixed(2)},${s.lon.toFixed(2)}`).join(';'),q),els=d.elements||[];let rows=[];els.forEach(el=>{let lat=el.lat??el.center?.lat,lon=el.lon??el.center?.lon;if(!Number.isFinite(lat)||!Number.isFinite(lon))return;let near=stops.filter(s=>!s.skipped).map(s=>({s,km:distanceKm(lat,lon,s.lat,s.lon)})).filter(x=>x.km<=4).sort((a,b)=>a.km-b.km)[0];if(!near)return;let tags=el.tags||{},reason=tags.highway==='construction'||tags.construction?'Construction':tags.access==='no'?'Access marked no':'Motor vehicle access marked no';rows.push({name:tags.name||tags.highway||'Unnamed mapped feature',reason,km:near.km,stop:near.s.name,lat,lon})});$('closureResults').innerHTML=rows.length?rows.map(r=>`<div class="stack-item"><b>${esc(r.reason)}: ${esc(r.name)}</b><div>${r.km.toFixed(1)} km from ${esc(r.stop)}</div><button class="action" data-closure-lat="${r.lat}" data-closure-lon="${r.lon}">View on map</button></div>`).join(''):'<div class="success notice">No matching map-reported restrictions found near the scanned stops. This is not proof that the area is open.</div>';$('closureResults').querySelectorAll('[data-closure-lat]').forEach(b=>b.onclick=()=>map.flyTo([+b.dataset.closureLat,+b.dataset.closureLon],13));$('closureSummary').textContent=rows.length?`${rows.length} possible access / construction issue(s) found within 4 km of a stop.`:'No matching OSM closure tags found within 4 km.';$('closureUpdated').textContent='Checked '+new Date().toLocaleString()+'. Verify with the official land manager before travel.';}catch(e){$('closureSummary').textContent='Closure scan unavailable right now. Check official agency alerts manually.'}}
+function distanceKm(a,b,c,d){let r=x=>x*Math.PI/180,dl=r(c-a),dn=r(d-b),x=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
+$('runClosureScan').onclick=runClosureScan;
+
+async function loadStopWeather(){let s=stops.find(x=>x.id===selected)||stops.find(x=>!x.skipped);let box=$('weatherOutput');if(!s){box.innerHTML='<div class="notice">Add a stop first.</div>';return}box.innerHTML='<div class="muted">Loading forecast…</div>';try{let url=`https://api.open-meteo.com/v1/forecast?latitude=${s.lat}&longitude=${s.lon}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset&forecast_days=3&timezone=auto`;let r=await fetch(url,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();let d=await r.json(),a=d.daily;box.innerHTML=a.time.map((day,i)=>`<div class="stack-item"><b>${new Date(day+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}</b><div>${Math.round(a.temperature_2m_min[i])}° / ${Math.round(a.temperature_2m_max[i])}° · Rain chance ${a.precipitation_probability_max[i]??'—'}% · Wind ${Math.round(a.wind_speed_10m_max[i])} km/h</div><small>Sunrise ${new Date(a.sunrise[i]).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})} · Sunset ${new Date(a.sunset[i]).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}</small></div>`).join('')+`<small class="muted">Forecast for ${esc(s.name)}. Weather can change; recheck before arrival.</small>`}catch(e){box.innerHTML='<div class="notice">Forecast unavailable. Check a weather service before departure.</div>'}}
+$('getWeather').onclick=loadStopWeather;
+
+// Small, non-blocking alerts when a saved stop is close to an OSM-mapped construction/access restriction.
+async function checkClosuresQuietly(){if(!stops.length)return;let key='rt-closure-notice-'+stops.map(s=>`${s.id}:${Number(s.lat).toFixed(3)},${Number(s.lon).toFixed(3)}`).join('|');if(sessionStore.getItem(key))return;try{let q=closureQueryForStops();if(!q)return;let d=await cachedOverpass('closures:'+stops.filter(s=>!s.skipped).slice(0,8).map(s=>`${s.lat.toFixed(2)},${s.lon.toFixed(2)}`).join(';'),q),hits=(d.elements||[]).filter(e=>e.tags&&(e.tags.access==='no'||e.tags.motor_vehicle==='no'||e.tags.highway==='construction'||e.tags.construction));if(hits.length){let n=document.createElement('div');n.className='closure-toast';n.innerHTML=`<b>Possible access / construction issue near a stop</b><span>${hits.length} map-reported restriction(s). Verify with the official agency.</span><button type="button" aria-label="Dismiss">×</button>`;document.body.appendChild(n);n.querySelector('button').onclick=()=>n.remove();}sessionStore.setItem(key,'1')}catch(e){/* no alert if the map source is unavailable */}}
+const oldRender=render;render=function(){oldRender();clearTimeout(window._closureTimer);window._closureTimer=setTimeout(checkClosuresQuietly,1400)};
+// Efficient request/cache behaviour for nearby searches; abortable fetch is used for new feature queries.
+$('toggleUSFS').setAttribute('aria-label','Toggle National Forest boundary layer');$('toggleBLM').setAttribute('aria-label','Toggle BLM land boundary layer');$('toggleMVUM').setAttribute('aria-label','Toggle Forest Service motor vehicle use map roads and trails');
+['toggleUSFS','toggleBLM','toggleMVUM','toggleFreeCamp','toggleFreeCandidate','toggleFreeStops','toggleFreeServices','toggleSavedCamps'].forEach(id=>$(id).setAttribute('aria-pressed',String($(id).classList.contains('active'))));
+
+
+// Public-land overnight route planner. It is an independent overlay and never alters the active route.
+const BLM_FEATURE_QUERY='https://gis.blm.gov/natl/rest/services/lands/BLM_Natl_SMA_Cached_BLM_Only/MapServer/2/query';
+const NFS_OWNED_QUERY='https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_LandsAreaStatistics_01/MapServer/0/query';
+const publicLandGeometryCache=new Map();
+function suggestFingerprint(){return stops.filter(x=>!x.skipped).map(x=>`${x.id}:${Number(x.lat).toFixed(4)},${Number(x.lon).toFixed(4)}`).join('|')}
+function pointInRings(lon,lat,rings){let inside=false;for(const ring of rings||[]){let hit=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1];if(((yi>lat)!==(yj>lat))&&(lon<(xj-xi)*(lat-yi)/(yj-yi+1e-20)+xi))hit=!hit;}if(hit)inside=!inside;}return inside}
+function pointInFeature(pt,feature){return pointInRings(pt.lon,pt.lat,feature.geometry?.rings||[])}
+async function queryPublicLand(stop,radiusKm){
+ // Radius expands until mapped BLM / Forest Service-owned land is found. This is not capped at the old 20 km search.
+ const key=`${stop.lat.toFixed(3)},${stop.lon.toFixed(3)}:${radiusKm}`;
+ if(publicLandGeometryCache.has(key))return publicLandGeometryCache.get(key);
+ const geom=encodeURIComponent(JSON.stringify({x:stop.lon,y:stop.lat,spatialReference:{wkid:4326}}));
+ const spatial=`&geometry=${geom}&geometryType=esriGeometryPoint&inSR=4326&distance=${radiusKm}&units=esriSRUnit_Kilometer&spatialRel=esriSpatialRelIntersects&outSR=4326&returnGeometry=true&outFields=*&resultRecordCount=1500`;
+ const defs=[{url:BLM_FEATURE_QUERY,where:'1%3D1',type:'BLM'},{url:NFS_OWNED_QUERY,where:'ownerclassification%3D%27USDA%20FOREST%20SERVICE%27',type:'NFS'}];
+ const urls=defs.map(d=>d.url+'?where='+d.where+spatial);
+ async function queryLayerAll(base){
+  const idUrl=base+'&returnIdsOnly=true&returnGeometry=false&f=json',ir=await fetch(idUrl,{signal:AbortSignal.timeout(30000)});if(!ir.ok)throw Error('Public-land boundary service unavailable');const ij=await ir.json();if(ij.error)throw Error(ij.error.message||'Public-land query failed');const ids=ij.objectIds||[];if(!ids.length)return [];
+  const pages=[];for(let i=0;i<ids.length;i+=250){const chunk=ids.slice(i,i+250).join(','),u=base.replace(/\?.*$/,'')+'?objectIds='+chunk+'&outFields=*&returnGeometry=true&outSR=4326&f=json',r=await fetch(u,{signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error('Could not retrieve public-land polygon geometry');const j=await r.json();if(j.error)throw Error(j.error.message||'Public-land geometry request failed');pages.push(...(j.features||[]));}
+  return pages;
+ }
+ const data=await Promise.all(urls.map(async (url,i)=>{
+  try{return await queryLayerAll(url)}catch(distanceError){
+   // Some ArcGIS map layers do not expose distance queries; use an expanding geodesic-sized envelope as a compatible fallback.
+   const dLat=radiusKm/111.32,dLon=Math.min(360,radiusKm/(111.32*Math.max(.05,Math.cos(stop.lat*Math.PI/180)))),xmin=Math.max(-180,stop.lon-dLon),xmax=Math.min(180,stop.lon+dLon),ymin=Math.max(-90,stop.lat-dLat),ymax=Math.min(90,stop.lat+dLat),where=defs[i].where;
+   const fallback=`${defs[i].url}?where=${where}&geometry=${[xmin,ymin,xmax,ymax].join(',')}&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&returnGeometry=true&outFields=*`;
+   try{return await queryLayerAll(fallback)}catch(fallbackError){throw Error(`${defs[i].type} land query failed: ${fallbackError.message||distanceError.message}`)}
+  }
+ }));
+ const features=[...data[0].map(f=>({...f,landType:'BLM'})),...data[1].map(f=>({...f,landType:'National Forest System'}))];
+ publicLandGeometryCache.set(key,features);if(publicLandGeometryCache.size>24)publicLandGeometryCache.delete(publicLandGeometryCache.keys().next().value);return features;
+}
+function nearestPointOnRing(stop,ring){
+ let best=null,bestD=Infinity;const cos=Math.max(.05,Math.cos(stop.lat*Math.PI/180));
+ for(let i=0;i<ring.length-1;i++){const a=ring[i],b=ring[i+1],ax=(a[0]-stop.lon)*111.32*cos,ay=(a[1]-stop.lat)*111.32,bx=(b[0]-stop.lon)*111.32*cos,by=(b[1]-stop.lat)*111.32,dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/(dx*dx+dy*dy||1))),x=ax+t*dx,y=ay+t*dy,d=x*x+y*y;if(d<bestD){bestD=d;best={lon:stop.lon+x/(111.32*cos),lat:stop.lat+y/111.32,distance:Math.sqrt(d)}}}
+ return best;
+}
+function nearestLandCandidate(stop,features){
+ let best=null;
+ for(const f of features){const rings=f.geometry?.rings||[];if(!rings.length)continue;
+  if(pointInFeature({lat:stop.lat,lon:stop.lon},f)){const c={lat:stop.lat,lon:stop.lon,distance:0,feature:f};if(!best||c.distance<best.distance)best=c;continue}
+  const edge=rings.map(r=>nearestPointOnRing(stop,r)).filter(Boolean).sort((a,b)=>a.distance-b.distance)[0];if(!edge)continue;
+  const outer=rings[0],centroid=outer.reduce((a,p)=>[a[0]+p[0]/outer.length,a[1]+p[1]/outer.length],[0,0]);
+  let inside=null;
+  for(const t of [.002,.01,.025,.05,.1,.2,.35,.5,.7]){const pt={lon:edge.lon+(centroid[0]-edge.lon)*t,lat:edge.lat+(centroid[1]-edge.lat)*t};if(pointInFeature(pt,f)){inside=pt;break}}
+  if(!inside){const pt={lon:centroid[0],lat:centroid[1]};if(pointInFeature(pt,f))inside=pt}
+  if(!inside)continue;
+  const cos=Math.cos(stop.lat*Math.PI/180),distance=Math.hypot((inside.lon-stop.lon)*111.32*cos,(inside.lat-stop.lat)*111.32);
+  if(!best||distance<best.distance)best={...inside,distance,feature:f};
+ }
+ if(!best)return null;const f=best.feature;return {lat:best.lat,lon:best.lon,distance:best.distance,landType:f.landType,landName:f.attributes?.ADMIN_UNIT_NAME||f.attributes?.nfslandunitname||f.attributes?.adminunitname||f.landType,source:f.landType==='BLM'?'BLM Surface Management Agency':'USFS Land Area Statistics'};
+}
+async function findNearestPublicLand(stop,requestId){
+ const radii=[25,50,100,200,400,800,1600,3200,6400,12800,20000];
+ for(const radius of radii){if(requestId!==suggestedRouteRequest)throw Error('Search cancelled');$('suggestStatus').textContent=`Searching for the nearest mapped public land around ${stop.name} · expanding to ${radius.toLocaleString()} km…`;
+  const features=await queryPublicLand(stop,radius),candidate=nearestLandCandidate(stop,features);if(candidate)return candidate;
+ }
+ throw Error(`No mapped BLM or Forest Service-owned land was returned anywhere within the global search range of ${stop.name}. Check the boundary services and try again.`);
+}
+async function buildSuggestedRoute(){
+ const id=++suggestedRouteRequest,pts=stops.filter(x=>!x.skipped);suggestedRouteFingerprint=suggestFingerprint();suggestedRouteLayer.clearLayers();suggestedRoutePoints=[];
+ if(pts.length<1){$('suggestStatus').textContent='Add a stop to generate public-land overnight candidates.';$('suggestStats').textContent='';return}
+ suggestedRouteBusy=true;$('suggestStatus').textContent='Checking official BLM and Forest Service land polygons near each stop…';$('confirmSuggested').disabled=$('saveSuggestedPlan').disabled=true;
+ try{
+  const candidates=[];
+  for(const stop of pts){if(id!==suggestedRouteRequest)return;const nearest=await findNearestPublicLand(stop,id);candidates.push({...nearest,afterStopId:stop.id,afterStopName:stop.name});}
+  if(id!==suggestedRouteRequest)return;
+  // Interleave each original destination with a candidate public-land overnight area.
+  const routePoints=[];pts.forEach((s,i)=>{routePoints.push({lat:s.lat,lon:s.lon,name:s.name,kind:'trip'});routePoints.push({...candidates[i],name:`${candidates[i].landType} overnight candidate`,kind:'sleep'});});
+  if(routePoints.length>100)throw Error('Too many stops for one route request.');
+  const coords=routePoints.map(p=>`${p.lon},${p.lat}`).join(';'),url=`https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&geometries=geojson&steps=false&alternatives=true`;
+  const r=await fetch(url,{signal:AbortSignal.timeout(25000)});if(!r.ok)throw Error('Driving route service unavailable');const d=await r.json();if(d.code!=='Ok'||!d.routes?.length)throw Error('No drivable road route could be snapped to all suggested overnight candidates.');
+  if(id!==suggestedRouteRequest)return;
+  const best=d.routes.reduce((a,b)=>b.duration<a.duration?b:a,d.routes[0]);
+  L.geoJSON(best.geometry,{style:{color:'#b47d42',weight:5,opacity:.96,dashArray:'11 9',lineCap:'butt'}}).addTo(suggestedRouteLayer);
+  candidates.forEach((c,i)=>L.circleMarker([c.lat,c.lon],{radius:7,color:'#fff',weight:2,fillColor:'#b47d42',fillOpacity:1}).bindPopup(`<b>${esc(c.landType)} overnight candidate ${i+1}</b><div>${esc(c.landName||'Public land')}</div><small>${c.distance.toFixed(1)} km from ${esc(c.afterStopName||'your stop')} · boundary candidate, not a campsite</small>`).addTo(suggestedRouteLayer));
+  suggestedRoutePoints=candidates.map(c=>({...c}));$('suggestStatus').textContent='Nearest mapped public-land candidates found for every stop. The solid route remains unchanged until you choose an action.';$('suggestStats').textContent=`${candidates.length} nearest public-land areas · ${candidates.map(c=>c.distance.toFixed(0)+' km').join(' / ')} from stops · ${Math.round(best.distance/1609.344)} mi · ${fmtTime(best.duration/60)} driving`;
+  if(suggestedRouteEnabled&&!map.hasLayer(suggestedRouteLayer))suggestedRouteLayer.addTo(map);
+  $('confirmSuggested').disabled=$('saveSuggestedPlan').disabled=false;
+ }catch(e){if(id===suggestedRouteRequest){$('suggestStatus').textContent=e.message||'Could not build a public-land overnight route.';$('suggestStats').textContent='No candidate route has been drawn. The original route is untouched.';suggestedRoutePoints=[];}}
+ finally{if(id===suggestedRouteRequest)suggestedRouteBusy=false;}
+}
+function scheduleSuggestedRoute(){if(!suggestedRouteEnabled)return;const fp=suggestFingerprint();if(fp===suggestedRouteFingerprint)return;suggestedRouteFingerprint=fp;clearTimeout(suggestedRouteTimer);suggestedRouteTimer=setTimeout(buildSuggestedRoute,850)}
+function toggleSuggestedRoute(){suggestedRouteEnabled=!suggestedRouteEnabled;const b=$('toggleSuggestedRoute');b.classList.toggle('active',suggestedRouteEnabled);b.setAttribute('aria-pressed',String(suggestedRouteEnabled));$('suggestPanel').classList.toggle('visible',suggestedRouteEnabled);if(suggestedRouteEnabled){if(!map.hasLayer(suggestedRouteLayer))suggestedRouteLayer.addTo(map);suggestedRouteFingerprint='';buildSuggestedRoute();}else{suggestedRouteRequest++;suggestedRouteLayer.clearLayers();if(map.hasLayer(suggestedRouteLayer))map.removeLayer(suggestedRouteLayer);}}
+$('toggleSuggestedRoute').onclick=toggleSuggestedRoute;
+$('hideSuggestPanel').onclick=()=>{$('suggestPanel').classList.remove('visible')};
+function addSuggestedSleepStops(targetStops){const result=[];targetStops.forEach(s=>{result.push({...s});const c=suggestedRoutePoints.find(x=>x.afterStopId===s.id);if(c)result.push({id:makeId(),lat:c.lat,lon:c.lon,name:`${c.landType} overnight candidate`,stay:1,cost:0,notes:`Suggested sleeping-area candidate on mapped ${c.landType} land (${c.landName||'land unit'}). Verify camping permission, road access, closures, fire restrictions and stay limits before arrival. Source: ${c.source}.`,booked:false,skipped:false,arrival:'',suggestedSleep:true,landType:c.landType});});return result}
+$('confirmSuggested').onclick=()=>{if(!suggestedRoutePoints.length||suggestedRouteBusy)return;if(!confirm('Add the suggested public-land overnight candidates to this trip? This will update the active trip route.'))return;stops=addSuggestedSleepStops(stops);suggestedRouteEnabled=false;clearTimeout(suggestedRouteTimer);$('toggleSuggestedRoute').classList.remove('active');$('toggleSuggestedRoute').setAttribute('aria-pressed','false');$('suggestPanel').classList.remove('visible');if(map.hasLayer(suggestedRouteLayer))map.removeLayer(suggestedRouteLayer);suggestedRouteLayer.clearLayers();suggestedRouteFingerprint='';render();route();};
+$('saveSuggestedPlan').onclick=()=>{if(!suggestedRoutePoints.length||suggestedRouteBusy)return;const name=$('suggestPlanName').value.trim()||'Public lands route';const snap=currentSnapshot();snap.id=makeId();snap.tripName=name;snap.stops=addSuggestedSleepStops(stops);snap.updatedAt=new Date().toISOString();trips.unshift(snap);persistTrips();suggestedRouteEnabled=false;clearTimeout(suggestedRouteTimer);applySnapshot(snap);renderTripPicker();$('toggleSuggestedRoute').classList.remove('active');$('toggleSuggestedRoute').setAttribute('aria-pressed','false');$('suggestPanel').classList.remove('visible');if(map.hasLayer(suggestedRouteLayer))map.removeLayer(suggestedRouteLayer);suggestedRouteLayer.clearLayers();suggestedRouteFingerprint='';};
+$('toggleSuggestedRoute').setAttribute('aria-pressed','false');
+const renderBeforeSuggested=render;render=function(){renderBeforeSuggested();scheduleSuggestedRoute()};
+
+load();if(!persistentStorageAvailable)$('saveState').textContent='Session only · download a backup';if(!stops.length){renderStops();renderMarkers();renderDetails();renderStats();renderTimeline();renderBudget();renderFeatures();}applyFeatures();renderTripPicker();route();setTimeout(()=>map.invalidateSize(),350);
+
+// Neo Ecoterra workspace navigation: panels are independent, closable, and animated.
+function setWorkspacePanel(which,open){const panel=$(which==='journey'?'journeyPanel':'detailsPanel'),btn=$(which==='journey'?'railJourney':'railDetails');panel.classList.toggle('panel-collapsed',!open);btn.classList.toggle('active',open);btn.setAttribute('aria-pressed',String(open));$('mainWorkspace').classList.toggle(which+'-closed',!open);setTimeout(()=>map.invalidateSize({pan:false}),360)}
+function toggleWorkspacePanel(which){const panel=$(which==='journey'?'journeyPanel':'detailsPanel');setWorkspacePanel(which,panel.classList.contains('panel-collapsed'))}
+document.querySelectorAll('[data-worktab]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.worktab;setWorkspacePanel('journey',true);document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===key));['plan','find','budget'].forEach(k=>$(`${k}Pane`).classList.toggle('hidden',k!==key));document.querySelectorAll('[data-worktab]').forEach(t=>t.classList.toggle('active',t===b));if(key==='find')map.invalidateSize();}));
+$('railJourney').onclick=()=>{setWorkspacePanel('journey',true);document.querySelector('[data-worktab="plan"]').click()};$('railDetails').onclick=()=>toggleWorkspacePanel('details');$('closeJourney').onclick=()=>setWorkspacePanel('journey',false);$('closeDetails').onclick=()=>setWorkspacePanel('details',false);
+$('railLayers').onclick=e=>{e.stopPropagation();$('layersToggle').click();const open=$('layerDock').classList.contains('open');$('railLayers').classList.toggle('active',open);$('railLayers').setAttribute('aria-pressed',String(open))};
+$('closeLayers').onclick=()=>{$('layerDock').classList.remove('open');$('layersToggle').setAttribute('aria-expanded','false');$('layersToggle').querySelector('span:last-child').textContent='⌃';$('railLayers').classList.remove('active');$('railLayers').setAttribute('aria-pressed','false')};
+$('railFieldKit').onclick=()=>openHub();
+$('layersToggle').addEventListener('click',()=>{setTimeout(()=>{const open=$('layerDock').classList.contains('open');$('railLayers').classList.toggle('active',open);$('railLayers').setAttribute('aria-pressed',String(open))},0)});
+
+
+</script>
+<div id="carStudio" role="dialog" aria-label="Car conversion studio" aria-hidden="true"></div>
+<script id="cs-script">
+(()=>{'use strict';
+const $=id=>document.getElementById(id),VER='2.5.0';
+const KEY='nomad-car-studio-v1',mem={};
+const st={get:k=>{try{return localStorage.getItem(k)}catch(e){return mem[k]||null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}};
+const PLY={baltic:{n:'Baltic birch plywood',c:0xffffff,p:{.5:62,.625:72,.75:88}},birch:{n:'Sanded birch plywood',c:0xf3dfb4,p:{.5:48,.625:58,.75:72}},pine:{n:'Sanded pine plywood',c:0xe9c987,p:{.5:36,.625:42,.75:52}},sande:{n:'Sande plywood (budget)',c:0xd9a35f,p:{.5:30,.625:36,.75:44}}};
+const D={ph:14,pt:.75,bs:-6,pl:80,w1:46,w2:38,mat:3,bays:3,b1:30,spine:1,sh:3,sd:9,sw:36,sht:22,ply:'baltic',price:0,paint:'#b9c0c7',ext:1,ex:0};
+const F=[['ph','Platform height above floor',6,26,.5],['pl','Platform length',50,100,1],['bs','Bed front position (0 = mid-cabin)',-20,10,1],['w1','Width in cabin section',30,52,.5],['w2','Width in trunk section',28,46,.5],['mat','Mattress thickness',0,6,.5],['bays','Storage bays',2,5,1],['b1','Head-end bay length',12,50,1],['sh','Number of shelves',2,5,1],['sw','Shelf unit width',20,46,1],['sd','Shelf depth',5,14,.5],['sht','Shelf unit height',12,30,1]];
+/* est = rough interior estimate, NOT a Honda figure. Replace with your own verified tape-measure value. */
+const M=[['apw','Cabin-to-trunk opening width (seatbacks removed)',44,'Narrowest side-to-side gap where the rear seatback used to be.'],['apt','Opening top: floor to underside of parcel shelf',38,'Measure from the cabin floor straight up at the opening.'],['tw','Trunk width between wheel wells at platform height',38,'Measure at the height your platform top will sit.'],['cw','Cabin width at platform height (rear doors)',46,'Door panel to door panel, rear seat area, at platform height.'],['rh','Floor to headliner at the head end',45,'Carpet to headliner behind the front seats.'],['tl','Trunk floor to underside of trunk lid (shelf area)',22,'Measure near the back wall of the trunk.'],['tdep','Opening to trunk back wall (floor level)',36,'Along the floor from the opening to the trunk back wall.']];
+const EST={};M.forEach(m=>EST[m[0]]=m[2]);
+const FLAGS=['Rear seat belts: retractors and anchors are safety equipment. Do not remove or block them without checking the Honda service manual.','Side-curtain airbags run along the roof rails and pillars. Do not drill, screw or build into those areas.','The panel behind the rear seat is part of the body. Confirm what is structural before cutting or modifying it.','Child-seat (LATCH) anchors sit at the rear seat. Check whether you can leave them accessible.','Rear seat cushion: decide whether it stays. It takes up bay height if it does.','Spare tire, jack, trunk release cable and wiring: check nothing is trapped or blocked by your build.','Load and crash safety: nothing heavy should sit loose behind the front seats while driving. Strap down or latch storage.'];
+const STEPS=['Verify every measurement on the Measure tab','Check the seatback removal procedure and safety flags in the service manual','Remove rear seatbacks only. Keep belts, airbags and structure','Make cardboard templates for the opening and wheel wells','Confirm final dimensions and buy plywood','Cut and sand parts, then label them','Dry-fit the dividers and spine on the floor','Attach the deck to the dividers and cleats','Build and fit the trunk shelf unit','Finish and seal edges','Test: seat belts, doors, trunk, visibility, rattles','Add mattress and secure loose items'];
+const COMP=[['body','Exterior body',1],['glass','Glass',1],['roof','Roof & headliner',1],['interior','Dash, doors & carpet',1],['seats','Front seats',1],['rear','Rear seat cushion',0],['wheels','Wheels',1],['bulk','Rear bulkhead (structural)',1],['platform','Bed platform',1],['bays','Under-bed storage',1],['shelf','Trunk shelving',1],['mat','Mattress',1],['hw','Fasteners & brackets',1]];
+const FL=9,TF=11,AXE=48,XS=36;
+let S={cfg:{...D},meas:{},steps:[],saved:[],vis:{},tab:'design',cmp:-1};COMP.forEach(c=>S.vis[c[0]]=!!c[2]);
+try{const r=JSON.parse(st.get(KEY)||'null');if(r){S={...S,...r,cfg:{...D,...r.cfg},vis:{...S.vis,...r.vis}}}}catch(e){}
+let hist=[],hi=-1,T,scene,cam,ren,ctl,clip,raf=0,G={},shell=[],bodyMats=[],dyn,goal=null,sel='',ready=false,pend=0,ro;
+const lim=id=>{const m=S.meas[id];return m&&m.ok&&+m.v>0?+m.v:EST[id]};
+const isV=id=>{const m=S.meas[id];return !!(m&&m.ok&&+m.v>0)};
+const ver=id=>isV(id)?' (your verified value)':' (estimate)';
+const ceilAt=x=>{const a=FL+lim('rh'),b=TF+lim('tl');return x<=30?a:x>=58?b:a+(b-a)*(x-30)/28};
+const f1=n=>(Math.round(n*10)/10)+'"';
+function calc(c){const end=c.bs+c.pl,TE=AXE+lim('tdep'),yT=FL+c.ph+c.pt,top=yT+c.mat,L1=Math.min(c.pl,XS-c.bs),L2=Math.max(0,end-XS),w=[],add=(s,m,p)=>w.push({s,m,p});
+const tw=lim('tw'),cw=lim('cw'),apw=lim('apw'),apt=lim('apt'),pass=apt-top;let hc=1e9;for(let x=c.bs;x<=Math.min(end,c.bs+48);x+=2)hc=Math.min(hc,ceilAt(x)-top);const fc=ceilAt(end)-top;
+if(c.w2>tw&&L2>0)add('bad',`Trunk-section width ${f1(c.w2)} is wider than the ${f1(tw)} between the wheel wells${ver('tw')}.`,'platform');
+if(c.w1>cw)add('bad',`Cabin-section width ${f1(c.w1)} is wider than the ${f1(cw)} available${ver('cw')}.`,'platform');
+if(c.w2>apw&&L2>0)add('bad',`The ${f1(c.w2)} platform will not pass the ${f1(apw)} opening${ver('apw')}.`,'platform');
+if(pass<6)add('bad',`Only ${f1(pass)} of clearance above the mattress at the opening. The passage is blocked.`,'platform');else if(pass<10)add('warn',`Tight passage: ${f1(pass)} above the mattress at the opening${ver('apt')}.`,'platform');
+if(hc<12)add('bad',`Only ${f1(hc)} between mattress and ceiling over the torso. Too low to sleep.`,'platform');else if(hc<18)add('warn',`${f1(hc)} to the ceiling over the torso. You cannot sit up.`,'platform');
+if(fc<4)add('bad',`Only ${f1(fc)} under the trunk lid at the foot end.`,'platform');else if(fc<8)add('warn',`Foot end has ${f1(fc)} under the trunk lid. Feet may need to angle${ver('tl')}.`,'platform');
+if(end>TE-c.sd-.5)add('bad',`The bed runs ${f1(end-(TE-c.sd))} into the shelf unit.`,'shelf');
+if(c.sht>lim('tl'))add('bad',`Shelf unit is taller than the ${f1(lim('tl'))} trunk clearance${ver('tl')}.`,'shelf');
+if(c.sw>tw)add('bad',`Shelf unit width ${f1(c.sw)} exceeds the ${f1(tw)} trunk width${ver('tw')}.`,'shelf');
+const bl=Math.min(c.b1,(c.pl-c.b1)/(c.bays-1));if(bl<10)add('warn',`A bay is only ${f1(bl)} long. It is too short to be useful.`,'bays');
+if(c.pl<72)add('warn',`Sleeping length is ${f1(c.pl)}, which is under 6 ft.`,'platform');
+if(c.bs<-12)add('warn','Bed starts well forward. Check it does not touch the front seatbacks.','platform');
+return{end,TE,yT,top,L1,L2,pass,hc,fc,w,vol:((L1*c.w1+L2*c.w2)*c.ph)/1728,svol:(c.sw*c.sd*c.sht)/1728,bad:w.filter(x=>x.s==='bad').length}}
+function parts(c,k){const P=[],a=(g,n,q,l,wd,t)=>P.push({g,n,q,l,w:wd,t});
+a('platform','Deck, cabin section',1,k.L1,c.w1,c.pt);if(k.L2>0)a('platform','Deck, trunk section',1,k.L2,c.w2,c.pt);
+const nb=c.bays-1,front=c.bs<XS?c.w1:c.w2;a('bays','Front end panel',1,c.ph,front,c.pt);
+for(let j=0;j<nb;j++){const x=c.bs+c.b1+j*(c.pl-c.b1)/nb;a('bays',`Divider ${j+1}`,1,c.ph,x<XS?c.w1:c.w2,c.pt)}
+a('bays','Rear end panel',1,c.ph,k.L2>0?c.w2:c.w1,c.pt);if(c.spine)a('bays','Center spine',1,c.pl,c.ph,c.pt);
+a('shelf','Shelf uprights',2,c.sht,c.sd,c.pt);a('shelf','Shelf boards',c.sh,c.sw-2*c.pt,c.sd,c.pt);return P}
+const sheetPrice=c=>+c.price>0?+c.price:PLY[c.ply].p[c.pt];
+function cost(c,k){const P=parts(c,k),sp=sheetPrice(c),per={platform:0,bays:0,shelf:0,hw:0};let area=0;
+P.forEach(p=>{const ar=p.l*p.w*p.q;area+=ar;per[p.g]+=ar*1.15/4608*sp});
+const sheets=Math.ceil(area*1.15/4608),panels=P.reduce((s,p)=>s+p.q,0),br=4*(c.bays-1+(c.spine?1:0)),cleat=Math.ceil((2*c.pl)/12);
+const hw=[['Wood screws #8 × 1-1/4" (box of 100)',Math.ceil(panels*14/100),9],['3" steel L-brackets',br,1.3],['Wood glue (16 oz)',1,6],['1.5" × 1.5" lumber cleats (lineal ft)',cleat,1.2],['Sandpaper and edge finish',1,10],['Clear finish, quart (optional)',1,18]];
+per.hw=hw.reduce((s,h)=>s+h[1]*h[2],0);const ply=sheets*sp;return{P,area,sheets,sp,hw,per,ply,total:ply+per.hw}}
+/* ---------- textures & materials ---------- */
+const TX={};
+function tex(kind){if(TX[kind])return TX[kind];const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');
+if(kind==='face'){g.fillStyle='#e6c690';g.fillRect(0,0,256,256);for(let i=0;i<150;i++){g.strokeStyle=`rgba(${110+Math.random()*50|0},${70+Math.random()*40|0},40,${.05+Math.random()*.13})`;g.lineWidth=.5+Math.random()*1.6;g.beginPath();const y=Math.random()*256;g.moveTo(0,y);for(let x=0;x<=256;x+=32)g.lineTo(x,y+Math.sin(x/40+i)*3+(Math.random()-.5)*2);g.stroke()}}
+else{const U=kind==='eU';for(let i=0;i<9;i++){g.fillStyle=i%2?'#d2a766':'#f0d6a0';U?g.fillRect(i*256/9,0,256/9+1,256):g.fillRect(0,i*256/9,256,256/9+1)}g.strokeStyle='rgba(90,55,20,.5)';g.lineWidth=1;for(let i=1;i<9;i++){g.beginPath();U?(g.moveTo(i*256/9,0),g.lineTo(i*256/9,256)):(g.moveTo(0,i*256/9),g.lineTo(256,i*256/9));g.stroke()}}
+const t=new T.CanvasTexture(cv);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;t.encoding=T.sRGBEncoding;return TX[kind]=t}
+function plyMats(red){const col=PLY[S.cfg.ply].c,mk=(k,m)=>{const x=new T.MeshStandardMaterial({map:tex(k),color:col,roughness:.72});x.userData.em=red?0x661100:0;if(red)x.emissive.setHex(0x661100);return x};return{f:mk('face'),U:mk('eU'),V:mk('eV')}}
+const EDGE={y:{x:'V',z:'V'},x:{y:'U',z:'U'},z:{x:'U',y:'V'}};
+const faceMats=(pm,thin)=>['x','x','y','y','z','z'].map(ax=>ax===thin?pm.f:pm[EDGE[thin][ax]]);
+/* ---------- scene ---------- */
+const std=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.55,metalness:.1,side:T.DoubleSide},o||{}));
+const shm=(c,o)=>{const m=std(c,Object.assign({clipShadows:true},o||{}));m.clippingPlanes=[clip];shell.push(m);return m};
+function bx(grp,w,h,d,mat,x,y,z,rz){const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);if(rz)m.rotation.z=rz;m.castShadow=m.receiveShadow=true;grp.add(m);return m}
+function mkGroup(id){const g=new T.Group();g.userData.cid=id;g.visible=S.vis[id]!==false;return g}
+function sideShape(){const s=new T.Shape(),cy=12.6,r=15.5,dx=Math.sqrt(r*r-(cy-7)*(cy-7)),a=Math.atan2(7-cy,dx);s.moveTo(-89.7,7);
+[-55.3,49.8].forEach(x=>{s.lineTo(x-dx,7);s.absarc(x,cy,r,Math.PI-a,a,true)});
+[[89.7,7],[90.2,14],[90.2,27],[88.5,34],[86,37.4],[58,37.6],[30,56.5],[-6,56.5],[-40,35.5],[-42,35.5],[-84,30.5],[-88.5,26],[-90.2,18]].forEach(p=>s.lineTo(p[0],p[1]));
+const win=[[-32,38],[-7,54.5],[26,54.5],[50,38.8]],h=new T.Path();win.forEach((p,i)=>i?h.lineTo(p[0],p[1]):h.moveTo(p[0],p[1]));h.closePath();s.holes.push(h);return{s,win}}
+function buildCar(){const car=new T.Group();['body','glass','roof','interior','seats','rear','wheels'].forEach(id=>{G[id]=mkGroup(id);car.add(G[id])});
+const paint=new T.MeshStandardMaterial({color:S.cfg.paint,roughness:.28,metalness:.55,side:T.DoubleSide,clipShadows:true});paint.clippingPlanes=[clip];shell.push(paint);bodyMats.push(paint);
+const dark=shm(0x1a1d21),carpet=shm(0x2b2f33,{roughness:.95}),trim=shm(0x3a3f45,{roughness:.8}),glassM=shm(0x9fc6da,{transparent:true,opacity:.28,roughness:.05,metalness:.2,depthWrite:false}),chrome=shm(0xcfd6dc,{metalness:.9,roughness:.2});
+const {s,win}=sideShape();[1,-1].forEach(sd=>{const g=new T.ExtrudeGeometry(s,{depth:1.5,bevelEnabled:false});const m=new T.Mesh(g,paint);m.position.z=sd>0?33:-34.5;m.castShadow=m.receiveShadow=true;G.body.add(m);
+const gl=new T.Mesh(new T.ShapeGeometry(new T.Shape(win.map(p=>new T.Vector2(p[0],p[1])))),glassM);gl.position.z=sd*33.75;G.glass.add(gl);
+[-36,4.5,39].forEach(x=>bx(G.body,.3,26,.15,dark,x,25,sd*34.6));[-6,26].forEach(x=>bx(G.body,5,.8,.5,chrome,x,35,sd*34.8));
+bx(G.body,3,3,5,paint,-34,39.5,sd*37,0);bx(G.body,2.5,17,1.6,dark,5.5,46,sd*33.8);
+bx(G.interior,76,26,1.4,trim,2,24,sd*31.8);bx(G.interior,30,2.5,3,carpet,0,26.5,sd*30.4)});
+bx(G.body,46,1,62,paint,-65,32.85,0,.1147);bx(G.body,28,1,60,paint,72,37.3,0);bx(G.body,2.5,17,64,paint,-89.3,19,0);bx(G.body,2.5,19,64,paint,89.5,21,0);
+bx(G.body,174,1.5,58,dark,0,6.8,0);bx(G.body,1.2,4,10,shm(0xffffee,{emissive:0xcccc99}),-90.6,27,24);bx(G.body,1.2,4,10,shm(0xffffee,{emissive:0xcccc99}),-90.6,27,-24);
+const tl=shm(0xff2a2a,{emissive:0x880000});bx(G.body,1.2,4,10,tl,90.3,31,26);bx(G.body,1.2,4,10,tl,90.3,31,-26);
+bx(G.roof,36,.9,66,paint,12,56.1,0);bx(G.roof,40,.5,56,shm(0xb9b5a6,{roughness:.95}),12,54.1,0);
+bx(G.glass,40,.5,56,glassM,-23,46,0,.554);bx(G.glass,33.8,.5,56,glassM,44,47,0,-.597);
+bx(G.interior,36,1,56,carpet,-24,FL-.5,0);bx(G.interior,44,1,56,carpet,22,FL-.5,0);bx(G.interior,12,12,62,trim,-36,24,0);bx(G.interior,12,4,62,trim,-36,32,0);
+bx(G.interior,24,8,9,trim,-16,13,0);const sw=new T.Mesh(new T.TorusGeometry(5.5,.7,8,20),dark);sw.rotation.y=Math.PI/2;sw.position.set(-30,31,17);G.interior.add(sw);
+const seat=shm(0x30363c,{roughness:.9});[-17,17].forEach(z=>{bx(G.seats,20,4,19,seat,-22,14,z);bx(G.seats,4.5,24,19,seat,-10,26,z,-.26);bx(G.seats,3,6,10,seat,-5.5,40.5,z)});
+bx(G.rear,26,7,50.5,seat,27,FL+3.5,0);
+[[-55.3,29.5],[49.8,29.95]].forEach(a=>[1,-1].forEach(sd=>{const w=new T.Group();const tire=new T.Mesh(new T.CylinderGeometry(12.6,12.6,8.5,28),new T.MeshStandardMaterial({color:0x151515,roughness:.95}));const rim=new T.Mesh(new T.CylinderGeometry(8.6,8.6,8.7,18),new T.MeshStandardMaterial({color:0xaeb6bd,metalness:.85,roughness:.3}));
+const hub=new T.Mesh(new T.CylinderGeometry(2.4,2.4,8.9,10),new T.MeshStandardMaterial({color:0x2a2a2a}));[tire,rim,hub].forEach(m=>{m.rotation.x=Math.PI/2;m.castShadow=true;w.add(m)});w.position.set(a[0],12.6,sd*a[1]);G.wheels.add(w)}));
+[1,-1].forEach(sd=>{const g=new T.CylinderGeometry(14.5,14.5,14,20);g.rotateX(Math.PI/2);const m=new T.Mesh(g,carpet);m.position.set(49.8,12.6,sd*26);m.castShadow=m.receiveShadow=true;G.interior.add(m);bx(G.interior,28,10,14,carpet,49.8,14,sd*26)});
+scene.add(car)}
+function disp(o){o.traverse(n=>{if(n.geometry)n.geometry.dispose();if(n.material)[].concat(n.material).forEach(m=>{if(!m.map||m.userData.em!==undefined)m.dispose()})})}
+function buildConv(){if(!ready)return;if(dyn){scene.remove(dyn);disp(dyn)}dyn=new T.Group();const c=S.cfg,k=calc(c),cs=cost(c,k);
+['platform','bays','shelf','mat','hw','bulk'].forEach(id=>{G[id]=mkGroup(id);dyn.add(G[id])});
+const red=p=>k.w.some(x=>x.s==='bad'&&x.p===p),pmD=plyMats(red('platform')),pmB=plyMats(red('bays')),pmS=plyMats(red('shelf'));
+const mk=(pm,grp,w,h,d,thin,x,y,z)=>bx(grp,w,h,d,faceMats(pm,thin),x,y,z),yT=k.yT,ex=c.ex,pt=c.pt,end=k.end,TE=k.TE;
+const hwTop=new T.Group();hwTop.position.y=ex*16;G.hw.add(hwTop);G.platform.position.y=ex*16;G.mat.position.y=ex*34;G.shelf.position.y=ex*18;
+mk(pmD,G.platform,k.L1,pt,c.w1,'y',c.bs+k.L1/2,FL+c.ph+pt/2,0);if(k.L2>0)mk(pmD,G.platform,k.L2,pt,c.w2,'y',XS+k.L2/2,FL+c.ph+pt/2,0);
+if(c.mat>0){const m=std(0x24415f,{roughness:.95});bx(G.mat,k.L1,c.mat,c.w1-1,m,c.bs+k.L1/2,yT+c.mat/2,0);if(k.L2>0)bx(G.mat,k.L2,c.mat,c.w2-1,m,XS+k.L2/2,yT+c.mat/2,0)}
+const nb=c.bays-1,xs=[c.bs+pt/2];for(let j=0;j<nb;j++)xs.push(c.bs+c.b1+j*(c.pl-c.b1)/nb);xs.push(end-pt/2);
+const wood=std(0xcfa56a,{roughness:.8}),steel=std(0x8d959c,{metalness:.8,roughness:.35});let bn=0;
+xs.forEach(x=>{const wd=x<XS?c.w1:c.w2;mk(pmB,G.bays,pt,c.ph,wd,'x',x,FL+c.ph/2,0);[1,-1].forEach(sd=>{bx(G.hw,1.6,2.4,.12,steel,x+(x<end/2?pt/2+.1:-pt/2-.1)*0,FL+c.ph-1.4,sd*(wd/2-2));bn++})});
+if(c.spine)mk(pmB,G.bays,c.pl,c.ph,pt,'z',c.bs+c.pl/2,FL+c.ph/2,0);
+[[c.bs,k.L1,c.w1],[XS,k.L2,c.w2]].forEach(a=>{if(a[1]>0)[1,-1].forEach(sd=>bx(G.bays,a[1],1.5,1.5,wood,a[0]+a[1]/2,FL+c.ph-.75-pt*0,sd*(a[2]/2-1.5)))});
+const sg=new T.CylinderGeometry(.19,.19,.08,8),sc=Math.ceil(c.pl/8)*2*2,im=new T.InstancedMesh(sg,steel,sc),mm=new T.Matrix4();let n=0;
+[[c.bs,k.L1,c.w1],[XS,k.L2,c.w2]].forEach(a=>{if(a[1]>0)for(let x=a[0]+3;x<a[0]+a[1]&&n<sc;x+=8)[1,-1].forEach(sd=>{if(n<sc){mm.setPosition(x,yT+.04,sd*(a[2]/2-1.1));im.setMatrixAt(n++,mm)}})});im.count=n;hwTop.add(im);
+const sx=TE-c.sd/2;[1,-1].forEach(sd=>mk(pmS,G.shelf,c.sd,c.sht,pt,'z',sx,TF+c.sht/2,sd*(c.sw/2-pt/2)));
+for(let i=0;i<c.sh;i++)mk(pmS,G.shelf,c.sd,pt,c.sw-2*pt,'y',sx,TF+pt/2+i*(c.sht-pt)/(c.sh-1),0);
+const apw=lim('apw'),apt=lim('apt'),bm=shm(0x2b2f33,{roughness:.9});
+bx(G.bulk,2,18-FL,56,bm,AXE-1,(FL+18)/2,0);bx(G.bulk,2,8,56,bm,AXE-1,apt+4,0);[1,-1].forEach(sd=>bx(G.bulk,2,apt-18,26-apw/2,bm,AXE-1,(apt+18)/2,sd*(apw/4+13)));
+bx(G.bulk,TE-AXE,.8,52,bm,(AXE+TE)/2,TF-.4,0);bx(G.bulk,.8,23,52,bm,TE+.4,TF+11.5,0);
+scene.add(dyn);G.hw.userData.cs=cs;dyn.userData.k=k;dyn.userData.cs=cs;COMP.forEach(a=>{if(G[a[0]])G[a[0]].visible=S.vis[a[0]]!==false});hl(sel)}
+function hl(id){Object.keys(G).forEach(k=>G[k].traverse(o=>{if(o.isMesh||o.isInstancedMesh)[].concat(o.material).forEach(m=>{if(m.emissive){if(m.userData.em===undefined)m.userData.em=m.emissive.getHex();m.emissive.setHex(k===id?0x244a70:m.userData.em)}})}))}
+/* ---------- init 3D ---------- */
+const load=s=>new Promise((r,j)=>{const e=document.createElement('script');e.src=s;e.onload=r;e.onerror=()=>j(new Error(s));document.head.appendChild(e)});
+async function init3D(){const msg=$('csMsg');try{if(!window.THREE)await load('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js');if(!THREE.OrbitControls)await load('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js');T=THREE;
+const cv=$('csCanvas');ren=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;ren.localClippingEnabled=true;ren.outputEncoding=T.sRGBEncoding;ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=1.05;
+scene=new T.Scene();cam=new T.PerspectiveCamera(40,1,.3,1500);clip=new T.Plane(new T.Vector3(0,0,-1),0);
+scene.add(new T.HemisphereLight(0xdceaff,0x4a5a68,.95));const sun=new T.DirectionalLight(0xfff4e0,1.15);sun.position.set(120,220,150);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-150,right:150,top:150,bottom:-150,far:600});sun.shadow.bias=-.0004;sun.shadow.normalBias=.4;scene.add(sun);
+const pl=new T.PointLight(0xfff0d8,.55,160);pl.position.set(15,48,0);scene.add(pl);
+const gr=new T.Mesh(new T.PlaneGeometry(800,800),new T.ShadowMaterial({opacity:.28}));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;scene.add(gr);const grid=new T.GridHelper(240,24,0xcbb7a1,0xe2d5c6);grid.material.transparent=true;grid.material.opacity=.3;grid.position.y=.02;scene.add(grid);
+ctl=new T.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.minDistance=.5;ctl.maxDistance=600;ctl.screenSpacePanning=true;
+buildCar();ready=true;buildConv();view('iso',true);
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();msg.style.display='flex';msg.textContent='The 3D view lost its graphics context. Close and reopen Car Conversion to restore it.'});
+let dn=null;cv.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);cv.addEventListener('pointerup',e=>{if(dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<4)pick(e);dn=null});
+ro=new ResizeObserver(size);ro.observe($('csMain'));size()}
+catch(e){msg.style.display='flex';msg.innerHTML='<div><b>The 3D view could not start.</b><br>It needs WebGL and an internet connection to load the three.js library from a CDN. Planning, costs and measurements below still work.<br><small>'+String(e.message||e).replace(/</g,'&lt;')+'</small></div>'}}
+function size(){const m=$('csMain');if(!ren||!m.clientWidth)return;ren.setSize(m.clientWidth,m.clientHeight,false);cam.aspect=m.clientWidth/m.clientHeight;cam.updateProjectionMatrix()}
+const VW={iso:[[-150,110,185],[12,22,0]],side:[[0,32,270],[0,28,0]],top:[[0,330,.01],[0,0,0]],rear:[[260,52,45],[40,28,0]],int:[[-2,41,0],[60,22,0]],bed:[[40,48,70],[40,20,0]]};
+function view(n,now){const v=VW[n];if(!v||!cam)return;goal={p:new T.Vector3(...v[0]),t:new T.Vector3(...v[1]),n:now?1:40};if(n==='int'){cam.near=.3}}
+function tick(){raf=requestAnimationFrame(tick);if(!ren)return;if(goal){const a=1/goal.n;cam.position.lerp(goal.p,a);ctl.target.lerp(goal.t,a);if(--goal.n<=0)goal=null}ctl.update();ren.render(scene,cam)}
+function pick(e){const r=$('csCanvas').getBoundingClientRect(),v=new T.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1),rc=new T.Raycaster();rc.setFromCamera(v,cam);
+const objs=[];Object.keys(G).forEach(k=>{if(G[k].visible)G[k].traverse(o=>{if(o.isMesh)objs.push(o)})});const h=rc.intersectObjects(objs,false);
+let id='';if(h.length){let o=h[0].object;while(o&&!o.userData.cid)o=o.parent;id=o?o.userData.cid:''}sel=id;hl(sel);card()}
+function card(){const b=$('csCard');if(!sel){b.style.display='none';return}const c=S.cfg,k=dyn.userData.k,cs=dyn.userData.cs,pn=PLY[c.ply].n+` ${c.pt}"`,nm=COMP.find(a=>a[0]===sel)[1];
+const I={platform:[`Cabin section ${f1(k.L1)} × ${f1(c.w1)}${k.L2>0?`, trunk section ${f1(k.L2)} × ${f1(c.w2)}`:''}, ${c.pt}" thick. Top surface ${f1(k.yT)} above ground.`,pn,'The sleeping deck. It runs from behind the front seats through the opening into the trunk.',cs.per.platform],
+bays:[`${c.bays} bays, ${f1(c.ph)} tall inside, about ${k.vol.toFixed(1)} cu ft gross. Bay lengths: head end ${f1(c.b1)}, others ${f1((c.pl-c.b1)/(c.bays-1))}.`,pn,'Open compartments for luggage, gear, clothes and food. They open toward the sides, so reach them through the rear doors.',cs.per.bays],
+shelf:[`${f1(c.sw)} wide × ${f1(c.sd)} deep × ${f1(c.sht)} tall, ${c.sh} shelves, about ${k.svol.toFixed(1)} cu ft.`,pn,'Shelves at the back of the trunk. They face the cabin and sit beyond the end of the bed.',cs.per.shelf],
+mat:[`${f1(c.mat)} thick over ${f1(c.pl)} of deck.`,'Foam or roll-up pad (not costed)','Sleeping surface.',0],hw:['Screws every 8" on the deck edge, 3" L-brackets at each divider.','Steel hardware','Holds the deck, dividers and spine together.',cs.per.hw],
+bulk:['Position and opening are estimates.','Existing body panel','Structural. Do not cut or modify until you have inspected it.',0],rear:['Hidden by default.','Existing seat','The cushion can stay, but it fills part of the bay beneath it.',0]}[sel]||['Part of the existing 2013 Civic.','Factory part','Shown for context.',0];
+b.style.display='block';b.innerHTML=`<h4>${nm}</h4>${I[0]}<br><b>Material:</b> ${I[1]}<br>${I[2]}${I[3]?`<br><b class="cs-est">Estimated material cost: $${I[3].toFixed(0)}</b>`:''}<br><small class="cs-est">All dimensions are estimates until verified in the car.</small>`}
+/* ---------- UI ---------- */
+function save(){st.set(KEY,JSON.stringify({notes:S.notes,cfg:S.cfg,meas:S.meas,steps:S.steps,saved:S.saved,vis:S.vis}));const e=$('csSave');if(e)e.textContent='Saved on this device'}
+function snap(){const j=JSON.stringify(S.cfg);if(hist[hi]===j)return;hist=hist.slice(0,hi+1);hist.push(j);hi=hist.length-1}
+function undo(d){const n=hi+d;if(n<0||n>=hist.length)return;hi=n;S.cfg={...D,...JSON.parse(hist[hi])};refresh(true)}
+function refresh(full){if(full)renderSide();upd3D();warns();save()}
+function upd3D(){if(!ready)return;cancelAnimationFrame(pend);pend=requestAnimationFrame(()=>{bodyMats.forEach(m=>{m.color.set(S.cfg.paint)});bodyMats.forEach(m=>{m.transparent=S.cfg.ext<1;m.opacity=S.cfg.ext;m.depthWrite=S.cfg.ext>=1});buildConv()})}
+function warns(){const k=calc(S.cfg),w=$('csWarn');if(!w)return;const b=$('csBadge'),bad=k.bad,wr=k.w.length-bad;
+w.innerHTML=k.w.length?k.w.map(x=>`<div class="cs-w ${x.s}">${x.s==='bad'?'Does not fit: ':'Check: '}${x.m}</div>`).join(''):'<div class="cs-w ok">Everything fits the current estimates. Verify in the car before cutting.</div>';
+b.className='cs-badge '+(bad?'bad':wr?'warn':'ok');b.textContent=bad?`${bad} fit problem${bad>1?'s':''}`:wr?`${wr} to check`:'Fits (estimates)';
+const m=$('csMet');if(m)m.innerHTML=`<tr><td>Platform top</td><td>${f1(k.yT)} off ground (${f1(S.cfg.ph+S.cfg.pt)} above floor)</td></tr><tr><td>Ceiling gap over torso</td><td>${f1(k.hc)}</td></tr><tr><td>Gap at foot end</td><td>${f1(k.fc)}</td></tr><tr><td>Gap at opening</td><td>${f1(k.pass)}</td></tr><tr><td>Under-bed storage</td><td>${k.vol.toFixed(1)} cu ft gross</td></tr><tr><td>Shelf volume</td><td>${k.svol.toFixed(1)} cu ft</td></tr>`;
+if($('csPane-parts').classList.contains('on'))renderParts()}
+function slider(f){const v=S.cfg[f[0]];return`<div class="cs-row"><label for="cs_${f[0]}">${f[1]}</label><input type="range" id="cs_${f[0]}" data-k="${f[0]}" min="${f[2]}" max="${f[3]}" step="${f[4]}" value="${v}"><input type="number" data-k="${f[0]}" min="${f[2]}" max="${f[3]}" step="${f[4]}" value="${v}"></div>`}
+function renderSide(){const c=S.cfg,tb=(id,n)=>`<button class="action ${S.tab===id?'on':''}" data-tab="${id}">${n}</button>`;
+$('csSideIn').innerHTML=`<div class="cs-tabs">${tb('design','Design')}${tb('parts','Parts & cost')}${tb('measure','Measure')}${tb('build','Build')}</div>
+<div class="cs-pane ${S.tab==='design'?'on':''}" id="csPane-design"><div id="csWarn"></div><table class="cs-t" id="csMet"></table>
+<h3>Dimensions <small class="cs-est">(estimates)</small></h3>${F.map(slider).join('')}
+<div class="cs-row"><label>Plywood</label><select class="field" data-k="ply" style="grid-column:1/3">${Object.keys(PLY).map(k=>`<option value="${k}" ${c.ply===k?'selected':''}>${PLY[k].n}</option>`).join('')}</select></div>
+<div class="cs-row"><label>Plywood thickness</label><select class="field" data-k="pt" style="grid-column:1/3">${[.5,.625,.75].map(t=>`<option value="${t}" ${c.pt===t?'selected':''}>${t}"</option>`).join('')}</select></div>
+<label class="cs-chk"><input type="checkbox" data-k="spine" ${c.spine?'checked':''}> Center spine panel (splits bays left and right)</label>
+<h3>View</h3><div class="cs-row"><label>Exterior opacity</label><input type="range" data-k="ext" min=".05" max="1" step=".05" value="${c.ext}"><span>${Math.round(c.ext*100)}%</span></div>
+<div class="cs-row"><label>Exploded construction view</label><input type="range" data-k="ex" min="0" max="1" step=".05" value="${c.ex}"><span>${Math.round(c.ex*100)}%</span></div>
+<div class="cs-row"><label>Paint color</label><input type="color" data-k="paint" value="${c.paint}"></div>
+<h3>Show or hide</h3>${COMP.map(a=>`<label class="cs-chk"><input type="checkbox" data-v="${a[0]}" ${S.vis[a[0]]?'checked':''}> ${a[1]}</label>`).join('')}
+<h3>Saved designs</h3><div style="display:flex;gap:6px"><input class="field" id="csName" placeholder="Name this design"><button class="action" id="csSaveCfg">Save</button></div>
+${S.saved.map((s,i)=>`<div class="cs-m"><b>${s.name.replace(/</g,'&lt;')}</b> <button class="action" data-load="${i}">Load</button> <button class="action" data-cmp="${i}">Compare</button> <button class="action" data-del="${i}">Delete</button></div>`).join('')||'<p class="cs-est">No saved designs yet.</p>'}<div id="csCmp"></div></div>
+<div class="cs-pane ${S.tab==='parts'?'on':''}" id="csPane-parts"></div><div class="cs-pane ${S.tab==='measure'?'on':''}" id="csPane-measure"></div><div class="cs-pane ${S.tab==='build'?'on':''}" id="csPane-build"></div>`;
+renderMeasure();renderBuild();renderParts();warns();if(S.cmp>=0)showCmp(S.cmp)}
+function renderParts(){const c=S.cfg,k=calc(c),cs=cost(c,k),nv=M.filter(m=>isV(m[0])).length,all=nv===M.length,e=$('csPane-parts');if(!e)return;
+e.innerHTML=`<div class="cs-w ${all?'ok':'bad'}">${all?'Sizes use your verified measurements. Still dry-fit before final cuts.':`ESTIMATE ONLY. ${nv} of ${M.length} measurements verified. Do not cut wood from this list.`}</div>
+<h3>Plywood: ${PLY[c.ply].n} ${c.pt}"</h3><table class="cs-t"><tr><th>Part</th><th>Qty</th><th>Size (in)</th></tr>${cs.P.map(p=>`<tr><td>${p.n}</td><td>${p.q}</td><td class="${all?'':'cs-est'}">${(+p.l.toFixed(1))} × ${(+p.w.toFixed(1))} × ${p.t}</td></tr>`).join('')}</table>
+<p>Total ${(cs.area/144).toFixed(1)} sq ft + 15% waste = <b>${cs.sheets} sheet${cs.sheets>1?'s':''}</b> (4×8 equivalent).</p>
+<div class="cs-row"><label>Price per sheet ($). Ballpark default $${PLY[c.ply].p[c.pt]}. Enter your local price.</label><input type="number" id="csPrice" min="0" value="${c.price||''}" placeholder="${PLY[c.ply].p[c.pt]}"></div>
+<h3>Hardware & supplies</h3><table class="cs-t">${cs.hw.map(h=>`<tr><td>${h[0]}</td><td>${h[1]}</td><td>$${(h[1]*h[2]).toFixed(0)}</td></tr>`).join('')}</table>
+<h3 class="cs-est">Estimated total: $${cs.total.toFixed(0)} (plywood $${cs.ply.toFixed(0)})</h3><small>Ballpark US prices, not live quotes. The mattress is not included. No cutting diagram is provided because sizes are not verified.</small>
+<div style="display:flex;gap:6px;margin-top:10px"><button class="action" id="csPrint">Print checklist</button><button class="action" id="csCopy">Copy shopping list</button></div>`}
+function renderMeasure(){const e=$('csPane-measure');e.innerHTML=`<p>Measure the car, enter the number, then tick <b>verified</b>. Verified values replace estimates in every warning and part size.</p>`+M.map(m=>{const v=S.meas[m[0]]||{};return`<div class="cs-m"><b>${m[1]}</b><br><small>${m[3]}</small><br><span class="cs-est">Estimate: ${m[2]}"</span> <input type="number" step=".25" min="0" data-m="${m[0]}" value="${v.v||''}" placeholder="your inches"> <label><input type="checkbox" data-mv="${m[0]}" ${v.ok?'checked':''}> verified</label></div>`}).join('')+`<h3>Inspect before building</h3>${FLAGS.map(f=>`<div class="cs-chk">⚠ <span>${f}</span></div>`).join('')}<small>The 2013 Civic LX exterior specs below are published by Honda: length 179.4", width 69.0", height 56.5", wheelbase 105.1", track 59.0" front / 59.9" rear, trunk 12.5 cu ft. Interior build dimensions are NOT published, so they are estimates.</small>`}
+function renderBuild(){const e=$('csPane-build'),d=STEPS.filter((s,i)=>S.steps[i]).length;e.innerHTML=`<b>${d} of ${STEPS.length} steps done</b><div class="cs-prog"><i style="width:${d/STEPS.length*100}%"></i></div>`+STEPS.map((s,i)=>`<label class="cs-chk"><input type="checkbox" data-s="${i}" ${S.steps[i]?'checked':''}> ${s}</label>`).join('')+`<h3>Notes</h3><textarea class="field" id="csNotes" rows="5" placeholder="Build notes, reusable tips, supplier links...">${(S.notes||'').replace(/</g,'&lt;')}</textarea>`}
+function showCmp(i){const s=S.saved[i];if(!s)return;S.cmp=i;const a=calc(s.cfg),b=calc(S.cfg),ca=cost(s.cfg,a),cb=cost(S.cfg,b),r=(n,x,y)=>`<tr><td>${n}</td><td>${x}</td><td>${y}</td></tr>`;
+$('csCmp').innerHTML=`<table class="cs-t"><tr><th></th><th>${s.name.replace(/</g,'&lt;')}</th><th>Current</th></tr>${r('Length',f1(s.cfg.pl),f1(S.cfg.pl))}${r('Platform height',f1(s.cfg.ph),f1(S.cfg.ph))}${r('Storage cu ft',a.vol.toFixed(1),b.vol.toFixed(1))}${r('Head gap',f1(a.hc),f1(b.hc))}${r('Fit problems',a.bad,b.bad)}${r('Est. cost','$'+ca.total.toFixed(0),'$'+cb.total.toFixed(0))}</table>`}
+function listText(){const c=S.cfg,k=calc(c),cs=cost(c,k);return`Nomad Studio car conversion shopping list (ESTIMATE)\n${PLY[c.ply].n} ${c.pt}": ${cs.sheets} sheets @ $${cs.sp}\n`+cs.hw.map(h=>`${h[1]} x ${h[0]}`).join('\n')+`\nEstimated total: $${cs.total.toFixed(0)}`}
+function bind(){const root=$('carStudio');
+root.addEventListener('input',e=>{const t=e.target,kk=t.dataset.k;if(kk){let v=t.type==='checkbox'?(t.checked?1:0):t.type==='color'||t.tagName==='SELECT'&&kk==='ply'?t.value:+t.value;if(kk==='ply')v=t.value;if(typeof v==='number'&&isNaN(v))return;S.cfg[kk]=v;root.querySelectorAll(`[data-k="${kk}"]`).forEach(o=>{if(o!==t&&o.type!=='checkbox')o.value=v});if(kk==='b1'||kk==='bays'){S.cfg.b1=Math.min(S.cfg.b1,S.cfg.pl-10)}upd3D();warns();save();clearTimeout(snap.t);snap.t=setTimeout(snap,400)}
+else if(t.id==='csPrice'){S.cfg.price=+t.value||0;save();renderPartsKeep()}
+else if(t.dataset.m){S.meas[t.dataset.m]={...(S.meas[t.dataset.m]||{}),v:t.value};if(!t.value)S.meas[t.dataset.m].ok=false;save();upd3D();warns()}
+else if(t.id==='csNotes'){S.notes=t.value;save()}});
+root.addEventListener('change',e=>{const t=e.target;if(t.dataset.v){S.vis[t.dataset.v]=t.checked;if(G[t.dataset.v])G[t.dataset.v].visible=t.checked;save()}
+else if(t.dataset.mv){const m=S.meas[t.dataset.mv]||{};if(t.checked&&!(+m.v>0)){t.checked=false;alert('Enter a measurement first.');return}S.meas[t.dataset.mv]={...m,ok:t.checked};save();upd3D();warns();renderBuild()}
+else if(t.dataset.s){S.steps[+t.dataset.s]=t.checked;save();renderBuild()}
+else if(t.dataset.k){snap();renderSide()}
+else if(t.id==='csImp'){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(j.app!=='nomad-car-studio')throw Error('This is not a Car Studio export.');S={...S,cfg:{...D,...j.cfg},meas:j.meas||{},steps:j.steps||[],saved:j.saved||[],vis:{...S.vis,...j.vis},notes:j.notes||''};snap();refresh(true)}catch(x){alert('Import failed: '+x.message)}};r.readAsText(t.files[0]);t.value=''}});
+root.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+if(t.dataset.tab){S.tab=t.dataset.tab;renderSide()}else if(t.dataset.view)view(t.dataset.view);
+else if(t.id==='csSaveCfg'){const n=$('csName').value.trim()||'Design '+(S.saved.length+1);S.saved.push({name:n,cfg:{...S.cfg}});save();renderSide()}
+else if(t.dataset.load){S.cfg={...D,...S.saved[+t.dataset.load].cfg};snap();refresh(true)}else if(t.dataset.del){S.saved.splice(+t.dataset.del,1);S.cmp=-1;save();renderSide()}else if(t.dataset.cmp)showCmp(+t.dataset.cmp);
+else if(t.id==='csPrint')window.print();else if(t.id==='csCopy'){navigator.clipboard.writeText(listText()).then(()=>t.textContent='Copied',()=>alert(listText()))}
+else if(t.id==='csClose')close();else if(t.id==='csUndo')undo(-1);else if(t.id==='csRedo')undo(1);else if(t.id==='csReset'){if(!cam)return;view('iso');sel='';hl('');card()}
+else if(t.id==='csCut'){if(!clip)return;const on=clip.constant>1e4;const sgn=cam.position.z>=0?-1:1;clip.normal.set(0,0,sgn);clip.constant=on?0:1e5;t.textContent=on?'Cutaway: on':'Cutaway: off'}
+else if(t.id==='csExp'){const j={app:'nomad-car-studio',schema:1,version:VER,cfg:S.cfg,meas:S.meas,steps:S.steps,saved:S.saved,vis:S.vis,notes:S.notes,exportedAt:new Date().toISOString()},a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(j,null,2)],{type:'application/json'}));a.download='nomad-car-studio-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),999)}
+else if(t.id==='csImpBtn')$('csImp').click()});
+document.addEventListener('keydown',e=>{if(!root.classList.contains('open'))return;const tg=e.target.tagName;if(e.key==='Escape')close();if((e.metaKey||e.ctrlKey)&&e.key==='z'&&tg!=='INPUT'&&tg!=='TEXTAREA'){e.preventDefault();undo(e.shiftKey?1:-1)}
+if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT')return;const n={1:'iso',2:'side',3:'top',4:'rear',5:'int',6:'bed'}[e.key];if(n)view(n);if(e.key==='r'||e.key==='R')view('iso')})}
+function renderPartsKeep(){const e=$('csPane-parts'),y=e.parentElement.scrollTop;renderParts();$('csPrice').focus();e.parentElement.scrollTop=y}
+function shellHTML(){return`<div class="cs-head"><h2>Car conversion studio · 2013 Honda Civic LX sedan</h2><span class="pill" id="csSave">Saved on this device</span><button class="action" id="csUndo" title="Undo (Ctrl/⌘ Z)">↶</button><button class="action" id="csRedo" title="Redo (Shift Ctrl/⌘ Z)">↷</button><button class="action" id="csExp" title="Download designs, measurements and progress">Export ↓</button><button class="action" id="csImpBtn">Import ↑</button><input type="file" id="csImp" accept=".json" hidden><button class="primary" id="csClose" title="Esc">Done</button></div>
+<div class="cs-body"><div class="cs-side"><div id="csSideIn"></div></div><div class="cs-main" id="csMain"><canvas id="csCanvas"></canvas>
+<div class="cs-bar"><button data-view="iso" title="Key 1">Overview</button><button data-view="side" title="Key 2">Side</button><button data-view="top" title="Key 3">Top</button><button data-view="rear" title="Key 4">Rear / trunk</button><button data-view="int" title="Key 5">Interior</button><button data-view="bed" title="Key 6">Bed close-up</button><button id="csCut">Cutaway: on</button><button id="csReset" title="Key R">Reset camera</button></div>
+<div class="cs-badge ok" id="csBadge"></div><div class="cs-card" id="csCard" style="display:none"></div><div class="cs-msg" id="csMsg"></div></div></div>`}
+let inited=false;
+async function open(){const r=$('carStudio');if(!inited){r.innerHTML=shellHTML();bind();inited=true;snap();renderSide();r.classList.add('open');r.setAttribute('aria-hidden','false');await init3D()}else{r.classList.add('open');r.setAttribute('aria-hidden','false')}
+if(ren&&!raf)tick();size()}
+function close(){const r=$('carStudio');r.classList.remove('open');r.setAttribute('aria-hidden','true');cancelAnimationFrame(raf);raf=0;save()}
+const ob=$('carOpen');if(ob)ob.addEventListener('click',()=>{open()});
+window.__cs={calc,cost,parts,S,buildCar,D,lim};
+})();
+</script>
+<!--SHELL-->
+<div class="ns-home" id="ns-home">
+ <header class="ns-top"><div class="ns-word">nomad</div><div class="ns-date" id="nsDate"></div><button class="ns-k" id="nsPalBtn" type="button"><span>Search apps and trips</span><kbd>⌘K</kbd></button></header>
+ <section class="ns-hero">
+  <div><h1 id="nsHello">Welcome back.</h1><p id="nsTripLine">Pick up where you left off, or start somewhere new.</p>
+   <div class="ns-stats" id="nsStats"></div>
+   <div class="ns-cta"><button class="ns-btn ns-primary" data-go="plan" type="button">Continue planning</button><button class="ns-btn" data-go="car" type="button">Open car studio</button></div></div>
+  <figure class="ns-photo"><img id="nsPhoto" alt="Forest canopy in soft light" loading="lazy" src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=70" onerror="this.remove()"><figcaption>Field reference</figcaption></figure>
+ </section>
+ <div class="ns-label">Your apps</div>
+ <div id="nsHomeApps"></div>
+</div>
+<nav class="ns-hub" id="ns-hub" aria-label="Apps">
+ <button class="ns-tile" data-go="home" type="button" title="Home"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="ns-name">Home</span></button>
+ <span class="ns-dsep"></span>
+ <button class="ns-tile" data-go="plan" type="button" title="Trip planner"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="ns-name">Trip planner</span><span class="ns-desc">Route, stops, drive times and map layers.</span></button>
+ <button class="ns-tile" data-go="trips" type="button" title="Trips"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span><span class="ns-name">Trips</span><span class="ns-desc">Open, filter and back up saved trips.</span></button>
+ <button class="ns-tile" data-go="camp" type="button" title="Camping"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M12 3c2 3 4 4.5 4 7.5a4 4 0 0 1-8 0c0-1.5.8-2.5 1.5-3.2.2 1.5 1 2.4 2 2.7C11 8 11.2 5.5 12 3z"/><path d="M5 20l14-4M5 16l14 4"/></svg></span><span class="ns-name">Camping</span><span class="ns-desc">Score campsites and find free places to sleep.</span></button>
+ <button class="ns-tile" data-go="kit" type="button" title="Field kit"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M3 20 12 4l9 16z"/><path d="M12 4v16M9 20l3-6 3 6"/></svg></span><span class="ns-name">Field kit</span><span class="ns-desc">Safety check-ins, supplies, weather and closures.</span></button>
+ <button class="ns-tile" data-go="budget" type="button" title="Budget"><span class="ns-ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg></span><span class="ns-name">Budget</span><span class="ns-desc">Fuel and costs for the current route.</span></button>
+ <button class="ns-tile" data-go="car" type="button" title="Car studio"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M3 15l2-5c.4-1 1.3-2 3-2h8c1.7 0 2.6 1 3 2l2 5v3H3z"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/><path d="M5.5 11h13"/></svg></span><span class="ns-name">Car studio</span><span class="ns-desc">Design the Civic bed build in 3D.</span></button>
+ <button class="ns-tile" data-go="settings" type="button" title="Settings"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span class="ns-name">Settings</span><span class="ns-desc">Map provider, features, data and shortcuts.</span></button>
+</nav>
+<section class="ns-page" id="ns-trips"><div class="ns-in"><h2>Your trips</h2><p class="ns-sub">Trips save on this Mac as you work. Download a backup now and then.</p>
+ <div class="ns-btnrow" style="margin-bottom:16px"><input class="field" id="nsTripFilter" placeholder="Filter trips by name" style="max-width:300px"><button class="ns-btn ns-primary" data-proxy="newTrip" data-then="plan" type="button">New trip</button><button class="ns-btn" data-proxy="saveFileBtn" type="button">Back up all trips</button><button class="ns-btn" data-proxy="openFileBtn" type="button">Restore from backup</button></div>
+ <div id="nsTripsSlot"></div></div></section>
+<section class="ns-page" id="ns-settings"><div class="ns-in"><h2>Settings</h2><p class="ns-sub">Tune Nomad Studio to the way you travel.</p><div class="ns-cols">
+ <div class="ns-card"><h3>Your name</h3><p>Used for the greeting on the home screen.</p><input class="field" id="nsName" autocomplete="off"></div>
+ <div id="nsMapSlot"></div>
+ <div class="ns-card"><h3>Your data</h3><p>Trips save in this browser. Back up to a file before clearing browser data. Car studio designs have their own Export button inside Car studio.</p><div class="ns-btnrow"><button class="ns-btn" data-proxy="saveFileBtn" type="button">Back up trips</button><button class="ns-btn" data-proxy="openFileBtn" type="button">Restore trips</button><button class="ns-btn" data-proxy="exportMenuBtn" data-then="plan" type="button">Export current trip</button></div></div>
+ <div id="nsFeatSlot"></div>
+ <div class="ns-card"><h3>Keyboard shortcuts</h3><div class="ns-keys"><kbd>⌘K</kbd><span>Search apps, trips and field kit sections</span><kbd>⌥1–8</kbd><span>Jump to an app (1 is Home)</span><kbd>Esc</kbd><span>Close a page and go home</span><kbd>Double-click</kbd><span>Add a stop on the map</span><kbd>1–6, R</kbd><span>Car studio camera views and reset</span></div></div>
+ <div class="ns-card"><h3>About</h3><p>Nomad Studio 3.1 “Hearth”. Accounts, sync and shared photos are free, through Supabase. Source on GitHub. Maps, routing and the 3D library need an internet connection.</p></div>
+</div></div></section>
+<div class="ns-pal" id="nsPal" role="dialog" aria-label="Search"><div class="ns-pal-box"><input id="nsPalIn" placeholder="Go to an app, trip or field kit section…" autocomplete="off"><div class="ns-pal-list" id="nsPalList"></div></div></div>
+<!--/SHELL-->
+<style id="cs-style">
+#carStudio{position:fixed;inset:0 0 var(--dock) 0;z-index:25;display:none;grid-template-rows:auto 1fr;background:var(--paper);color:var(--ink);font:13px/1.45 var(--sans)}
+#carStudio.open{display:grid}#carStudio *{box-sizing:border-box}
+.cs-head{display:flex;gap:7px;align-items:center;padding:14px 18px 10px;flex-wrap:wrap}.cs-head h2{margin:0 auto 0 0;font:400 24px var(--serif)}
+.cs-body{display:grid;grid-template-columns:minmax(310px,380px) 1fr;gap:12px;padding:0 12px;min-height:0}
+.cs-side{overflow:auto;padding:0 14px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.cs-tabs{display:flex;gap:3px;margin:0 -14px 12px;position:sticky;top:0;padding:10px 14px;background:var(--card);z-index:2;border-bottom:1px solid var(--line)}
+.cs-tabs button{flex:1;padding:6px 4px;font-size:12.5px}.cs-tabs .on{background:var(--walnut)!important;color:#fff!important;border-color:var(--walnut)!important}
+.cs-pane{display:none}.cs-pane.on{display:block}
+.cs-main{position:relative;min-height:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:linear-gradient(#fdfbf7,#f1e8dc 62%,#e3d4c2)}
+#csCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.cs-bar{position:absolute;left:12px;top:12px;display:flex;gap:4px;flex-wrap:wrap;max-width:calc(100% - 150px);background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:999px;padding:4px}
+.cs-bar button{background:transparent;color:var(--ink2);border:0;border-radius:999px;padding:6px 11px;cursor:pointer;font-size:12px}.cs-bar button:hover{background:var(--linen)}
+.cs-card{position:absolute;left:12px;bottom:12px;max-width:340px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh2);padding:12px 14px;font-size:12.5px}.cs-card h4{margin:0 0 4px;font:500 15px var(--serif)}
+.cs-badge{position:absolute;right:12px;top:12px;padding:6px 12px;border-radius:999px;font-weight:600;font-size:12px}
+.cs-badge.ok{background:#e7eedf;color:#3f5230}.cs-badge.bad{background:#f6dcd4;color:#8a2f1d}.cs-badge.warn{background:#f5e7cc;color:#7a5414}
+.cs-msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:30px;background:rgba(251,248,243,.94);color:var(--ink2)}
+.cs-row{display:grid;grid-template-columns:1fr 72px;gap:2px 8px;align-items:center;margin-bottom:8px}.cs-row label{grid-column:1/3;font-size:12px;color:var(--muted)}.cs-row input[type=range]{width:100%}.cs-row input[type=number]{padding:4px 6px}
+.cs-side h3{margin:16px 0 6px;font:500 15px var(--serif)}
+.cs-w{padding:7px 10px;border-radius:9px;margin:4px 0;font-size:12.5px}.cs-w.bad{background:#fbece7;border:1px solid #ecc2b5;color:#7d2c1c}.cs-w.warn{background:#fbf3e2;border:1px solid #ead3a3;color:#6e4c12}.cs-w.ok{background:#eff4e9;border:1px solid #cddcbd;color:#3f5230}
+.cs-t{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0}.cs-t td,.cs-t th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cs-est{color:#9a6a2e}.cs-ver{color:var(--moss)}
+.cs-side .cs-m{border:1px solid var(--line);border-radius:10px;padding:9px;margin-bottom:7px}.cs-side .cs-m input[type=number]{width:90px;display:inline-block}
+.cs-prog{height:7px;background:var(--linen);border-radius:4px;overflow:hidden;margin:4px 0 10px}.cs-prog i{display:block;height:100%;background:var(--caramel)}
+.cs-chk{display:flex;gap:7px;align-items:flex-start;margin:4px 0;font-size:12.5px}
+@media(max-width:820px){.cs-body{grid-template-columns:1fr;grid-template-rows:50vh 1fr}.cs-main{order:-1}}
+@media print{body{overflow:visible!important;height:auto!important}body>*:not(#carStudio){display:none!important}#carStudio{position:static!important;display:block!important;background:#fff}.cs-head,.cs-main,.cs-tabs{display:none!important}.cs-body{display:block}.cs-side{border:0;box-shadow:none;overflow:visible}.cs-pane{display:none!important}.cs-pane.on{display:block!important}}
+</style>
+<script id="hearth-shell">
+(()=>{'use strict';
+const $=id=>document.getElementById(id),body=document.body,hub=$('ns-hub'),RM=matchMedia('(prefers-reduced-motion: reduce)');
+let cur='home',sup=0;const ls={get:(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const mp=()=>{try{return map}catch(e){return null}},tripsArr=()=>{try{return trips}catch(e){return[]}};
+/* move existing cards into app pages; their buttons keep working because handlers are bound by id */
+const mv=(modal,slot)=>{const g=$(modal)&&$(modal).querySelector('.glass');if(g&&$(slot))$(slot).appendChild(g)};
+mv('tripModal','nsTripsSlot');mv('mapSettingsModal','nsMapSlot');mv('featureModal','nsFeatSlot');
+const hint=document.querySelector('#planPane>.muted');if(hint)hint.textContent='Search for a place, or double-click the map to add a stop.';
+const oOpen=window.openHub,oClose=window.closeHub;
+const tiles=[...hub.querySelectorAll('.ns-tile')];
+function apply(a,o){const prev=cur;
+ if(prev==='car'&&a!=='car'){const cs=$('carStudio');if(cs&&cs.classList.contains('open')&&$('csClose')){sup=1;$('csClose').click();sup=0}}
+ if(prev==='kit'&&a!=='kit'&&oClose){sup=1;try{oClose()}catch(e){}sup=0}
+ cur=a;body.dataset.app=a;(a==='home'?$('nsHomeApps'):body).appendChild(hub);
+ tiles.forEach(t=>t.classList.toggle('on',t.dataset.go===(o.tile||a)));
+ if(a==='home')home();
+ if(a==='plan'){setTimeout(()=>{const m=mp();if(m)m.invalidateSize()},60);if(o.budget&&$('railBudget'))$('railBudget').click()}
+ if(a==='kit'&&oOpen){if(o.tab||!$('nomadHub').classList.contains('open'))oOpen(o.tab||'scout')}
+ if(a==='car'){const cs=$('carStudio');if(!cs||!cs.classList.contains('open'))$('carOpen').click()}
+ if(a==='trips'){try{showTripManager()}catch(e){}filt()}
+ if(a==='settings'){$('nsName').value=ls.get('ns-name','Brandon');if($('mapSettingsBtn'))$('mapSettingsBtn').click()}
+ ls.set('ns-last',a)}
+function go(a,o){o=o||{};if(a==='camp'){a='kit';o.tab=o.tab||'scout';o.tile='camp'}if(a==='budget'){a='plan';o.budget=1;o.tile='budget'}
+ if(a==='kit'&&!o.tile)o.tile='kit';
+ const big=(cur==='home')!==(a==='home');
+ if(big&&document.startViewTransition&&!RM.matches)document.startViewTransition(()=>apply(a,o));else apply(a,o)}
+window.nsGo=go;
+if(oOpen)window.openHub=t=>go('kit',{tab:t||'scout'});
+if(oClose)window.closeHub=()=>{sup=1;try{oClose()}catch(e){}sup=0;if(cur==='kit')go('plan')};
+function home(){const h=new Date().getHours(),n=ls.get('ns-name','Brandon');
+ $('nsHello').textContent=(h<5?'Late night':h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(n?`, ${n}.`:'.');
+ $('nsDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+ const tn=($('tripName')&&$('tripName').value)||'Untitled road trip',st=+(($('mapStops')||{}).textContent||0),d=($('distanceStat')||{}).textContent||'—',t=($('timeStat')||{}).textContent||'—',nt=tripsArr().length;
+ $('nsTripLine').innerHTML=st?`You're working on <b>${tn.replace(/</g,'&lt;')}</b>. Pick up where you left off.`:`<b>${tn.replace(/</g,'&lt;')}</b> has no stops yet. Open the planner and double-click the map to add one.`;
+ $('nsStats').innerHTML=st?`<div><b>${st}</b><span>stops</span></div><div><b>${d}</b><span>distance</span></div><div><b>${t}</b><span>driving</span></div><div><b>${nt}</b><span>saved trips</span></div>`:`<div><b>${nt}</b><span>saved trips</span></div>`}
+function filt(){const q=($('nsTripFilter').value||'').toLowerCase();document.querySelectorAll('#tripListManager .routeitem').forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(q)?'':'none'})}
+/* events */
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&!g.closest('.ns-pal')){go(g.dataset.go);return}
+ const p=e.target.closest('[data-proxy]');if(p){const t=p.dataset.then;if(t)go(t);setTimeout(()=>{const b=$(p.dataset.proxy);if(b)b.click()},t?120:0);return}
+ if(e.target.closest('#tripListManager [data-open-trip]'))setTimeout(()=>go('plan'),30)});
+$('nsTripFilter').addEventListener('input',filt);$('nsName').addEventListener('input',e=>ls.set('ns-name',e.target.value.trim()));
+/* keep legacy modals and panels in sync with the app model */
+const MOD={tripModal:'trips',featureModal:'settings',mapSettingsModal:'settings'};
+Object.keys(MOD).forEach(id=>{const m=$(id);if(!m)return;new MutationObserver(()=>{if(m.style.display&&m.style.display!=='none'){m.style.display='none';if(cur!==MOD[id])go(MOD[id])}}).observe(m,{attributes:true,attributeFilter:['style','class']})});
+const cs=$('carStudio');if(cs)new MutationObserver(()=>{if(!sup&&cur==='car'&&!cs.classList.contains('open'))go('home')}).observe(cs,{attributes:true,attributeFilter:['class']});
+const nh=$('nomadHub');if(nh)new MutationObserver(()=>{if(!sup&&cur==='kit'&&!nh.classList.contains('open'))go('plan')}).observe(nh,{attributes:true,attributeFilter:['class']});
+const csObs=new MutationObserver(()=>{const c=$('csClose');if(c){c.textContent='Done';csObs.disconnect()}});if(cs)csObs.observe(cs,{childList:true});
+/* command palette */
+const KIT=[['scout','Camp Scout'],['free','Free camping options'],['sleep','Sleep setup'],['cozy','Cozy car details'],['safety','Safety and check-ins'],['living','Daily living'],['conditions','Weather and closures']];
+let items=[],si=0;
+function pal(open){const p=$('nsPal');p.classList.toggle('open',open);if(open){$('nsPalIn').value='';fill();setTimeout(()=>$('nsPalIn').focus(),0)}}
+function fill(){const q=$('nsPalIn').value.toLowerCase();items=[];
+ tiles.forEach(t=>items.push({l:t.title,k:'App',f:()=>go(t.dataset.go)}));KIT.forEach(k=>items.push({l:k[1],k:'Field kit',f:()=>go('kit',{tab:k[0]})}));
+ tripsArr().forEach(t=>items.push({l:t.tripName||'Untitled trip',k:`Trip · ${(t.stops||[]).length} stops`,f:()=>{const s=$('tripPicker');if(s){s.value=t.id;s.dispatchEvent(new Event('change'))}go('plan')}}));
+ items=items.filter(i=>!q||i.l.toLowerCase().includes(q)||i.k.toLowerCase().includes(q)).slice(0,30);si=0;draw()}
+function draw(){$('nsPalList').innerHTML=items.map((i,n)=>`<button type="button" data-i="${n}" class="${n===si?'sel':''}">${i.l.replace(/</g,'&lt;')}<span>${i.k}</span></button>`).join('')||'<div class="muted" style="padding:12px">Nothing matches.</div>'}
+$('nsPalIn').addEventListener('input',fill);$('nsPalList').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){pal(false);items[+b.dataset.i].f()}});
+$('nsPal').addEventListener('click',e=>{if(e.target.id==='nsPal')pal(false)});$('nsPalBtn').addEventListener('click',()=>pal(true));
+$('nsPalIn').addEventListener('keydown',e=>{if(e.key==='ArrowDown'){si=Math.min(items.length-1,si+1);draw();e.preventDefault()}else if(e.key==='ArrowUp'){si=Math.max(0,si-1);draw();e.preventDefault()}else if(e.key==='Enter'&&items[si]){pal(false);items[si].f()}else if(e.key==='Escape')pal(false)});
+const ORDER=['home','plan','trips','camp','kit','budget','car','settings'];
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal(!$('nsPal').classList.contains('open'));return}
+ if(e.altKey&&/^Digit[1-8]$/.test(e.code)){e.preventDefault();go(ORDER[+e.code.slice(5)-1]);return}
+ const tg=(e.target.tagName||'');if(e.key==='Escape'&&!$('nsPal').classList.contains('open')&&['trips','settings','kit'].includes(cur)&&!/INPUT|TEXTAREA|SELECT/.test(tg))go('home')});
+const oAF=window.applyFeatures;const fixTabs=()=>{const t=document.querySelector('#journeyPanel .tab.active')||document.querySelector('#journeyPanel .tab:not(.hidden)');if(t)t.click()};if(oAF)window.applyFeatures=function(){const r=oAF.apply(this,arguments);fixTabs();return r};fixTabs();
+body.dataset.app='home';apply('home',{});
+})();
+</script>
+<!--ACCOUNTS-->
+<style id="ns-accounts-css">
+body.ns-locked>*:not(script):not(style){visibility:hidden}
+.ns-acct{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px 4px 4px;cursor:pointer;color:var(--ink2)}
+.ns-av{width:30px;height:30px;border-radius:50%;background:var(--walnut);color:#fff;display:grid;place-items:center;font:600 13px var(--sans)}
+.ns-sync{font-size:12px;color:var(--muted)}
+.ns-utable{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}.ns-utable th,.ns-utable td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}.ns-utable th{font-weight:600;color:var(--muted);font-size:12px}
+.ns-card.ns-wide{grid-column:1/-1}
+.ns-shared{max-width:1180px;margin:30px auto 0}.ns-shared[hidden]{display:none}
+.ns-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.ns-strip figure{margin:0;border-radius:16px;overflow:hidden;background:var(--linen);aspect-ratio:4/3;position:relative;box-shadow:var(--sh)}
+.ns-strip img{width:100%;height:100%;object-fit:cover}
+.ns-strip figcaption{position:absolute;left:12px;right:12px;bottom:10px;color:#fff;font-size:12.5px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.ns-up{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.ns-up .full{grid-column:1/-1}
+.ns-imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:12px}
+.ns-imgs figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.ns-imgs img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ns-imgs figcaption{padding:7px 9px;font-size:12px;display:flex;flex-direction:column;gap:4px}.ns-imgs figcaption span{color:var(--muted)}
+.ns-imgs button{align-self:flex-start}
+</style>
+<script src="../assets/cloud.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" async id="nsSbLib"></script>
+<script id="ns-accounts">
+(()=>{'use strict';
+const $=id=>document.getElementById(id),body=document.body,SIGNIN='../signin.html';
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const SYNC=k=>/^(roadtrip-|nomad-|ns-)/.test(k)&&!/^ns-(owner|mode|synced-at|last)$/.test(k)&&!/^sb-/.test(k);
+const local=()=>ls.get('ns-mode')==='local';
+let sb=null,user=null,profile=null,lastSnap='',state='idle',booted=false;
+function snapshot(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(SYNC(k))o[k]=localStorage.getItem(k)}}catch(e){}return o}
+function applySnap(o){try{const del=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(SYNC(k))del.push(k)}del.forEach(k=>localStorage.removeItem(k));Object.entries(o||{}).forEach(([k,v])=>localStorage.setItem(k,v))}catch(e){}}
+const stable=o=>JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k]]));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function setSync(t){state=t;document.querySelectorAll('[data-ns-sync]').forEach(e=>e.textContent=t)}
+function unlock(){body.classList.remove('ns-locked')}
+function toSignIn(){location.replace(SIGNIN)}
+/* ---------- sync ---------- */
+async function pull(){const {data,error}=await sb.from('user_data').select('data,updated_at').eq('user_id',user.id).maybeSingle();if(error)throw error;return data}
+async function push(force){if(!sb||!user)return;const s=snapshot(),st=stable(s);if(!force&&st===lastSnap)return;setSync('Saving…');
+ const {error}=await sb.from('user_data').upsert({user_id:user.id,data:s,updated_at:new Date().toISOString()});
+ if(error){setSync('Not synced. Will retry');return}lastSnap=st;ls.set('ns-synced-at',new Date().toISOString());setSync('Synced to your account')}
+async function onUser(u){user=u;
+ try{const owner=ls.get('ns-owner'),remote=await pull();
+  if(owner&&owner!==u.id){applySnap(remote?remote.data:{});ls.set('ns-owner',u.id);location.reload();return}
+  if(!owner){ls.set('ns-owner',u.id);if(remote&&Object.keys(remote.data||{}).length&&stable(remote.data)!==stable(snapshot())){if(!Object.keys(snapshot()).length||confirm('Your account already has saved trips. Load them on this computer? (Cancel keeps this computer’s trips and uploads them instead.)')){applySnap(remote.data);location.reload();return}}await push(true)}
+  else if(remote&&stable(remote.data)!==stable(snapshot())){const localAt=ls.get('ns-synced-at')||'';if(remote.updated_at>localAt){applySnap(remote.data);location.reload();return}await push(true)}
+  else if(!remote)await push(true);else{lastSnap=stable(snapshot());setSync('Synced to your account')}
+  const {data:p}=await sb.from('profiles').select('*').eq('id',u.id).maybeSingle();profile=p;
+  sb.from('profiles').update({last_seen:new Date().toISOString()}).eq('id',u.id).then(()=>{});
+ }catch(x){setSync('Offline. Changes save on this computer')}
+ ls.del('ns-mode');unlock();
+ try{const n=(profile&&profile.display_name)||u.user_metadata?.display_name;if(n&&!ls.get('ns-name')){ls.set('ns-name',n);if(window.nsGo&&document.body.dataset.app==='home')nsGo('home')}}catch(e){}
+ renderAccount();loadShared()}
+setInterval(()=>{if(user)push()},5000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&user)push()});
+async function signOut(){await push(true);await sb.auth.signOut();applySnap({});ls.del('ns-owner');ls.del('ns-synced-at');location.replace('../')}
+/* ---------- shared images (everyone sees them; only the admin can change them) ---------- */
+const PLACES={hero:'Home screen photo',gallery:'Home screen gallery',landing:'Landing page'};
+let images=[];
+async function loadShared(){images=await window.nomadImages();
+ const hero=images.find(i=>i.placement==='hero');const ph=$('nsPhoto');
+ if(hero){let img=ph;if(!img){const f=document.querySelector('.ns-photo');if(f){img=document.createElement('img');img.id='nsPhoto';f.prepend(img)}}if(img){img.src=hero.url;img.alt=hero.caption||'Shared photo'}const cap=document.querySelector('.ns-photo figcaption');if(cap)cap.textContent=hero.caption||''}
+ const gal=images.filter(i=>i.placement==='gallery');let box=$('nsShared');
+ if(!box){box=document.createElement('section');box.id='nsShared';box.className='ns-shared';box.innerHTML='<div class="ns-label">Shared photos</div><div class="ns-strip" id="nsStrip"></div>';const home=$('ns-home');if(home)home.appendChild(box)}
+ box.hidden=!gal.length;$('nsStrip').innerHTML=gal.map(p=>`<figure><img loading="lazy" src="${esc(p.url)}" alt="${esc(p.caption||'Shared photo')}">${p.caption?`<figcaption>${esc(p.caption)}</figcaption>`:''}</figure>`).join('');
+ renderImageAdmin()}
+async function compress(file){if(!/^image\//.test(file.type))throw Error('Choose an image file (JPG, PNG, HEIC or WebP).');
+ let bmp;try{bmp=await createImageBitmap(file)}catch(e){throw Error('This image format can’t be read in this browser. Try a JPG or PNG.')}
+ const s=Math.min(1,1920/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);
+ c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return await new Promise((r,j)=>c.toBlob(b=>b?r(b):j(Error('Could not prepare the image.')),'image/jpeg',.85))}
+async function upload(){const f=$('nsImgFile').files[0],st=$('nsImgStatus'),btn=$('nsImgUp');if(!f){st.textContent='Choose a photo first.';return}
+ btn.disabled=true;st.textContent='Shrinking the photo…';
+ try{const blob=await compress(f),path=`${Date.now()}-${Math.random().toString(36).slice(2,8)}.jpg`,bucket=NOMAD_CLOUD.bucket;
+  st.textContent='Uploading…';const up=await sb.storage.from(bucket).upload(path,blob,{contentType:'image/jpeg',cacheControl:'31536000'});if(up.error)throw up.error;
+  const url=sb.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+  const ins=await sb.from('site_images').insert({path,url,caption:$('nsImgCap').value.trim()||null,placement:$('nsImgPlace').value});if(ins.error){await sb.storage.from(bucket).remove([path]);throw ins.error}
+  $('nsImgFile').value='';$('nsImgCap').value='';st.textContent='Added. Everyone will see it the next time they open Nomad Studio.';await loadShared()}
+ catch(x){st.textContent='Upload failed: '+(x.message||x)}finally{btn.disabled=false}}
+async function removeImg(id){const im=images.find(i=>i.id===id);if(!im||!confirm('Remove this photo for everyone? This can’t be undone.'))return;
+ const r=await sb.from('site_images').delete().eq('id',id);if(r.error){alert('Could not remove it: '+r.error.message);return}
+ const path=(im.url.split('/'+NOMAD_CLOUD.bucket+'/')[1]||'').split('?')[0];if(path)await sb.storage.from(NOMAD_CLOUD.bucket).remove([decodeURIComponent(path)]);await loadShared()}
+function renderImageAdmin(){const cols=document.querySelector('#ns-settings .ns-cols');if(!cols||!(profile&&profile.is_admin))return;
+ let c=$('nsImgCard');if(!c){c=document.createElement('div');c.className='ns-card ns-wide';c.id='nsImgCard';cols.appendChild(c);
+  c.innerHTML=`<h3>Shared photos</h3><p>Photos you add here show up for everyone who uses Nomad Studio. Large photos are shrunk automatically to save space.</p>
+  <div class="ns-up"><input class="field full" type="file" id="nsImgFile" accept="image/*"><input class="field" id="nsImgCap" placeholder="Caption (optional)" maxlength="120"><select class="field" id="nsImgPlace">${Object.entries(PLACES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div>
+  <div class="ns-btnrow"><button class="ns-btn ns-primary" id="nsImgUp" type="button">Add photo</button><span class="muted" id="nsImgStatus"></span></div><div class="ns-imgs" id="nsImgList"></div>`;
+  $('nsImgUp').addEventListener('click',upload);$('nsImgList').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b)removeImg(b.dataset.rm)})}
+ $('nsImgList').innerHTML=images.length?images.map(i=>`<figure><img loading="lazy" src="${esc(i.url)}" alt=""><figcaption><b>${esc(i.caption||'No caption')}</b><span>${PLACES[i.placement]||i.placement}</span><button class="ns-btn" type="button" data-rm="${i.id}">Remove</button></figcaption></figure>`).join(''):'<p class="muted">No shared photos yet.</p>'}
+/* ---------- account UI ---------- */
+function initials(){const n=(profile&&profile.display_name)||(user&&user.email)||'?';return n.trim()[0].toUpperCase()}
+function renderAccount(){const top=document.querySelector('.ns-top');
+ if(top&&!$('nsAcct')){const b=document.createElement('button');b.className='ns-acct';b.id='nsAcct';b.type='button';b.addEventListener('click',()=>window.nsGo&&nsGo('settings'));top.appendChild(b)}
+ const chip=$('nsAcct');if(chip)chip.innerHTML=user?`<span class="ns-av">${initials()}</span><span>${esc((profile&&profile.display_name)||user.email)}</span>`:`<span class="ns-av">·</span><span>Sign in</span>`;
+ const cols=document.querySelector('#ns-settings .ns-cols');if(!cols)return;let c=$('nsAcctCard');if(!c){c=document.createElement('div');c.className='ns-card';c.id='nsAcctCard';cols.prepend(c)}
+ c.innerHTML=user?`<h3>Your account</h3><p>${esc(user.email)}${profile&&profile.is_admin?' (admin)':''}<br><span class="ns-sync" data-ns-sync>${state==='idle'?'Synced to your account':state}</span></p><div class="ns-btnrow"><button class="ns-btn" id="nsSyncNow" type="button">Sync now</button><button class="ns-btn" id="nsSignOut" type="button">Sign out</button></div>`
+  :`<h3>Your account</h3><p>You're using Nomad Studio without an account, so trips stay on this computer.</p><a class="ns-btn ns-primary" href="${SIGNIN}">Sign in or create account</a>`;
+ $('nsSyncNow')&&$('nsSyncNow').addEventListener('click',()=>push(true));$('nsSignOut')&&$('nsSignOut').addEventListener('click',signOut);
+ let a=$('nsAdminCard');if(profile&&profile.is_admin){if(!a){a=document.createElement('div');a.className='ns-card ns-wide';a.id='nsAdminCard';cols.appendChild(a)}a.innerHTML=`<h3>People using Nomad Studio</h3><p>Everyone who has created an account. Only you can see this.</p><div class="ns-btnrow"><button class="ns-btn ns-primary" id="nsXlsx" type="button">Download users.xlsx</button><button class="ns-btn" id="nsUsersRefresh" type="button">Refresh</button><button class="ns-btn" id="nsCopyLink" type="button">Copy site link</button></div><div id="nsUsers" class="muted" style="margin-top:10px">Loading…</div>`;
+  $('nsXlsx').addEventListener('click',xlsx);$('nsUsersRefresh').addEventListener('click',loadUsers);$('nsCopyLink').addEventListener('click',e=>{navigator.clipboard.writeText(new URL('../',location.href).href).then(()=>e.target.textContent='Link copied')});loadUsers()}else if(a)a.remove();
+ renderImageAdmin()}
+const fmt=d=>d?new Date(d).toLocaleString(undefined,{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
+let users=[];
+async function loadUsers(){const {data,error}=await sb.from('profiles').select('email,display_name,created_at,last_seen,is_admin').order('created_at',{ascending:false});
+ if(error){$('nsUsers').textContent='Could not load users: '+error.message;return}users=data||[];
+ $('nsUsers').innerHTML=`<b>${users.length}</b> account${users.length===1?'':'s'}<table class="ns-utable"><tr><th>Name</th><th>Email</th><th>Joined</th><th>Last active</th></tr>${users.map(u=>`<tr><td>${esc(u.display_name)}${u.is_admin?' (admin)':''}</td><td>${esc(u.email)}</td><td>${fmt(u.created_at)}</td><td>${fmt(u.last_seen)}</td></tr>`).join('')}</table>`}
+async function xlsx(){const b=$('nsXlsx');b.disabled=true;b.textContent='Preparing…';
+ try{if(!window.XLSX)await new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=r;s.onerror=()=>j(new Error('Could not load the Excel library. Check your connection.'));document.head.appendChild(s)});
+  if(!users.length)await loadUsers();
+  const rows=users.map((u,i)=>({'#':i+1,Name:u.display_name||'',Email:u.email||'',Joined:u.created_at?new Date(u.created_at):'','Last active':u.last_seen?new Date(u.last_seen):'',Admin:u.is_admin?'Yes':'No'}));
+  const ws=XLSX.utils.json_to_sheet(rows,{cellDates:true});ws['!cols']=[{wch:4},{wch:22},{wch:32},{wch:20},{wch:20},{wch:7}];ws['!autofilter']={ref:ws['!ref']};
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Users');XLSX.writeFile(wb,`nomad-studio-users-${new Date().toISOString().slice(0,10)}.xlsx`,{cellDates:true});b.textContent='Downloaded'}
+ catch(x){alert(x.message||x);b.textContent='Download users.xlsx'}finally{b.disabled=false;setTimeout(()=>{if(b.isConnected)b.textContent='Download users.xlsx'},2500)}}
+/* ---------- boot ---------- */
+function boot(){if(booted)return;
+ sb=window.nomadClient&&window.nomadClient();
+ if(!sb){booted=true;unlock();setSync('Offline. Changes save on this computer');renderAccount();loadShared();return}
+ booted=true;
+ sb.auth.onAuthStateChange((ev,session)=>{const u=session&&session.user;
+  if(u&&(!user||user.id!==u.id))setTimeout(()=>onUser(u),0);
+  else if(!u&&ev!=='TOKEN_REFRESHED'){user=null;profile=null;if(local()){unlock();renderAccount();loadShared()}else toSignIn()}})}
+if(!local())body.classList.add('ns-locked');
+const lib=$('nsSbLib');if(window.supabase)boot();else{lib.addEventListener('load',boot);lib.addEventListener('error',()=>{booted=false;boot()});setTimeout(()=>{if(!booted)boot()},8000)}
+})();
+</script>
+<!--/ACCOUNTS-->
+
+</body></html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nomad Studio</title>
+<meta name="description" content="A free road trip planner and car-camping build studio. Plan the route, find a place to sleep, and design the bed in your car.">
+<meta name="theme-color" content="#fbf8f3">
+<meta property="og:title" content="Nomad Studio"><meta property="og:description" content="Plan the road, build the bed, wake up somewhere new. Free.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght,SOFT@9..144,400;9..144,500;9..144,600,100&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+nav.top{display:flex;align-items:center;gap:18px;padding:22px 0}
+nav.top .sp{flex:1}nav.top a.link{color:var(--ink2);text-decoration:none;font-size:15px}nav.top a.link:hover{color:var(--walnut)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(28px,7vh,80px) 0 clamp(48px,9vh,100px)}
+.hero h1{font:400 clamp(44px,6.4vw,84px)/1.02 var(--serif);letter-spacing:-.025em;margin:0 0 22px;font-variation-settings:"SOFT" 100}
+.hero p{font-size:clamp(17px,1.5vw,19px);color:var(--ink2);max-width:44ch;margin:0 0 30px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}.cta .btn{padding:13px 24px;font-size:16px}
+.free{font-size:13px;color:var(--muted);margin-top:14px}
+.photo{margin:0;aspect-ratio:4/5;border-radius:26px;overflow:hidden;background:linear-gradient(160deg,#e9dccb,#c09a74);box-shadow:var(--sh2);position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;filter:sepia(.15) saturate(.92)}
+.photo figcaption{position:absolute;left:16px;bottom:14px;right:16px;color:#fff;font-size:13px;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+section{padding:clamp(48px,9vh,96px) 0;border-top:1px solid var(--line)}
+h2{font:400 clamp(30px,3.6vw,46px)/1.1 var(--serif);letter-spacing:-.015em;margin:0 0 14px;max-width:20ch}
+.lead{color:var(--ink2);font-size:18px;max-width:56ch;margin:0 0 40px}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 40px}
+.tool{display:grid;grid-template-columns:44px 1fr;gap:4px 16px}
+.ico{grid-row:span 2;width:44px;height:44px;border-radius:13px;background:var(--cream);color:var(--walnut);display:grid;place-items:center}
+.ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tool b{font:500 19px var(--serif)}.tool span{color:var(--muted);font-size:15px}
+.build{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.build ul{list-style:none;padding:0;margin:0 0 28px}.build li{padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink2)}
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,32px);box-shadow:var(--sh)}
+.diagram svg{width:100%;height:auto;display:block}
+.diagram small{display:block;color:var(--muted);font-size:13px;margin-top:10px;text-align:center}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.gallery figure{margin:0;border-radius:16px;overflow:hidden;background:var(--linen);aspect-ratio:4/3;position:relative}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.gallery figcaption{position:absolute;left:12px;right:12px;bottom:10px;color:#fff;font-size:13px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:s}
+.steps div{counter-increment:s;padding-top:18px;border-top:2px solid var(--walnut)}
+.steps div::before{content:counter(s);font:400 34px var(--serif);color:var(--caramel);display:block;margin-bottom:8px}
+.steps b{display:block;font:500 19px var(--serif);margin-bottom:4px}.steps span{color:var(--muted)}
+.end{text-align:center}.end h2{margin:0 auto 14px}.end .lead{margin:0 auto 28px}.end .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);font-size:14px}
+footer pre{font:10px/1.15 ui-monospace,Menlo,monospace;color:var(--caramel);margin:0 0 22px;overflow:hidden}
+footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}footer .row .sp{flex:1}footer a{color:var(--muted)}
+@media(max-width:900px){.hero,.build{grid-template-columns:1fr}.photo{aspect-ratio:16/10}.tools,.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.tools,.steps{grid-template-columns:1fr}nav.top a.link.hide-sm{display:none}footer pre{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <nav class="top"><a class="word" href="./">nomad</a><span class="sp"></span><a class="link hide-sm" href="#tools">What's inside</a><a class="link" href="signin.html">Sign in</a><a class="btn primary" href="signin.html?mode=up">Get started</a></nav>
+ <header class="hero">
+  <div>
+   <h1>Plan the road. Build the bed. Wake up somewhere new.</h1>
+   <p>Nomad Studio is a free, calm place to plan a road trip, find somewhere to sleep, and design the bed in your car. It works in your browser, with nothing to install.</p>
+   <div class="cta"><a class="btn primary" href="signin.html?mode=up">Create a free account</a><a class="btn" href="signin.html">Sign in</a></div>
+   <div class="free">Free forever. Just an email and a password.</div>
+  </div>
+  <figure class="photo"><img id="heroImg" src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1000&q=70" alt="Forest canopy in soft morning light" onerror="this.remove()"><figcaption id="heroCap"></figcaption></figure>
+ </header>
+</div>
+
+<section id="tools"><div class="wrap">
+ <h2>Everything for the trip, in one place.</h2>
+ <p class="lead">Seven small apps that share your trips. Switch between them from the dock at the bottom of the screen.</p>
+ <div class="tools">
+  <div class="tool"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><b>Trip planner</b><span>Double-click the map to add a stop. Get routes, miles and drive time, plus BLM and national forest land layers.</span></div>
+  <div class="tool"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c2 3 4 4.5 4 7.5a4 4 0 0 1-8 0c0-1.5.8-2.5 1.5-3.2.2 1.5 1 2.4 2 2.7C11 8 11.2 5.5 12 3z"/><path d="M5 20l14-4M5 16l14 4"/></svg></span><b>Camping</b><span>Score campsites and find free places to sleep. Public land is shown as a lead, never as a promise.</span></div>
+  <div class="tool"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 15l2-5c.4-1 1.3-2 3-2h8c1.7 0 2.6 1 3 2l2 5v3H3z"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/></svg></span><b>Car studio</b><span>A 3D car you can spin around while you design a plywood bed, storage bays and shelves.</span></div>
+  <div class="tool"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 20 12 4l9 16z"/><path d="M12 4v16M9 20l3-6 3 6"/></svg></span><b>Field kit</b><span>Safety check-ins, water and food, weather and road closures.</span></div>
+  <div class="tool"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg></span><b>Budget</b><span>Fuel and stop costs for the route you've planned.</span></div>
+  <div class="tool"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span><b>Trips</b><span>Every saved trip, synced to your account so it opens on any computer.</span></div>
+ </div>
+</div></section>
+
+<section><div class="wrap build">
+ <div>
+  <h2>Design the bed before you cut the wood.</h2>
+  <p class="lead">The car studio starts with a 2013 Honda Civic sedan. Change any measurement and the model updates. It warns you before something won't fit.</p>
+  <ul><li>Raised plywood platform with open storage underneath</li><li>Shelves at the trunk end, facing the cabin</li><li>Parts list, sheet count and a cost estimate</li><li>A measuring checklist so nothing gets cut from a guess</li></ul>
+  <a class="btn primary" href="signin.html?mode=up">Start your build</a>
+ </div>
+ <div class="diagram" role="img" aria-label="Side view of a sedan with a raised bed platform running from behind the front seats into the trunk, storage bays below and shelves at the back">
+  <svg viewBox="0 0 520 220" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M18 150 L30 118 Q34 108 46 106 L120 100 L176 56 Q186 48 200 48 L330 48 Q346 48 356 58 L398 98 L482 104 Q500 106 502 122 L504 150 Z" stroke="#6b4429" stroke-width="2.5" fill="#fff"/>
+   <path d="M186 60 L226 60 L226 98 L140 100 Z M236 60 L326 60 Q336 60 344 68 L374 98 L236 98 Z" stroke="#d9cab9" stroke-width="2" fill="#f8f1e7"/>
+   <path d="M150 104 L150 136 M138 136 L170 136" stroke="#8a7a6c" stroke-width="3"/>
+   <rect x="196" y="104" width="284" height="8" rx="1.5" fill="#d8b68a" stroke="#6b4429" stroke-width="1.5"/>
+   <rect x="200" y="94" width="276" height="10" rx="4" fill="#efe4d4" stroke="#b07a4f" stroke-width="1.2"/>
+   <path d="M200 112 V146 M266 112 V146 M332 112 V146 M398 112 V146 M476 112 V146" stroke="#b07a4f" stroke-width="3"/>
+   <path d="M210 128 h44 M276 128 h44 M342 128 h44 M408 128 h58" stroke="#e8ded2" stroke-width="10"/>
+   <path d="M486 70 V146 M486 90 h12 M486 112 h12 M486 132 h12" stroke="#b07a4f" stroke-width="2.5"/>
+   <circle cx="104" cy="152" r="24" fill="#2a211b"/><circle cx="104" cy="152" r="10" fill="#d9cab9"/>
+   <circle cx="420" cy="152" r="24" fill="#2a211b"/><circle cx="420" cy="152" r="10" fill="#d9cab9"/>
+   <path d="M10 180 H510" stroke="#e8ded2" stroke-width="2" stroke-dasharray="14 10"/>
+  </svg>
+  <small>The bed runs from behind the front seats into the trunk, with an open passage between them.</small>
+ </div>
+</div></section>
+
+<section id="photos" hidden><div class="wrap">
+ <h2>From the road.</h2>
+ <p class="lead">Photos shared by Nomad Studio.</p>
+ <div class="gallery" id="gallery"></div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Getting going takes a minute.</h2>
+ <div class="steps" style="margin-top:34px">
+  <div><b>Make an account</b><span>An email and a password. No confirmation email, no credit card.</span></div>
+  <div><b>Plan the trip</b><span>Add stops, check the drive time, and save places to sleep.</span></div>
+  <div><b>Hit the road</b><span>Your trips sync, so they open on any computer you sign in to.</span></div>
+ </div>
+</div></section>
+
+<section class="end"><div class="wrap">
+ <h2>The road's waiting.</h2>
+ <p class="lead">Free, cozy and ready when you are.</p>
+ <div class="cta"><a class="btn primary" href="signin.html?mode=up">Create a free account</a><a class="btn" href="signin.html">Sign in</a></div>
+</div></section>
+
+<footer><div class="wrap">
+<pre aria-hidden="true">
+              ---------------------------------------------------
+            [  [      ] [      ] [      ] [      ] [      ]  [     ]\
+           [   [      ] [      ] [      ] [      ] [      ]  [      ] \
+          [    ---------------------------------------------------    ]
+          [                                                           ]
+          [          000000                                   [   ]   ]
+          [        00  11  00          o   o                  [   ]   ]
+          [       0    11    0        ooo ooo                 [   ]   ]
+          [       0    11    0         o 8 o         o        [  ;]   ]
+          [       0   -11\   0          ooo         ooo       [   ]   ]
+          [       0 -'  11 \ 0           1           o        [   ] [[]
+          [        00  11  00            1           1        [   ]   ]
+          [          000000              1           1        [   ]   ]
+          [-----------------------------------------------------------[]
+           [     ------                              ------         ]
+            ----[ 0000 ]----------------------------[ 0000 ]---------
+                 00  00                              00  00
+                  0000                                0000
+</pre>
+ <div class="row"><span class="word" style="font-size:18px">nomad</span><span>Peace, love and good roads.</span><span class="sp"></span><a href="signin.html">Sign in</a><a href="https://github.com/nomadstudio-app/nomadstudio-app.github.io">Source on GitHub</a></div>
+</div></footer>
+
+<script src="assets/cloud.js"></script>
+<script>
+(function(){
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ window.nomadImages('landing').then(function(list){
+  if(!list||!list.length)return;
+  var hero=list[0],img=document.getElementById('heroImg');
+  if(!img){img=document.createElement('img');document.querySelector('.photo').prepend(img)}
+  img.src=hero.url;img.alt=hero.caption||'Photo shared by Nomad Studio';document.getElementById('heroCap').textContent=hero.caption||'';
+  document.getElementById('gallery').innerHTML=list.map(function(p){return '<figure><img loading="lazy" src="'+esc(p.url)+'" alt="'+esc(p.caption||'Road trip photo')+'">'+(p.caption?'<figcaption>'+esc(p.caption)+'</figcaption>':'')+'</figure>'}).join('');
+  document.getElementById('photos').hidden=false;
+ });
+})();
+</script>
+</body>
+</html>
