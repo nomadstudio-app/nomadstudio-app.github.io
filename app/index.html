@@ -1028,7 +1028,7 @@ function apply(a,o){const prev=cur;
  if(a==='kit'&&oOpen){if(o.tab||!$('nomadHub').classList.contains('open'))oOpen(o.tab||'scout')}
  if(a==='car'){const cs=$('carStudio');if(!cs||!cs.classList.contains('open'))$('carOpen').click()}
  if(a==='trips'){try{showTripManager()}catch(e){}filt()}
- if(a==='settings'){$('nsName').value=ls.get('ns-name','Brandon');if($('mapSettingsBtn'))$('mapSettingsBtn').click()}
+ if(a==='settings'){$('nsName').value=ls.get('ns-name','');if($('mapSettingsBtn'))$('mapSettingsBtn').click()}
  ls.set('ns-last',a)}
 function go(a,o){o=o||{};if(a==='camp'){a='kit';o.tab=o.tab||'scout';o.tile='camp'}if(a==='budget'){a='plan';o.budget=1;o.tile='budget'}
  if(a==='kit'&&!o.tile)o.tile='kit';
@@ -1037,7 +1037,7 @@ function go(a,o){o=o||{};if(a==='camp'){a='kit';o.tab=o.tab||'scout';o.tile='cam
 window.nsGo=go;
 if(oOpen)window.openHub=t=>go('kit',{tab:t||'scout'});
 if(oClose)window.closeHub=()=>{sup=1;try{oClose()}catch(e){}sup=0;if(cur==='kit')go('plan')};
-function home(){const h=new Date().getHours(),n=ls.get('ns-name','Brandon');
+function home(){const h=new Date().getHours(),n=ls.get('ns-name','');
  $('nsHello').textContent=(h<5?'Late night':h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(n?`, ${n}.`:'.');
  $('nsDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
  const tn=($('tripName')&&$('tripName').value)||'Untitled road trip',st=+(($('mapStops')||{}).textContent||0),d=($('distanceStat')||{}).textContent||'—',t=($('timeStat')||{}).textContent||'—',nt=tripsArr().length;
