@@ -1083,6 +1083,11 @@ body.ns-locked>*:not(script):not(style){visibility:hidden}
 .ns-sync{font-size:12px;color:var(--muted)}
 .ns-utable{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}.ns-utable th,.ns-utable td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}.ns-utable th{font-weight:600;color:var(--muted);font-size:12px}
 .ns-card.ns-wide{grid-column:1/-1}
+.ns-flab{display:block;font-size:12.5px;color:var(--muted);margin:12px 0 5px}.ns-chk{display:flex;gap:8px;align-items:center;margin:12px 0 4px;font-size:13.5px;color:var(--ink2)}
+.ns-wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:6px}@media(max-width:900px){.ns-wgrid{grid-template-columns:1fr}}
+.ns-wsub{font-size:12.5px;color:var(--muted);margin-bottom:8px}.ns-wmail{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff;font-size:14px;line-height:1.55}.ns-wmail p{margin:0 0 12px}.ns-wmail ul{margin:0 0 12px;padding-left:18px}
+.ns-wword{font:600 17px var(--serif);color:var(--walnut);margin-bottom:12px}.ns-wmail h4{font:400 22px/1.2 var(--serif);margin:0 0 12px}.ns-wbtn{display:inline-block;background:var(--walnut);color:#fff;border-radius:999px;padding:9px 18px;font-weight:600;margin:4px 0 12px}.ns-wsign{color:var(--ink2);margin-top:14px!important}
+
 .ns-shared{max-width:1180px;margin:30px auto 0}.ns-shared[hidden]{display:none}
 .ns-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .ns-strip figure{margin:0;border-radius:16px;overflow:hidden;background:var(--linen);aspect-ratio:4/3;position:relative;box-shadow:var(--sh)}
@@ -1124,6 +1129,7 @@ async function onUser(u){user=u;
   else if(!remote)await push(true);else{lastSnap=stable(snapshot());setSync('Synced to your account')}
   const {data:p}=await sb.from('profiles').select('*').eq('id',u.id).maybeSingle();profile=p;
   sb.from('profiles').update({last_seen:new Date().toISOString()}).eq('id',u.id).then(()=>{});
+  if(p&&!p.welcome_sent_at&&u.email_confirmed_at)sb.functions.invoke('welcome-email',{body:{}}).then(r=>{if(r.data&&r.data.sent&&profile)profile.welcome_sent_at=new Date().toISOString()}).catch(()=>{});
  }catch(x){setSync('Offline. Changes save on this computer')}
  ls.del('ns-mode');unlock();
  try{const n=(profile&&profile.display_name)||u.user_metadata?.display_name;if(n&&!ls.get('ns-name')){ls.set('ns-name',n);if(window.nsGo&&document.body.dataset.app==='home')nsGo('home')}}catch(e){}
@@ -1169,24 +1175,67 @@ function renderAccount(){const top=document.querySelector('.ns-top');
  if(top&&!$('nsAcct')){const b=document.createElement('button');b.className='ns-acct';b.id='nsAcct';b.type='button';b.addEventListener('click',()=>window.nsGo&&nsGo('settings'));top.appendChild(b)}
  const chip=$('nsAcct');if(chip)chip.innerHTML=user?`<span class="ns-av">${initials()}</span><span>${esc((profile&&profile.display_name)||user.email)}</span>`:`<span class="ns-av">·</span><span>Sign in</span>`;
  const cols=document.querySelector('#ns-settings .ns-cols');if(!cols)return;let c=$('nsAcctCard');if(!c){c=document.createElement('div');c.className='ns-card';c.id='nsAcctCard';cols.prepend(c)}
- c.innerHTML=user?`<h3>Your account</h3><p>${esc(user.email)}${profile&&profile.is_admin?' (admin)':''}<br><span class="ns-sync" data-ns-sync>${state==='idle'?'Synced to your account':state}</span></p><div class="ns-btnrow"><button class="ns-btn" id="nsSyncNow" type="button">Sync now</button><button class="ns-btn" id="nsSignOut" type="button">Sign out</button></div>`
+ c.innerHTML=user?`<h3>Your account</h3><p>${esc(user.email)}${profile&&profile.is_admin?' (admin)':''}<br><span class="ns-sync" data-ns-sync>${state==='idle'?'Synced to your account':state}</span></p><label class="ns-flab" for="nsPhone">Phone number for signing in</label><div class="ns-btnrow" style="margin-bottom:12px"><input class="field" id="nsPhone" type="tel" placeholder="(555) 123-4567" value="${esc(fmtPhone(profile&&profile.phone))}" style="flex:1;min-width:160px"><button class="ns-btn" id="nsPhoneSave" type="button">Save</button></div><div class="ns-btnrow"><button class="ns-btn" id="nsSyncNow" type="button">Sync now</button><button class="ns-btn" id="nsSignOut" type="button">Sign out</button></div>`
   :`<h3>Your account</h3><p>You're using Nomad Studio without an account, so trips stay on this computer.</p><a class="ns-btn ns-primary" href="${SIGNIN}">Sign in or create account</a>`;
- $('nsSyncNow')&&$('nsSyncNow').addEventListener('click',()=>push(true));$('nsSignOut')&&$('nsSignOut').addEventListener('click',signOut);
+ $('nsSyncNow')&&$('nsSyncNow').addEventListener('click',()=>push(true));$('nsPhoneSave')&&$('nsPhoneSave').addEventListener('click',savePhone);$('nsSignOut')&&$('nsSignOut').addEventListener('click',signOut);
  let a=$('nsAdminCard');if(profile&&profile.is_admin){if(!a){a=document.createElement('div');a.className='ns-card ns-wide';a.id='nsAdminCard';cols.appendChild(a)}a.innerHTML=`<h3>People using Nomad Studio</h3><p>Everyone who has created an account. Only you can see this.</p><div class="ns-btnrow"><button class="ns-btn ns-primary" id="nsXlsx" type="button">Download users.xlsx</button><button class="ns-btn" id="nsUsersRefresh" type="button">Refresh</button><button class="ns-btn" id="nsCopyLink" type="button">Copy site link</button></div><div id="nsUsers" class="muted" style="margin-top:10px">Loading…</div>`;
   $('nsXlsx').addEventListener('click',xlsx);$('nsUsersRefresh').addEventListener('click',loadUsers);$('nsCopyLink').addEventListener('click',e=>{navigator.clipboard.writeText(new URL('../',location.href).href).then(()=>e.target.textContent='Link copied')});loadUsers()}else if(a)a.remove();
- renderImageAdmin()}
+ renderImageAdmin();renderWelcomeAdmin()}
+const fmtPhone=p=>{p=String(p||'');return p.length===11&&p[0]==='1'?`(${p.slice(1,4)}) ${p.slice(4,7)}-${p.slice(7)}`:p?'+'+p:''};
 const fmt=d=>d?new Date(d).toLocaleString(undefined,{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
 let users=[];
-async function loadUsers(){const {data,error}=await sb.from('profiles').select('email,display_name,created_at,last_seen,is_admin').order('created_at',{ascending:false});
+async function loadUsers(){const {data,error}=await sb.from('profiles').select('email,phone,display_name,created_at,last_seen,is_admin').order('created_at',{ascending:false});
  if(error){$('nsUsers').textContent='Could not load users: '+error.message;return}users=data||[];
- $('nsUsers').innerHTML=`<b>${users.length}</b> account${users.length===1?'':'s'}<table class="ns-utable"><tr><th>Name</th><th>Email</th><th>Joined</th><th>Last active</th></tr>${users.map(u=>`<tr><td>${esc(u.display_name)}${u.is_admin?' (admin)':''}</td><td>${esc(u.email)}</td><td>${fmt(u.created_at)}</td><td>${fmt(u.last_seen)}</td></tr>`).join('')}</table>`}
+ $('nsUsers').innerHTML=`<b>${users.length}</b> account${users.length===1?'':'s'}<table class="ns-utable"><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Last active</th></tr>${users.map(u=>`<tr><td>${esc(u.display_name)}${u.is_admin?' (admin)':''}</td><td>${esc(u.email)}</td><td>${esc(fmtPhone(u.phone))}</td><td>${fmt(u.created_at)}</td><td>${fmt(u.last_seen)}</td></tr>`).join('')}</table>`}
 async function xlsx(){const b=$('nsXlsx');b.disabled=true;b.textContent='Preparing…';
  try{if(!window.XLSX)await new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=r;s.onerror=()=>j(new Error('Could not load the Excel library. Check your connection.'));document.head.appendChild(s)});
   if(!users.length)await loadUsers();
-  const rows=users.map((u,i)=>({'#':i+1,Name:u.display_name||'',Email:u.email||'',Joined:u.created_at?new Date(u.created_at):'','Last active':u.last_seen?new Date(u.last_seen):'',Admin:u.is_admin?'Yes':'No'}));
-  const ws=XLSX.utils.json_to_sheet(rows,{cellDates:true});ws['!cols']=[{wch:4},{wch:22},{wch:32},{wch:20},{wch:20},{wch:7}];ws['!autofilter']={ref:ws['!ref']};
+  const rows=users.map((u,i)=>({'#':i+1,Name:u.display_name||'',Email:u.email||'',Phone:fmtPhone(u.phone),Joined:u.created_at?new Date(u.created_at):'','Last active':u.last_seen?new Date(u.last_seen):'',Admin:u.is_admin?'Yes':'No'}));
+  const ws=XLSX.utils.json_to_sheet(rows,{cellDates:true});ws['!cols']=[{wch:4},{wch:22},{wch:32},{wch:16},{wch:20},{wch:20},{wch:7}];ws['!autofilter']={ref:ws['!ref']};
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Users');XLSX.writeFile(wb,`nomad-studio-users-${new Date().toISOString().slice(0,10)}.xlsx`,{cellDates:true});b.textContent='Downloaded'}
  catch(x){alert(x.message||x);b.textContent='Download users.xlsx'}finally{b.disabled=false;setTimeout(()=>{if(b.isConnected)b.textContent='Download users.xlsx'},2500)}}
+
+async function savePhone(){const b=$('nsPhoneSave'),v=$('nsPhone').value.trim(),d=v.replace(/\D/g,'');
+ if(v&&(d.length<10||d.length>15)){b.textContent='Check the number';return}
+ b.disabled=true;const r=await sb.from('profiles').update({phone:v||null}).eq('id',user.id).select('phone').maybeSingle();b.disabled=false;
+ if(r.error){b.textContent=/duplicate|unique/i.test(r.error.message)?'Number already used':'Not saved';return}
+ if(profile)profile.phone=r.data&&r.data.phone;$('nsPhone').value=fmtPhone(profile&&profile.phone);b.textContent='Saved';setTimeout(()=>{if(b.isConnected)b.textContent='Save'},2000)}
+/* ---------- welcome email (admin edits; an Edge Function sends it) ---------- */
+const WDEF={enabled:true,subject:'Welcome to Nomad Studio, {name}',heading:'Welcome aboard, {name}.',body:'Your account is ready.',show_button:true,button_text:'Open Nomad Studio',show_tips:false,tips:'',signoff:'Peace, love and good roads,\nBrandon'};
+let welcome=null;
+function wRead(){return{enabled:$('nsWEnabled').checked,subject:$('nsWSubject').value,heading:$('nsWHeading').value,body:$('nsWBody').value,show_button:$('nsWShowBtn').checked,button_text:$('nsWBtn').value,show_tips:$('nsWShowTips').checked,tips:$('nsWTips').value,signoff:$('nsWSign').value}}
+function wPreview(){const t=wRead(),n=(profile&&profile.display_name)||'Sam',f=x=>esc(String(x||'').split('{name}').join(n));
+ const tips=t.show_tips?t.tips.split('\n').map(x=>x.trim()).filter(Boolean):[];
+ $('nsWPrev').innerHTML=`<div class="ns-wsub">Subject: ${f(t.subject)}</div><div class="ns-wmail"><div class="ns-wword">nomad</div><h4>${f(t.heading)}</h4>${t.body.split(/\n\s*\n/).filter(Boolean).map(p=>`<p>${f(p).replace(/\n/g,'<br>')}</p>`).join('')}${tips.length?`<ul>${tips.map(x=>`<li>${f(x)}</li>`).join('')}</ul>`:''}${t.show_button?`<span class="ns-wbtn">${f(t.button_text)}</span>`:''}<p class="ns-wsign">${f(t.signoff).replace(/\n/g,'<br>')}</p></div>`;
+ $('nsWOff').hidden=t.enabled}
+async function renderWelcomeAdmin(){const cols=document.querySelector('#ns-settings .ns-cols');if(!cols||!(profile&&profile.is_admin)||!sb)return;
+ let c=$('nsWelcomeCard');if(c)return;c=document.createElement('div');c.className='ns-card ns-wide';c.id='nsWelcomeCard';cols.appendChild(c);
+ c.innerHTML=`<h3>Welcome email</h3><p>Sent once to each new person right after they confirm their email. Write {name} anywhere to use their name.</p>
+ <div class="ns-wgrid"><div>
+  <label class="ns-chk"><input type="checkbox" id="nsWEnabled"> Send a welcome email to new accounts</label>
+  <label class="ns-flab" for="nsWSubject">Subject</label><input class="field" id="nsWSubject" maxlength="150">
+  <label class="ns-flab" for="nsWHeading">Heading</label><input class="field" id="nsWHeading" maxlength="150">
+  <label class="ns-flab" for="nsWBody">Message (leave a blank line between paragraphs)</label><textarea class="field" id="nsWBody" rows="6"></textarea>
+  <label class="ns-chk"><input type="checkbox" id="nsWShowBtn"> Include a button that opens the site</label>
+  <label class="ns-flab" for="nsWBtn">Button text</label><input class="field" id="nsWBtn" maxlength="60">
+  <label class="ns-chk"><input type="checkbox" id="nsWShowTips"> Include a tips list</label>
+  <label class="ns-flab" for="nsWTips">Tips (one per line)</label><textarea class="field" id="nsWTips" rows="3"></textarea>
+  <label class="ns-flab" for="nsWSign">Sign-off</label><textarea class="field" id="nsWSign" rows="2"></textarea>
+  <div class="ns-btnrow" style="margin-top:12px"><button class="ns-btn ns-primary" id="nsWSave" type="button">Save welcome email</button><button class="ns-btn" id="nsWTest" type="button">Send me a test</button><button class="ns-btn" id="nsWReset" type="button">Undo unsaved changes</button></div>
+  <div class="muted" id="nsWStatus" style="margin-top:8px"></div>
+ </div><div><div class="ns-flab">Preview</div><div class="muted" id="nsWOff" hidden>Turned off: new accounts won't get this email.</div><div id="nsWPrev"></div></div></div>`;
+ const fillForm=t=>{$('nsWEnabled').checked=!!t.enabled;$('nsWSubject').value=t.subject||'';$('nsWHeading').value=t.heading||'';$('nsWBody').value=t.body||'';$('nsWShowBtn').checked=!!t.show_button;$('nsWBtn').value=t.button_text||'';$('nsWShowTips').checked=!!t.show_tips;$('nsWTips').value=t.tips||'';$('nsWSign').value=t.signoff||'';wPreview()};
+ const r=await sb.from('site_settings').select('value').eq('key','welcome_email').maybeSingle();welcome={...WDEF,...(r.data&&r.data.value||{})};fillForm(welcome);
+ if(r.error)$('nsWStatus').textContent='Could not load the saved email: '+r.error.message;
+ c.addEventListener('input',wPreview);c.addEventListener('change',wPreview);
+ $('nsWReset').addEventListener('click',()=>{fillForm(welcome);$('nsWStatus').textContent='Back to the saved version.'});
+ $('nsWSave').addEventListener('click',async()=>{const v=wRead();if(!v.subject.trim()||!v.body.trim()){$('nsWStatus').textContent='Add a subject and a message first.';return}
+  $('nsWSave').disabled=true;const s=await sb.from('site_settings').upsert({key:'welcome_email',value:v,updated_at:new Date().toISOString()});$('nsWSave').disabled=false;
+  if(s.error){$('nsWStatus').textContent='Not saved: '+s.error.message;return}welcome=v;$('nsWStatus').textContent='Saved. New accounts get this version.'});
+ $('nsWTest').addEventListener('click',async()=>{$('nsWTest').disabled=true;$('nsWStatus').textContent='Sending a test to '+user.email+'…';
+  const r=await sb.functions.invoke('welcome-email',{body:{test:true,template:wRead()}});$('nsWTest').disabled=false;
+  let err=r.error&&r.error.message;try{if(r.error&&r.error.context&&r.error.context.json){const j=await r.error.context.json();err=j.error||err}}catch(e){}
+  $('nsWStatus').textContent=err?'Test not sent: '+err:'Test sent to '+user.email+'. Check your inbox (and spam).'})}
 /* ---------- boot ---------- */
 function boot(){if(booted)return;
  sb=window.nomadClient&&window.nomadClient();

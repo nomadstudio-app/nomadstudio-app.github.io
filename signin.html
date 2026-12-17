@@ -27,6 +27,7 @@ label{display:block;font-size:13px;color:var(--ink2);margin:14px 0 6px}
 form .btn.primary{width:100%;margin-top:22px;padding:13px}
 .msg{min-height:22px;margin-top:12px;font-size:14px}.msg.err{color:var(--danger)}.msg.ok{color:var(--moss)}
 .hint{font-size:13px;color:var(--muted);margin-top:6px}
+.codeLinks{display:flex;gap:18px;margin-top:14px}.linkbtn{background:none;border:0;color:var(--walnut);text-decoration:underline;cursor:pointer;padding:0;font:14px var(--sans)}
 .local{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0;font:14px var(--sans);margin-top:26px;align-self:flex-start}
 @media(max-width:860px){body{grid-template-columns:1fr}.art{display:none}}
 </style>
@@ -39,15 +40,22 @@ form .btn.primary{width:100%;margin-top:22px;padding:13px}
 <main>
  <div class="top"><a class="word" href="./">nomad</a><a class="back" href="./">Back to home</a></div>
  <h1 id="title">Welcome back.</h1>
- <p class="sub" id="sub">Sign in to open your trips on any computer.</p>
+ <p class="sub" id="sub">Sign in with your email or phone number.</p>
  <div class="seg" role="tablist"><button type="button" class="on" data-mode="in" role="tab">Sign in</button><button type="button" data-mode="up" role="tab">Create account</button></div>
  <form id="form" novalidate>
   <div id="nameRow" hidden><label for="name">Your name</label><input class="field" id="name" autocomplete="name"></div>
-  <label for="email">Email</label><input class="field" id="email" type="email" autocomplete="email" required>
+  <label for="email" id="emailLabel">Email or phone number</label><input class="field" id="email" type="text" inputmode="email" autocomplete="username" required>
+  <div id="phoneRow" hidden><label for="phone">Phone number <span class="muted">(optional, lets you sign in with it)</span></label><input class="field" id="phone" type="tel" autocomplete="tel" placeholder="(555) 123-4567"></div>
   <label for="pass">Password</label><div class="pw"><input class="field" id="pass" type="password" autocomplete="current-password" minlength="8" required><button type="button" id="show">Show</button></div>
   <div class="hint" id="pwHint" hidden>At least 8 characters. A short phrase is easier to remember and harder to guess.</div>
   <button class="btn primary" id="submit" type="submit">Sign in</button>
   <div class="msg" id="msg" aria-live="polite"></div>
+ </form>
+ <form id="codeForm" novalidate hidden>
+  <label for="code">Confirmation code</label><input class="field" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" style="letter-spacing:.3em;font-size:20px">
+  <button class="btn primary" id="verify" type="submit">Confirm and continue</button>
+  <div class="msg" id="codeMsg" aria-live="polite"></div>
+  <div class="codeLinks"><button type="button" class="linkbtn" id="resend">Send a new code</button><button type="button" class="linkbtn" id="back">Use a different email</button></div>
  </form>
  <button type="button" class="local" id="local">Continue without an account (saves on this computer only)</button>
 </main>
@@ -55,37 +63,73 @@ form .btn.primary{width:100%;margin-top:22px;padding:13px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
 (function(){
-var $=function(id){return document.getElementById(id)},mode='in',APP='app/';
+var $=function(id){return document.getElementById(id)},mode='in',APP='app/',pendingEmail='',pendingPw='';
 function setMode(m){mode=m;document.querySelectorAll('.seg button').forEach(function(b){b.classList.toggle('on',b.dataset.mode===m);b.setAttribute('aria-selected',b.dataset.mode===m)});
- $('nameRow').hidden=m!=='up';$('pwHint').hidden=m!=='up';
+ $('nameRow').hidden=m!=='up';$('pwHint').hidden=m!=='up';$('phoneRow').hidden=m!=='up';
+ $('emailLabel').textContent=m==='up'?'Email':'Email or phone number';$('email').type=m==='up'?'email':'text';$('email').autocomplete=m==='up'?'email':'username';
  $('title').textContent=m==='up'?'Make yourself at home.':'Welcome back.';
- $('sub').textContent=m==='up'?'Create a free account. Your trips and car designs follow you to any computer.':'Sign in to open your trips on any computer.';
+ $('sub').textContent=m==='up'?'Create a free account. We’ll email you a code to confirm it’s you.':'Sign in with your email or phone number.';
  $('submit').textContent=m==='up'?'Create account':'Sign in';$('pass').autocomplete=m==='up'?'new-password':'current-password';msg('');
  try{history.replaceState(null,'',m==='up'?'?mode=up':location.pathname)}catch(e){}}
 function msg(t,c){$('msg').textContent=t;$('msg').className='msg '+(c||'')}
+function cmsg(t,c){$('codeMsg').textContent=t;$('codeMsg').className='msg '+(c||'')}
+function showCode(email,note){pendingEmail=email;$('form').hidden=true;document.querySelector('.seg').hidden=true;$('codeForm').hidden=false;
+ $('title').textContent='Check your email.';$('sub').textContent='We sent a confirmation code to '+email+'. Enter it below. It can take a minute, and it might land in spam.';
+ cmsg(note||'');setTimeout(function(){$('code').focus()},50)}
+function hideCode(){$('codeForm').hidden=true;$('form').hidden=false;document.querySelector('.seg').hidden=false;setMode(mode)}
 document.querySelector('.seg').addEventListener('click',function(e){var b=e.target.closest('[data-mode]');if(b)setMode(b.dataset.mode)});
 $('show').addEventListener('click',function(){var p=$('pass');p.type=p.type==='password'?'text':'password';this.textContent=p.type==='password'?'Show':'Hide'});
 $('local').addEventListener('click',function(){try{localStorage.setItem('ns-mode','local')}catch(e){}location.href=APP});
+$('back').addEventListener('click',hideCode);
 if(/mode=up/.test(location.search))setMode('up');
 var sb=window.nomadClient();
 if(!sb){msg('Accounts can’t be reached right now. Check your internet connection, or continue without an account.','err')}
 else sb.auth.getSession().then(function(r){if(r.data&&r.data.session)location.replace(APP)});
+function done(text){try{localStorage.removeItem('ns-mode')}catch(x){}msg(text,'ok');cmsg(text,'ok');location.replace(APP)}
+function friendly(m){m=String(m||'');
+ return /invalid login/i.test(m)?'That email and password don’t match. Check them, or create an account.'
+  :/already registered|already been registered|already exists/i.test(m)?'That email already has an account. Sign in instead.'
+  :/rate limit|too many/i.test(m)?'Too many tries. Wait a few minutes and try again.'
+  :/expired|invalid.*(otp|token)|token.*(invalid|expired)/i.test(m)?'That code didn’t work or has expired. Check it, or send a new one.'
+  :/password/i.test(m)&&/weak|short|least/i.test(m)?'Pick a longer password, at least 8 characters.':m}
+async function emailForPhone(raw,pw){var r=await sb.rpc('email_for_phone_login',{p_phone:raw,p_password:pw});
+ if(r.error){if(/too_many_attempts/.test(r.error.message))throw Error('Too many wrong tries for that number. Wait 15 minutes and try again.');throw r.error}
+ if(!r.data)throw Error('That phone number and password don’t match. Check them, or sign in with your email.');return r.data}
 $('form').addEventListener('submit',async function(e){e.preventDefault();
  if(!sb)return msg('Accounts can’t be reached right now. Check your internet connection.','err');
- var email=$('email').value.trim().toLowerCase(),pw=$('pass').value,name=$('name').value.trim();
- if(!/^\S+@\S+\.\S+$/.test(email))return msg('Enter a valid email address.','err');
+ var id=$('email').value.trim(),pw=$('pass').value,name=$('name').value.trim(),phone=$('phone').value.trim();
+ var isEmail=id.indexOf('@')>-1,digits=id.replace(/\D/g,'');
+ if(mode==='up'&&!/^\S+@\S+\.\S+$/.test(id))return msg('Enter a valid email address.','err');
+ if(mode==='in'&&isEmail&&!/^\S+@\S+\.\S+$/.test(id))return msg('Enter a valid email address.','err');
+ if(mode==='in'&&!isEmail&&(digits.length<10||digits.length>15))return msg('Enter your email, or a phone number with area code.','err');
+ if(mode==='up'&&phone&&(phone.replace(/\D/g,'').length<10||phone.replace(/\D/g,'').length>15))return msg('Check the phone number, including the area code, or leave it blank.','err');
  if(pw.length<8)return msg('Use a password with at least 8 characters.','err');
  $('submit').disabled=true;msg(mode==='up'?'Creating your account…':'Signing in…');
- try{var r;
-  if(mode==='up'){r=await sb.auth.signUp({email:email,password:pw,options:{data:{display_name:name||email.split('@')[0]}}});
-   if(!r.error&&!r.data.session)r=await sb.auth.signInWithPassword({email:email,password:pw})}
-  else r=await sb.auth.signInWithPassword({email:email,password:pw});
-  if(r.error)throw r.error;
-  try{localStorage.removeItem('ns-mode')}catch(x){}
-  msg(mode==='up'?'Account created. Opening Nomad Studio…':'Signed in. Opening Nomad Studio…','ok');location.replace(APP)}
- catch(x){var m=String(x.message||x);
-  msg(/invalid login/i.test(m)?'That email and password don’t match. Check them, or create an account.':/already registered|already been registered/i.test(m)?'That email already has an account. Sign in instead.':/confirm/i.test(m)?'This account still needs email confirmation.':/rate limit/i.test(m)?'Too many tries. Wait a minute and try again.':m,'err')}
+ try{var r,email=id.toLowerCase();
+  if(mode==='up'){
+   r=await sb.auth.signUp({email:email,password:pw,options:{emailRedirectTo:location.origin+'/app/',data:{display_name:name||email.split('@')[0],phone:phone||null}}});
+   if(r.error)throw r.error;
+   if(r.data.session)return done('Account created. Opening Nomad Studio…');
+   if(r.data.user&&Array.isArray(r.data.user.identities)&&r.data.user.identities.length===0)throw Error('That email already has an account. Sign in instead.');
+   pendingPw=pw;showCode(email);return}
+  if(!isEmail)email=await emailForPhone(id,pw);
+  r=await sb.auth.signInWithPassword({email:email,password:pw});
+  if(r.error){if(/not confirmed/i.test(r.error.message)){pendingPw=pw;await sb.auth.resend({type:'signup',email:email});showCode(email,'This account isn’t confirmed yet, so we sent a fresh code.');return}throw r.error}
+  done('Signed in. Opening Nomad Studio…')}
+ catch(x){msg(friendly(x.message||x),'err')}
  finally{$('submit').disabled=false}});
+$('codeForm').addEventListener('submit',async function(e){e.preventDefault();
+ var code=$('code').value.replace(/\s/g,'');if(!/^\d{6,10}$/.test(code))return cmsg('Enter the code from the email. It’s 6 or more digits.','err');
+ $('verify').disabled=true;cmsg('Checking the code…');
+ try{var r=await sb.auth.verifyOtp({email:pendingEmail,token:code,type:'email'});
+  if(r.error)r=await sb.auth.verifyOtp({email:pendingEmail,token:code,type:'signup'});
+  if(r.error)throw r.error;
+  if(!r.data.session&&pendingPw){var s=await sb.auth.signInWithPassword({email:pendingEmail,password:pendingPw});if(s.error)throw s.error}
+  pendingPw='';done('Confirmed. Opening Nomad Studio…')}
+ catch(x){cmsg(friendly(x.message||x),'err')}finally{$('verify').disabled=false}});
+var lastResend=0;
+$('resend').addEventListener('click',async function(){if(Date.now()-lastResend<60000)return cmsg('A new code was just sent. Give it a minute before asking again.','err');
+ lastResend=Date.now();cmsg('Sending a new code…');var r=await sb.auth.resend({type:'signup',email:pendingEmail});cmsg(r.error?friendly(r.error.message):'New code sent to '+pendingEmail+'.',r.error?'err':'ok')});
 window.nomadImages('landing').then(function(list){if(list&&list[0]){var i=$('artImg');if(!i){i=document.createElement('img');document.querySelector('.art').prepend(i)}i.src=list[0].url;if(list[0].caption)$('artCap').textContent=list[0].caption}});
 })();
 </script>

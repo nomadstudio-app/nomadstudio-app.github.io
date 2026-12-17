@@ -42,11 +42,15 @@ quick keys: `⌘K` finds anything, `⌥1`–`⌥8` jumps between apps, `Esc` tak
 
 ## accounts (free, no catch)
 
-send a friend the link and they can make an account with just an email and a password. no confirmation email, nothing to install. their trips follow them to any computer. don't want an account? hit "continue without an account" and everything stays on that computer.
+send a friend the link and they can make an account with an email, a password and (optional) a phone number. they get a 6-digit code by email to confirm it's really them, then a welcome email you write yourself. after that they can sign in with their email or their phone number. their trips follow them to any computer. don't want an account? hit "continue without an account" and everything stays on that computer.
 
 the sign-in stuff runs on [supabase](https://supabase.com)'s free plan. everybody's data is locked to their own account.
 
 **the user list (excel):** sign in as the admin (brandonfrinzi@gmail.com), go to **settings → people using nomad studio**, and hit **download users.xlsx**. it's not stored in this repo, because this repo is public and nobody needs their email floating around on github.
+
+## welcome email ✉️
+
+signed in as the admin, go to **settings → welcome email**. change the subject, heading, message, button, tips list and sign-off, flip it on or off, and hit **send me a test** to see it in your inbox. `{name}` gets swapped for each person's name.
 
 ## shared photos 📸
 
@@ -56,7 +60,7 @@ signed in as the admin, go to **settings → shared photos**, pick a photo, add 
 
 1. make a free supabase project
 2. paste [`supabase-setup.sql`](supabase-setup.sql) into its SQL editor and run it (swap in your own admin email first), then run [`supabase-images.sql`](supabase-images.sql) for shared photos
-3. in **authentication → sign in / providers**, turn off **confirm email**. supabase's free emails only go to project members, so nobody else would ever get the confirmation
+3. run [`supabase-email-phone.sql`](supabase-email-phone.sql), set up custom SMTP (a gmail app password works) in **authentication → emails**, put `{{ .Token }}` in the confirm sign up template, turn on **confirm email**, and deploy [`supabase/functions/welcome-email`](supabase/functions/welcome-email/index.ts) with `GMAIL_USER` and `GMAIL_APP_PASSWORD` secrets
 4. drop your project URL and publishable key into [`assets/cloud.js`](assets/cloud.js)
 
 the site is three pages: the landing page (`index.html`), sign in (`signin.html`) and the app itself (`app/`). maps, routes, fonts, the 3D car and accounts load from the internet, so you'll need wifi.
