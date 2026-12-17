@@ -21,7 +21,7 @@
 
 
 
-<meta name="app-version" content="3.2.0-nomadstudio-app"><meta name="theme-color" content="#fbf8f3">
+<meta name="app-version" content="3.4.0-live-anywhere-trails"><meta name="theme-color" content="#fbf8f3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght,SOFT@9..144,400;9..144,500;9..144,600,100&display=swap"><style id="hearth-css">
 /* Nomad Studio v3 "Hearth": warm white, walnut and caramel. One stylesheet replaces every earlier theme layer. */
 :root{--paper:#fbf8f3;--card:#fff;--linen:#f4ede4;--line:#e8ded2;--line2:#d9cab9;--ink:#2a211b;--ink2:#4a3d33;--muted:#8a7a6c;--walnut:#6b4429;--walnut2:#57361f;--caramel:#b07a4f;--cream:#f8f1e7;--moss:#5f6f4a;--danger:#a8432f;
@@ -114,11 +114,19 @@ body[data-app=kit] #nomadHub{display:block}
 body:not([data-app=home]) .ns-home{display:none}
 .ns-top{display:flex;align-items:center;gap:14px;max-width:1180px;margin:0 auto}.ns-word{font:600 22px var(--serif);color:var(--walnut)}.ns-date{color:var(--muted);font-size:13px;margin-right:auto}
 .ns-k{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 8px 7px 14px;color:var(--muted);cursor:pointer;min-width:220px;justify-content:space-between}kbd{font:500 11px var(--sans);background:var(--linen);border-radius:6px;padding:2px 6px;color:var(--ink2)}
-.ns-hero{max-width:1180px;margin:clamp(24px,6vh,64px) auto 30px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center}
-.ns-hero h1{font:400 clamp(38px,5.4vw,68px)/1.04 var(--serif);letter-spacing:-.02em;margin:0 0 16px;color:var(--ink);font-variation-settings:"SOFT" 100}
-.ns-hero p{font-size:16px;color:var(--ink2);max-width:46ch;margin:0 0 22px}.ns-cta{display:flex;gap:8px;flex-wrap:wrap}.ns-cta .ns-btn{padding:11px 20px;font-size:14.5px}
-.ns-photo{margin:0;aspect-ratio:4/3.2;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#e9dccb,#c7a27e);position:relative;box-shadow:var(--sh)}
-.ns-photo img{width:100%;height:100%;object-fit:cover;filter:sepia(.18) saturate(.92) brightness(1.02)}.ns-photo figcaption{position:absolute;left:14px;bottom:12px;color:#fff;font-size:12px;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.ns-hero{position:relative;max-width:1180px;margin:18px auto 34px;min-height:min(560px,64vh);border-radius:28px;overflow:hidden;display:flex;align-items:flex-end;background:linear-gradient(160deg,#e9dccb,#9c7552);box-shadow:var(--sh2)}
+.ns-hero .ns-photo{position:absolute;inset:0;margin:0;border-radius:0;box-shadow:none;aspect-ratio:auto;display:block!important;background:transparent}
+.ns-hero .ns-photo img{width:100%;height:100%;object-fit:cover;filter:sepia(.16) saturate(.9) brightness(.98)}
+.ns-hero .ns-photo figcaption{left:auto;right:18px;top:16px;bottom:auto;font-size:12px;opacity:.9}
+.ns-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(42,33,27,0) 30%,rgba(42,33,27,.42) 62%,rgba(34,25,19,.78) 100%);pointer-events:none}
+.ns-hero-in{position:relative;z-index:2;padding:clamp(24px,4.4vw,56px);max-width:760px;color:#fff}
+.ns-greet{font:500 15px var(--sans)!important;color:rgba(255,255,255,.88)!important;margin:0 0 6px!important;letter-spacing:.01em}
+.ns-hero h1{font:400 clamp(58px,9.4vw,128px)/.95 var(--serif);letter-spacing:-.035em;margin:0 0 18px;color:#fff;font-variation-settings:"SOFT" 100;text-shadow:0 2px 24px rgba(0,0,0,.18)}
+.ns-hero p{font-size:16.5px;color:rgba(255,255,255,.92);max-width:48ch;margin:0 0 20px}.ns-hero p b{color:#fff}
+.ns-hero .ns-stats b{color:#fff}.ns-hero .ns-stats span{color:rgba(255,255,255,.75)}
+.ns-cta{display:flex;gap:8px;flex-wrap:wrap}.ns-cta .ns-btn{padding:11px 20px;font-size:14.5px}
+.ns-hero .ns-btn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5);color:#fff;backdrop-filter:none}.ns-hero .ns-btn:hover{background:rgba(255,255,255,.26);border-color:#fff}
+.ns-hero .ns-btn.ns-primary{background:#fff;border-color:#fff;color:var(--walnut)}.ns-hero .ns-btn.ns-primary:hover{background:var(--cream)!important;border-color:var(--cream)!important;color:var(--walnut)}
 .ns-stats{display:flex;gap:26px;margin:0 0 24px}.ns-stats div{display:flex;flex-direction:column}.ns-stats b{font:400 26px var(--serif)}.ns-stats span{font-size:12px;color:var(--muted)}
 .ns-label{max-width:1180px;margin:0 auto 12px;font:500 15px var(--serif);color:var(--ink2)}
 /* app tiles: full grid on home, a dock everywhere else */
@@ -154,7 +162,7 @@ body[data-app=trips] #ns-trips,body[data-app=settings] #ns-settings{display:bloc
 .ns-pal-list button span{color:var(--muted);font-size:12px}.ns-pal-list button.sel{background:var(--cream)}
 ::view-transition-group(*){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}::view-transition-group(*){animation:none!important}}
-@media (max-width:1100px){.main{grid-template-columns:56px 300px minmax(0,1fr) 0}.main #detailsPanel{display:none}.ns-hero{grid-template-columns:1fr}.ns-photo{display:none}.ns-home .ns-hub{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1100px){.main{grid-template-columns:56px 300px minmax(0,1fr) 0}.main #detailsPanel{display:none}.ns-hero{min-height:440px}.ns-home .ns-hub{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.main{grid-template-columns:1fr;grid-template-rows:auto 1fr}.workspace-rail{flex-direction:row;overflow:auto}.main #journeyPanel{display:none}.hub-window{grid-template-columns:1fr}.hub-tabs{flex-direction:row;overflow:auto}.topright>*:not(#saveState):not(#exportMenuBtn){display:none}}
 </style>
 </head>
@@ -947,19 +955,25 @@ window.__cs={calc,cost,parts,S,buildCar,D,lim};
 <div class="ns-home" id="ns-home">
  <header class="ns-top"><div class="ns-word">nomad</div><div class="ns-date" id="nsDate"></div><button class="ns-k" id="nsPalBtn" type="button"><span>Search apps and trips</span><kbd>⌘K</kbd></button></header>
  <section class="ns-hero">
-  <div><h1 id="nsHello">Welcome back.</h1><p id="nsTripLine">Pick up where you left off, or start somewhere new.</p>
+  <figure class="ns-photo"><img id="nsPhoto" alt="Forest canopy in soft light" src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1600&q=70" onerror="this.remove()"><figcaption></figcaption></figure>
+  <div class="ns-hero-in">
+   <p class="ns-greet" id="nsHello">Welcome back.</p>
+   <h1>Live Anywhere.</h1>
+   <p id="nsTripLine">Pick up where you left off, or start somewhere new.</p>
    <div class="ns-stats" id="nsStats"></div>
-   <div class="ns-cta"><button class="ns-btn ns-primary" data-go="plan" type="button">Continue planning</button><button class="ns-btn" data-go="car" type="button">Open car studio</button></div></div>
-  <figure class="ns-photo"><img id="nsPhoto" alt="Forest canopy in soft light" loading="lazy" src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=70" onerror="this.remove()"><figcaption>Field reference</figcaption></figure>
+   <div class="ns-cta"><button class="ns-btn ns-primary" data-go="plan" type="button">Continue planning</button><button class="ns-btn" data-go="trails" type="button">Find trails</button><button class="ns-btn" data-go="car" type="button">Open car studio</button></div>
+  </div>
  </section>
  <div class="ns-label">Your apps</div>
  <div id="nsHomeApps"></div>
+ <section class="ns-near" aria-label="Trails nearby"><div class="ns-near-head"><div class="ns-label">Trails nearby</div><span id="nsNearLabel"></span><button class="ns-btn" data-go="trails" type="button">See all trails</button></div><div id="nsNearTrails"></div></section>
 </div>
 <nav class="ns-hub" id="ns-hub" aria-label="Apps">
  <button class="ns-tile" data-go="home" type="button" title="Home"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="ns-name">Home</span></button>
  <span class="ns-dsep"></span>
  <button class="ns-tile" data-go="plan" type="button" title="Trip planner"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="ns-name">Trip planner</span><span class="ns-desc">Route, stops, drive times and map layers.</span></button>
  <button class="ns-tile" data-go="trips" type="button" title="Trips"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span><span class="ns-name">Trips</span><span class="ns-desc">Open, filter and back up saved trips.</span></button>
+ <button class="ns-tile" data-go="trails" type="button" title="Trails"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M3 20l6-11 4 6 2-3 6 8z"/><path d="M8 20c1-2 3-3 3-5"/><circle cx="17" cy="5" r="2"/></svg></span><span class="ns-name">Trails</span><span class="ns-desc">Hikes and rides nearby, with elevation, weather and photos.</span></button>
  <button class="ns-tile" data-go="camp" type="button" title="Camping"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M12 3c2 3 4 4.5 4 7.5a4 4 0 0 1-8 0c0-1.5.8-2.5 1.5-3.2.2 1.5 1 2.4 2 2.7C11 8 11.2 5.5 12 3z"/><path d="M5 20l14-4M5 16l14 4"/></svg></span><span class="ns-name">Camping</span><span class="ns-desc">Score campsites and find free places to sleep.</span></button>
  <button class="ns-tile" data-go="kit" type="button" title="Field kit"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M3 20 12 4l9 16z"/><path d="M12 4v16M9 20l3-6 3 6"/></svg></span><span class="ns-name">Field kit</span><span class="ns-desc">Safety check-ins, supplies, weather and closures.</span></button>
  <button class="ns-tile" data-go="budget" type="button" title="Budget"><span class="ns-ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg></span><span class="ns-name">Budget</span><span class="ns-desc">Fuel and costs for the current route.</span></button>
@@ -974,7 +988,7 @@ window.__cs={calc,cost,parts,S,buildCar,D,lim};
  <div id="nsMapSlot"></div>
  <div class="ns-card"><h3>Your data</h3><p>Trips save in this browser. Back up to a file before clearing browser data. Car studio designs have their own Export button inside Car studio.</p><div class="ns-btnrow"><button class="ns-btn" data-proxy="saveFileBtn" type="button">Back up trips</button><button class="ns-btn" data-proxy="openFileBtn" type="button">Restore trips</button><button class="ns-btn" data-proxy="exportMenuBtn" data-then="plan" type="button">Export current trip</button></div></div>
  <div id="nsFeatSlot"></div>
- <div class="ns-card"><h3>Keyboard shortcuts</h3><div class="ns-keys"><kbd>⌘K</kbd><span>Search apps, trips and field kit sections</span><kbd>⌥1–8</kbd><span>Jump to an app (1 is Home)</span><kbd>Esc</kbd><span>Close a page and go home</span><kbd>Double-click</kbd><span>Add a stop on the map</span><kbd>1–6, R</kbd><span>Car studio camera views and reset</span></div></div>
+ <div class="ns-card"><h3>Keyboard shortcuts</h3><div class="ns-keys"><kbd>⌘K</kbd><span>Search apps, trips and field kit sections</span><kbd>⌥1–9</kbd><span>Jump to an app (1 is Home)</span><kbd>Esc</kbd><span>Close a page and go home</span><kbd>Double-click</kbd><span>Add a stop on the map</span><kbd>1–6, R</kbd><span>Car studio camera views and reset</span></div></div>
  <div class="ns-card"><h3>About</h3><p>Nomad Studio 3.1 “Hearth”. Accounts, sync and shared photos are free, through Supabase. Source on GitHub. Maps, routing and the 3D library need an internet connection.</p></div>
 </div></div></section>
 <div class="ns-pal" id="nsPal" role="dialog" aria-label="Search"><div class="ns-pal-box"><input id="nsPalIn" placeholder="Go to an app, trip or field kit section…" autocomplete="off"><div class="ns-pal-list" id="nsPalList"></div></div></div>
@@ -1023,11 +1037,12 @@ function apply(a,o){const prev=cur;
  if(prev==='kit'&&a!=='kit'&&oClose){sup=1;try{oClose()}catch(e){}sup=0}
  cur=a;body.dataset.app=a;(a==='home'?$('nsHomeApps'):body).appendChild(hub);
  tiles.forEach(t=>t.classList.toggle('on',t.dataset.go===(o.tile||a)));
- if(a==='home')home();
+ if(a==='home'){home();if(window.nsTrailsHomeRefresh)nsTrailsHomeRefresh()}
  if(a==='plan'){setTimeout(()=>{const m=mp();if(m)m.invalidateSize()},60);if(o.budget&&$('railBudget'))$('railBudget').click()}
  if(a==='kit'&&oOpen){if(o.tab||!$('nomadHub').classList.contains('open'))oOpen(o.tab||'scout')}
  if(a==='car'){const cs=$('carStudio');if(!cs||!cs.classList.contains('open'))$('carOpen').click()}
  if(a==='trips'){try{showTripManager()}catch(e){}filt()}
+ if(a==='trails'&&window.nsTrailsOpen)nsTrailsOpen(o.trail)
  if(a==='settings'){$('nsName').value=ls.get('ns-name','');if($('mapSettingsBtn'))$('mapSettingsBtn').click()}
  ls.set('ns-last',a)}
 function go(a,o){o=o||{};if(a==='camp'){a='kit';o.tab=o.tab||'scout';o.tile='camp'}if(a==='budget'){a='plan';o.budget=1;o.tile='budget'}
@@ -1067,14 +1082,222 @@ function draw(){$('nsPalList').innerHTML=items.map((i,n)=>`<button type="button"
 $('nsPalIn').addEventListener('input',fill);$('nsPalList').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){pal(false);items[+b.dataset.i].f()}});
 $('nsPal').addEventListener('click',e=>{if(e.target.id==='nsPal')pal(false)});$('nsPalBtn').addEventListener('click',()=>pal(true));
 $('nsPalIn').addEventListener('keydown',e=>{if(e.key==='ArrowDown'){si=Math.min(items.length-1,si+1);draw();e.preventDefault()}else if(e.key==='ArrowUp'){si=Math.max(0,si-1);draw();e.preventDefault()}else if(e.key==='Enter'&&items[si]){pal(false);items[si].f()}else if(e.key==='Escape')pal(false)});
-const ORDER=['home','plan','trips','camp','kit','budget','car','settings'];
+const ORDER=['home','plan','trips','trails','camp','kit','budget','car','settings'];
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal(!$('nsPal').classList.contains('open'));return}
- if(e.altKey&&/^Digit[1-8]$/.test(e.code)){e.preventDefault();go(ORDER[+e.code.slice(5)-1]);return}
+ if(e.altKey&&/^Digit[1-9]$/.test(e.code)){e.preventDefault();go(ORDER[+e.code.slice(5)-1]);return}
  const tg=(e.target.tagName||'');if(e.key==='Escape'&&!$('nsPal').classList.contains('open')&&['trips','settings','kit'].includes(cur)&&!/INPUT|TEXTAREA|SELECT/.test(tg))go('home')});
 const oAF=window.applyFeatures;const fixTabs=()=>{const t=document.querySelector('#journeyPanel .tab.active')||document.querySelector('#journeyPanel .tab:not(.hidden)');if(t)t.click()};if(oAF)window.applyFeatures=function(){const r=oAF.apply(this,arguments);fixTabs();return r};fixTabs();
 body.dataset.app='home';apply('home',{});
 })();
 </script>
+<!--TRAILS-->
+<style id="ns-trails-css">
+body[data-app=trails] #ns-trails{display:block}
+#ns-trails{padding:18px clamp(12px,2vw,24px) 0}
+.tr-wrap{display:grid;grid-template-columns:minmax(320px,410px) minmax(0,1fr);gap:14px;height:calc(100vh - var(--dock) - 36px);max-width:1500px;margin:0 auto}
+.tr-side{display:flex;flex-direction:column;min-height:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.tr-head{padding:16px 16px 10px;border-bottom:1px solid var(--line)}
+.tr-head h2{font:400 28px/1.1 var(--serif);margin:0 0 4px}.tr-head p{margin:0 0 12px;color:var(--muted);font-size:13px}
+.tr-search{display:flex;gap:6px}.tr-search .field{flex:1}
+.tr-quick{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}.tr-quick .ns-btn{padding:6px 12px;font-size:12.5px}
+.tr-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}.tr-filters select{padding:6px 8px;font-size:12.5px;border-radius:9px}
+.tr-status{font-size:12.5px;color:var(--muted);padding:8px 16px;border-bottom:1px solid var(--line);min-height:34px;display:flex;align-items:center;gap:8px}
+.tr-list{overflow:auto;flex:1;padding:10px 12px 16px}
+.tr-card{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;background:var(--card);transition:border-color .15s,background .15s;text-align:left;width:100%;font:inherit;color:inherit}
+.tr-card:hover{border-color:var(--line2)}.tr-card.on{border-color:var(--caramel);background:var(--cream)}
+.tr-thumb{width:54px;height:54px;border-radius:10px;background:var(--linen);display:grid;place-items:center;color:var(--walnut)}
+.tr-thumb svg{width:44px;height:44px}
+.tr-name{font:500 15px/1.25 var(--serif);margin-bottom:3px}.tr-meta{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.tr-pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:600}
+.tr-easy{background:#e7eedf;color:#3f5230}.tr-moderate{background:#f5e7cc;color:#7a5414}.tr-hard{background:#f6dcd4;color:#8a2f1d}
+.tr-star{border:0;background:transparent;cursor:pointer;font-size:18px;color:var(--line2);padding:4px}.tr-star.on{color:var(--caramel)}
+.tr-mapbox{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);min-height:0}
+#nsTrailsMap{position:absolute;inset:0;background:var(--linen)}
+.tr-here{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:500;display:none}.tr-here.show{display:block}
+.tr-legend{position:absolute;left:12px;bottom:12px;z-index:500;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:11.5px;color:var(--muted)}
+.tr-detail{overflow:auto;flex:1;padding:14px 16px 20px}
+.tr-detail h3{font:400 26px/1.15 var(--serif);margin:6px 0 6px}
+.tr-back{background:none;border:0;color:var(--walnut);cursor:pointer;padding:0;font:500 13px var(--sans)}
+.tr-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}.tr-stats div{background:var(--linen);border-radius:10px;padding:8px 10px}.tr-stats small{display:block;font-size:11px;color:var(--muted)}.tr-stats b{font:500 17px var(--serif)}
+.tr-prof{border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0}.tr-prof svg{width:100%;height:auto;display:block}
+.tr-photos{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:10px 0}.tr-photos a{display:block;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:var(--linen)}.tr-photos img{width:100%;height:100%;object-fit:cover}
+.tr-wx{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.tr-wx div{border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12.5px;text-align:center}.tr-wx b{display:block;font:500 15px var(--serif)}
+.tr-actions{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.tr-sub{font:500 15px var(--serif);margin:16px 0 4px}
+.tr-facts{font-size:13px;color:var(--ink2);margin:0;padding-left:18px}.tr-facts li{margin:3px 0}
+.tr-note{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.5}
+.tr-empty{text-align:center;color:var(--muted);padding:28px 12px;font-size:13.5px}.tr-empty b{display:block;color:var(--ink2);font:500 17px var(--serif);margin-bottom:4px}
+.tr-spin{width:14px;height:14px;border:2px solid var(--line2);border-top-color:var(--walnut);border-radius:50%;animation:trspin .8s linear infinite;flex:none}@keyframes trspin{to{transform:rotate(360deg)}}
+/* home: trails nearby */
+.ns-near{max-width:1180px;margin:34px auto 0}
+.ns-near-head{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}.ns-near-head .ns-label{margin:0}.ns-near-head span{color:var(--muted);font-size:13px;flex:1}
+.ns-near-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ns-near-card{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0;overflow:hidden;cursor:pointer;box-shadow:var(--sh);font:inherit;color:inherit;transition:transform .2s,box-shadow .2s}
+.ns-near-card:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.ns-near-card .tr-thumb{width:100%;height:96px;border-radius:0}.ns-near-card .tr-thumb svg{width:100%;height:96px}
+.ns-near-card div.t{padding:12px 14px 14px}
+.ns-near-empty{border:1px dashed var(--line2);border-radius:16px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--ink2)}
+@media(max-width:1100px){.ns-near-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.tr-wrap{grid-template-columns:1fr;grid-template-rows:44vh 1fr;height:auto;min-height:calc(100vh - var(--dock) - 36px)}.tr-mapbox{order:-1;min-height:44vh}.tr-side{min-height:60vh}.tr-filters{grid-template-columns:1fr 1fr}}
+</style>
+<section class="ns-page" id="ns-trails" aria-label="Trails">
+ <div class="tr-wrap">
+  <aside class="tr-side">
+   <div id="trListView" style="display:flex;flex-direction:column;min-height:0;flex:1">
+    <div class="tr-head">
+     <h2>Trails</h2><p>Hiking and biking trails from OpenStreetMap. Free, with elevation, weather and photos.</p>
+     <form class="tr-search" id="trSearchForm"><input class="field" id="trQuery" placeholder="Town, park or address" autocomplete="off"><button class="ns-btn ns-primary" type="submit">Search</button></form>
+     <div class="tr-quick"><button class="ns-btn" type="button" id="trNearMe">Near me</button><button class="ns-btn" type="button" id="trNearTrip">Near my trip</button><button class="ns-btn" type="button" id="trSavedBtn">Saved</button></div>
+     <div class="tr-filters">
+      <select class="field" id="trKind" aria-label="Activity"><option value="all">All</option><option value="hike">Hiking</option><option value="bike">Biking</option></select>
+      <select class="field" id="trRadius" aria-label="Distance"><option value="8">5 mi</option><option value="16" selected>10 mi</option><option value="32">20 mi</option></select>
+      <select class="field" id="trLen" aria-label="Length"><option value="any">Any</option><option value="short">Under 3 mi</option><option value="mid">3 to 8 mi</option><option value="long">Over 8 mi</option></select>
+      <select class="field" id="trSort" aria-label="Sort"><option value="near">Nearest</option><option value="short">Shortest</option><option value="long">Longest</option></select>
+     </div>
+    </div>
+    <div class="tr-status" id="trStatus">Search a place, or use Near me.</div>
+    <div class="tr-list" id="trList"><div class="tr-empty"><b>Find a trail</b>Search for a town or park, tap Near me, or pick trails near your trip's stops.</div></div>
+   </div>
+   <div id="trDetailView" class="tr-detail" hidden></div>
+  </aside>
+  <div class="tr-mapbox"><div id="nsTrailsMap"></div><button class="ns-btn tr-here" id="trHere" type="button">Search this area</button><div class="tr-legend">Trail data © OpenStreetMap contributors</div></div>
+ </div>
+</section>
+<script id="ns-trails-js">
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const KEY='nomad-trails-v1',OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+const ls={get(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
+let store=Object.assign({saved:{},done:{},last:null},ls.get());store.saved=store.saved||{};store.done=store.done||{};
+const save=()=>ls.set(store);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const R=3958.8,rad=d=>d*Math.PI/180;
+const hav=(a,b)=>{const dLa=rad(b[0]-a[0]),dLo=rad(b[1]-a[1]),x=Math.sin(dLa/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+const lineLen=pts=>{let d=0;for(let i=1;i<pts.length;i++)d+=hav(pts[i-1],pts[i]);return d};
+const fmt=(n,d=1)=>(Math.round(n*10**d)/10**d).toLocaleString();
+let quietUntil=0,map=null,layer=null,markers=null,center=null,label='',trails=[],sel=null,busy=0,showingSaved=false;
+/* ---------- data ---------- */
+async function overpass(q){let last;for(const u of OVERPASS){try{const r=await fetch(u,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}});if(r.ok)return await r.json();last=Error('Trail service answered '+r.status)}catch(e){last=e}}throw last||Error('Trail service unreachable')}
+function kindOf(t){const r=(t.route||'').toLowerCase(),h=(t.highway||'').toLowerCase();if(/bicycle|mtb/.test(r)||h==='cycleway'||t['mtb:scale']!==undefined)return'bike';return'hike'}
+function diffOf(t,mi,gainFt){const s=t.sac_scale||'',m=t['mtb:scale'];
+ if(s){if(s==='hiking')return['Easy',false];if(s==='mountain_hiking')return['Moderate',false];return['Hard',false]}
+ if(m!==undefined){const v=parseInt(m,10);return[v<=1?'Easy':v<=2?'Moderate':'Hard',false]}
+ const g=gainFt||0;if(mi<3&&g<500)return['Easy',true];if(mi>8||g>2000)return['Hard',true];return['Moderate',true]}
+function parse(json){const out=[],byName={};
+ for(const el of json.elements||[]){const t=el.tags||{};
+  if(el.type==='relation'){const lines=(el.members||[]).filter(m=>m.type==='way'&&m.geometry).map(m=>m.geometry.map(p=>[p.lat,p.lon]));if(!lines.length)continue;
+   const name=t.name||t.ref||(t.network?t.network.toUpperCase()+' route':'');if(!name)continue;
+   out.push({id:'r'+el.id,osm:'relation/'+el.id,name,tags:t,lines,kind:kindOf(t)})}
+  else if(el.type==='way'&&el.geometry&&t.name){const k=t.name+'|'+kindOf(t);const line=el.geometry.map(p=>[p.lat,p.lon]);
+   if(byName[k]){byName[k].lines.push(line);continue}
+   byName[k]={id:'w'+el.id,osm:'way/'+el.id,name:t.name,tags:t,lines:[line],kind:kindOf(t)};out.push(byName[k])}}
+ const seen=new Set();
+ return out.map(tr=>{tr.mi=tr.lines.reduce((s,l)=>s+lineLen(l),0);let best=null,bd=1e9;for(const l of tr.lines)for(const p of [l[0],l[l.length-1]]){const d=hav(center,p);if(d<bd){bd=d;best=p}}tr.start=best;tr.away=bd;
+  const df=diffOf(tr.tags,tr.mi);tr.diff=df[0];tr.est=df[1];return tr})
+  .filter(tr=>tr.mi>=.25&&!seen.has(tr.name.toLowerCase()+tr.kind)&&seen.add(tr.name.toLowerCase()+tr.kind))}
+async function search(lat,lon,why){if(busy)return;busy=1;center=[lat,lon];label=why||'this area';showingSaved=false;
+ store.last={lat,lon,label};save();setStatus(`<span class="tr-spin"></span>Finding trails near ${esc(label)}…`);$('trHere').classList.remove('show');
+ const meters=Math.round(+$('trRadius').value*1000);
+ const dLat=meters/111320,dLon=meters/(111320*Math.cos(rad(lat)));const bb=[lat-dLat,lon-dLon,lat+dLat,lon+dLon].map(v=>v.toFixed(5)).join(',');
+ const q=`[out:json][timeout:25];(relation["type"="route"]["route"~"^(hiking|foot|walking|bicycle|mtb)$"](around:${meters},${lat},${lon});way["highway"~"^(path|footway|bridleway|cycleway)$"]["name"](around:${meters},${lat},${lon}););out tags geom(${bb}) 300;`;
+ try{const key='trailcache:'+q;let json=null;try{json=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){}
+  if(!json){json=await overpass(q);try{sessionStorage.setItem(key,JSON.stringify(json))}catch(e){}}
+  trails=parse(json);renderList();drawAll(true);if(window.nsTrailsHomeRefresh)nsTrailsHomeRefresh()}
+ catch(e){setStatus('The trail service is busy or offline. Wait a moment and try again.');$('trList').innerHTML='<div class="tr-empty"><b>Couldn’t load trails</b>OpenStreetMap’s free trail service didn’t answer. Try again in a minute, or search a smaller area.</div>'}
+ finally{busy=0}}
+async function geocode(q){const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us,ca,mx&q='+encodeURIComponent(q),{headers:{'Accept-Language':'en'}});const j=await r.json();if(!j.length)throw Error('none');return{lat:+j[0].lat,lon:+j[0].lon,label:j[0].display_name.split(',').slice(0,2).join(',')}}
+/* ---------- list ---------- */
+function setStatus(h){$('trStatus').innerHTML=h}
+function filtered(list){const k=$('trKind').value,L=$('trLen').value,s=$('trSort').value;
+ let a=list.filter(t=>(k==='all'||t.kind===k)&&(L==='any'||(L==='short'&&t.mi<3)||(L==='mid'&&t.mi>=3&&t.mi<=8)||(L==='long'&&t.mi>8)));
+ a.sort((x,y)=>s==='short'?x.mi-y.mi:s==='long'?y.mi-x.mi:x.away-y.away);return a}
+function thumb(t,w=44,h=44){const pts=t.lines?t.lines.flat():[];if(pts.length<2)return'';let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const p of pts){a=Math.min(a,p[0]);b=Math.max(b,p[0]);c=Math.min(c,p[1]);d=Math.max(d,p[1])}
+ const sx=(d-c)||1e-6,sy=(b-a)||1e-6,k=Math.min((w-8)/sx,(h-8)/sy),ox=(w-sx*k)/2,oy=(h-sy*k)/2;
+ const path=t.lines.map(l=>{const step=Math.max(1,Math.floor(l.length/60));return'M'+l.filter((_,i)=>i%step===0||i===l.length-1).map(p=>`${(ox+(p[1]-c)*k).toFixed(1)} ${(h-oy-(p[0]-a)*k).toFixed(1)}`).join('L')}).join('');
+ return`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${path}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+const pill=t=>`<span class="tr-pill tr-${t.diff.toLowerCase()}">${t.diff}${t.est?'*':''}</span>`;
+function cardHTML(t){const on=!!store.saved[t.id];return`<div class="tr-card${sel&&sel.id===t.id?' on':''}" role="button" tabindex="0" data-id="${t.id}"><span class="tr-thumb">${thumb(t)}</span><span><div class="tr-name">${esc(t.name)}</div><div class="tr-meta">${pill(t)}<span>${fmt(t.mi)} mi</span><span>${t.kind==='bike'?'Biking':'Hiking'}</span>${t.away!=null?`<span>${fmt(t.away)} mi away</span>`:''}${store.done[t.id]?'<span>✓ Done</span>':''}</div></span><button class="tr-star${on?' on':''}" type="button" data-star="${t.id}" aria-label="${on?'Remove from saved':'Save trail'}" title="${on?'Saved':'Save'}">${on?'★':'☆'}</button></div>`}
+function renderList(){const a=filtered(trails);
+ setStatus(trails.length?`${a.length} trail${a.length===1?'':'s'} near ${esc(label)}${a.length<trails.length?` (${trails.length-a.length} hidden by filters)`:''}. * = estimated difficulty`:`No mapped trails near ${esc(label)}. Try a bigger distance.`);
+ $('trList').innerHTML=a.length?a.map(cardHTML).join(''):'<div class="tr-empty"><b>No trails match</b>Change the filters, widen the distance, or search a nearby park.</div>'}
+function renderSaved(){showingSaved=true;const a=Object.values(store.saved);setStatus(`${a.length} saved trail${a.length===1?'':'s'}. Saved trails sync to your account.`);
+ trails=a.map(s=>({...s,lines:s.lines||[],away:center&&s.start?hav(center,s.start):null}));
+ $('trList').innerHTML=a.length?trails.map(cardHTML).join(''):'<div class="tr-empty"><b>Nothing saved yet</b>Tap ☆ on any trail to keep it here.</div>';drawAll(true)}
+/* ---------- map ---------- */
+function ensureMap(){if(map||!window.L)return;map=L.map('nsTrailsMap',{zoomControl:true}).setView([39.5,-98.35],4);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+ layer=L.layerGroup().addTo(map);markers=L.layerGroup().addTo(map);
+ map.on('moveend',()=>{if(Date.now()-quietUntil<0)return;if(center&&map.getZoom()>=9&&hav(center,[map.getCenter().lat,map.getCenter().lng])>2)$('trHere').classList.add('show')})}
+function drawAll(fit){if(!map)return;if(fit)quietUntil=Date.now()+1500;layer.clearLayers();markers.clearLayers();const a=showingSaved?trails:filtered(trails),b=[];
+ for(const t of a){const on=sel&&sel.id===t.id;for(const l of t.lines){const pl=L.polyline(l,{color:on?'#b07a4f':'#6b4429',weight:on?5:3,opacity:on?1:.7}).addTo(layer);pl.on('click',()=>openTrail(t.id));b.push(...l)}}
+ if(center&&!showingSaved)L.circleMarker(center,{radius:6,color:'#fff',weight:2,fillColor:'#6b4429',fillOpacity:1}).addTo(markers).bindTooltip(esc(label));
+ if(sel&&sel.start)L.circleMarker(sel.start,{radius:7,color:'#fff',weight:2,fillColor:'#b07a4f',fillOpacity:1}).addTo(markers).bindTooltip('Trailhead');
+ if(fit){if(sel)map.fitBounds(L.latLngBounds(sel.lines.flat()),{padding:[40,40],maxZoom:15});else if(b.length)map.fitBounds(L.latLngBounds(b),{padding:[30,30],maxZoom:14});else if(center)map.setView(center,12)}}
+/* ---------- detail ---------- */
+const WX={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',61:'Rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Snow',73:'Snow',75:'Heavy snow',77:'Snow',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',95:'Storms',96:'Storms',99:'Storms'};
+function sample(t,n=100){const pts=t.lines.slice().sort((a,b)=>lineLen(b)-lineLen(a))[0]||[];if(pts.length<=n)return pts;const out=[];for(let i=0;i<n;i++)out.push(pts[Math.round(i*(pts.length-1)/(n-1))]);return out}
+async function elevation(t){const s=sample(t);if(s.length<2)return null;
+ const u='https://api.open-meteo.com/v1/elevation?latitude='+s.map(p=>p[0].toFixed(5)).join(',')+'&longitude='+s.map(p=>p[1].toFixed(5)).join(',');
+ const j=await (await fetch(u)).json();if(!j.elevation)return null;const ft=j.elevation.map(m=>m*3.28084);let gain=0;for(let i=1;i<ft.length;i++){const d=ft[i]-ft[i-1];if(d>3)gain+=d}
+ const dist=[0];for(let i=1;i<s.length;i++)dist.push(dist[i-1]+hav(s[i-1],s[i]));return{ft,dist,gain,min:Math.min(...ft),max:Math.max(...ft)}}
+function profileSVG(e){const W=360,H=110,P=26,mx=e.dist.at(-1)||1,lo=e.min,hi=Math.max(e.max,lo+10);
+ const x=d=>P+(d/mx)*(W-P-8),y=v=>H-18-((v-lo)/(hi-lo))*(H-30);const line=e.ft.map((v,i)=>`${x(e.dist[i]).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+ return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Elevation profile"><polygon points="${x(0)},${H-18} ${line} ${x(mx)},${H-18}" fill="#b07a4f" fill-opacity=".15"/><polyline points="${line}" fill="none" stroke="#6b4429" stroke-width="1.8"/><text x="${P-4}" y="${y(hi)+4}" font-size="10" text-anchor="end" fill="#8a7a6c">${fmt(hi,0)}</text><text x="${P-4}" y="${H-18}" font-size="10" text-anchor="end" fill="#8a7a6c">${fmt(lo,0)}</text><text x="${W-8}" y="${H-4}" font-size="10" text-anchor="end" fill="#8a7a6c">${fmt(mx)} mi</text><text x="${P}" y="${H-4}" font-size="10" fill="#8a7a6c">ft</text></svg>`}
+async function weather(p){const u=`https://api.open-meteo.com/v1/forecast?latitude=${p[0].toFixed(4)}&longitude=${p[1].toFixed(4)}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=auto&forecast_days=3`;const j=await (await fetch(u)).json();return j.daily}
+async function photos(p){const u=`https://commons.wikimedia.org/w/api.php?action=query&generator=geosearch&ggscoord=${p[0]}|${p[1]}&ggsradius=2000&ggslimit=12&ggsnamespace=6&prop=imageinfo&iiprop=url&iiurlwidth=360&format=json&origin=*`;
+ const j=await (await fetch(u)).json();return Object.values((j.query&&j.query.pages)||{}).map(x=>x.imageinfo&&x.imageinfo[0]).filter(i=>i&&i.thumburl&&/\.(jpe?g|png|webp)$/i.test(i.url)).slice(0,4)}
+const lite=t=>({id:t.id,osm:t.osm,name:t.name,tags:{sac_scale:t.tags.sac_scale,'mtb:scale':t.tags['mtb:scale'],surface:t.tags.surface,operator:t.tags.operator,website:t.tags.website},lines:t.lines.map(l=>{const step=Math.max(1,Math.floor(l.length/80));return l.filter((_,i)=>i%step===0||i===l.length-1).map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)])}),kind:t.kind,mi:t.mi,start:t.start,diff:t.diff,est:t.est});
+function toggleSave(id){const t=trails.find(x=>x.id===id)||store.saved[id];if(!t)return;if(store.saved[id])delete store.saved[id];else store.saved[id]=lite(t);save();if(showingSaved)renderSaved();else renderList();if(sel&&sel.id===id)openTrail(id,true);if(window.nsTrailsHomeRefresh)nsTrailsHomeRefresh()}
+async function openTrail(id,keepView){const t=trails.find(x=>x.id===id)||store.saved[id];if(!t)return;sel=t;
+ const v=$('trDetailView');$('trListView').style.display='none';v.hidden=false;const tg=t.tags||{},hrs=t.kind==='bike'?t.mi/8:t.mi/2.5;
+ v.innerHTML=`<button class="tr-back" id="trBack" type="button">← All trails</button><h3>${esc(t.name)}</h3><div class="tr-meta">${pill(t)}<span>${t.kind==='bike'?'Biking':'Hiking'}</span>${t.away!=null?`<span>${fmt(t.away)} mi away</span>`:''}</div>
+ <div class="tr-stats"><div><small>Length</small><b>${fmt(t.mi)} mi</b></div><div><small>Elevation gain</small><b id="trGain">…</b></div><div><small>Est. time</small><b id="trTime">${hrs<1?Math.round(hrs*60)+' min':fmt(hrs)+' h'}</b></div></div>
+ <div class="tr-actions"><button class="ns-btn ns-primary" id="trAdd" type="button">Add trailhead to trip</button><a class="ns-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${t.start[0]},${t.start[1]}">Directions</a><button class="ns-btn" id="trSave" type="button">${store.saved[t.id]?'★ Saved':'☆ Save'}</button><button class="ns-btn" id="trDone" type="button">${store.done[t.id]?'✓ Done':'Mark done'}</button></div>
+ <div class="tr-sub">Elevation</div><div class="tr-prof" id="trProf"><span class="muted">Loading elevation…</span></div>
+ <div class="tr-sub">Weather at the trailhead</div><div class="tr-wx" id="trWx"><div class="muted">Loading…</div></div>
+ <div class="tr-sub">Photos nearby</div><div class="tr-photos" id="trPhotos"><span class="muted">Looking for photos…</span></div>
+ <div class="tr-sub">Trail facts</div><ul class="tr-facts">${[tg.surface&&'Surface: '+esc(tg.surface),tg.operator&&'Managed by '+esc(tg.operator),tg.sac_scale&&'Difficulty scale: '+esc(tg.sac_scale.replace(/_/g,' ')),tg['mtb:scale']!==undefined&&'Mountain bike scale: '+esc(tg['mtb:scale']),tg.distance&&'Full route length: '+esc(tg.distance)+' km',tg.website&&`<a href="${esc(tg.website)}" target="_blank" rel="noopener">Official page</a>`,`<a href="https://www.openstreetmap.org/${t.osm}" target="_blank" rel="noopener">View on OpenStreetMap</a>`].filter(Boolean).map(x=>'<li>'+x+'</li>').join('')}</ul>
+ <p class="tr-note">${t.est?'* Difficulty is estimated from length and climb. ':''}Length counts the mapped trail inside your search area, so long-distance trails show only the nearby part. Trail data comes from OpenStreetMap volunteers. Check conditions, closures and the land manager's rules before you go.</p>`;
+ $('trBack').onclick=()=>{sel=null;v.hidden=true;$('trListView').style.display='flex';showingSaved?renderSaved():(renderList(),drawAll(false))};
+ $('trSave').onclick=()=>toggleSave(t.id);$('trDone').onclick=()=>{if(store.done[t.id])delete store.done[t.id];else store.done[t.id]=new Date().toISOString().slice(0,10);save();$('trDone').textContent=store.done[t.id]?'✓ Done':'Mark done'};
+ $('trAdd').onclick=()=>{try{addStop(t.start[0],t.start[1],t.name+' trailhead');$('trAdd').textContent='Added to trip ✓'}catch(e){$('trAdd').textContent='Open the Trip planner first'}};
+ if(!keepView)drawAll(true);
+ elevation(t).then(e=>{if(!e||sel!==t){if(!e)$('trProf').innerHTML='<span class="muted">Elevation isn’t available for this trail.</span>';return}$('trProf').innerHTML=profileSVG(e);$('trGain').textContent=fmt(e.gain,0)+' ft';
+  const h2=(t.kind==='bike'?t.mi/8+e.gain/3000:t.mi/2.5+e.gain/2000);$('trTime').textContent=h2<1?Math.round(h2*60)+' min':fmt(h2)+' h';
+  if(t.est){const d=diffOf(t.tags||{},t.mi,e.gain);t.diff=d[0];const m=v.querySelector('.tr-meta .tr-pill');if(m){m.className='tr-pill tr-'+d[0].toLowerCase();m.textContent=d[0]+'*'}}}).catch(()=>{$('trProf').innerHTML='<span class="muted">Elevation isn’t available right now.</span>';$('trGain').textContent='—'});
+ weather(t.start).then(d=>{if(sel!==t)return;$('trWx').innerHTML=d.time.map((day,i)=>`<div>${i===0?'Today':new Date(day+'T12:00').toLocaleDateString(undefined,{weekday:'short'})}<b>${Math.round(d.temperature_2m_max[i])}° / ${Math.round(d.temperature_2m_min[i])}°</b>${WX[d.weather_code[i]]||''}${d.precipitation_probability_max[i]!=null?` · ${d.precipitation_probability_max[i]}% rain`:''}</div>`).join('')}).catch(()=>{$('trWx').innerHTML='<div class="muted">Weather isn’t available right now.</div>'});
+ photos(t.start).then(list=>{if(sel!==t)return;$('trPhotos').innerHTML=list.length?list.map(p=>`<a href="${esc(p.descriptionurl||p.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(p.thumburl)}" alt="Photo near ${esc(t.name)}"></a>`).join(''):'<span class="muted">No photos found near this trailhead.</span>'}).catch(()=>{$('trPhotos').innerHTML='<span class="muted">Photos aren’t available right now.</span>'});
+ document.querySelectorAll('.tr-card').forEach(c=>c.classList.toggle('on',c.dataset.id===id))}
+/* ---------- events ---------- */
+$('trSearchForm').addEventListener('submit',async e=>{e.preventDefault();const q=$('trQuery').value.trim();if(!q)return;setStatus('<span class="tr-spin"></span>Finding '+esc(q)+'…');try{const g=await geocode(q);ensureMap();search(g.lat,g.lon,g.label)}catch(x){setStatus('Couldn’t find that place. Try a town and state, like “Moab, UT”.')}});
+$('trNearMe').addEventListener('click',()=>{if(!navigator.geolocation)return setStatus('This browser can’t share your location. Search a place instead.');setStatus('<span class="tr-spin"></span>Asking for your location…');navigator.geolocation.getCurrentPosition(p=>search(p.coords.latitude,p.coords.longitude,'you'),()=>setStatus('Location is off or was blocked. Search a place instead.'),{timeout:12000,maximumAge:600000})});
+$('trNearTrip').addEventListener('click',()=>{let s=null;try{s=(stops||[]).find(x=>!x.skipped)}catch(e){}if(!s)return setStatus('Your current trip has no stops yet. Add one in the Trip planner, or search a place.');search(s.lat,s.lon,s.name||'your trip')});
+$('trSavedBtn').addEventListener('click',()=>{sel=null;$('trDetailView').hidden=true;$('trListView').style.display='flex';renderSaved()});
+['trKind','trLen','trSort'].forEach(id=>$(id).addEventListener('change',()=>{if(!showingSaved){renderList();drawAll(true)}}));
+$('trRadius').addEventListener('change',()=>{if(center&&!showingSaved)search(center[0],center[1],label)});
+$('trHere').addEventListener('click',()=>{const c=map.getCenter();search(c.lat,c.lng,'the map area')});
+$('trList').addEventListener('click',e=>{const s=e.target.closest('[data-star]');if(s){e.stopPropagation();toggleSave(s.dataset.star);return}const c=e.target.closest('[data-id]');if(c)openTrail(c.dataset.id)});
+$('trList').addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('[data-id]');if(c)openTrail(c.dataset.id)}});
+/* ---------- public hooks for the hub ---------- */
+window.nsTrailsOpen=(id)=>{ensureMap();setTimeout(()=>map&&map.invalidateSize(),60);
+ if(id){if(!trails.find(x=>x.id===id)&&store.saved[id])trails=[...trails,store.saved[id]];openTrail(id);return}
+ if(!center&&!trails.length){if(store.last)search(store.last.lat,store.last.lon,store.last.label);else{let s=null;try{s=(stops||[]).find(x=>!x.skipped)}catch(e){}if(s)search(s.lat,s.lon,s.name||'your trip')}}};
+let homeLoaded=false;
+window.nsTrailsHomeRefresh=()=>{const box=$('nsNearTrails');if(!box)return;
+ if(!trails.length||showingSaved){const sv=Object.values(store.saved);if(!center&&!store.last){box.innerHTML=`<div class="ns-near-empty"><span>Find hikes and rides near you or near your trip's stops. Free trail data from OpenStreetMap.</span><span style="display:flex;gap:8px"><button class="ns-btn ns-primary" type="button" data-trails-go="near">Find trails near me</button><button class="ns-btn" type="button" data-trails-go="open">Search a place</button></span></div>`;return}
+  if(!homeLoaded&&store.last){homeLoaded=true;box.innerHTML='<div class="ns-near-empty"><span class="tr-spin"></span><span style="flex:1">Loading trails near '+esc(store.last.label)+'…</span></div>';ensureNoMapSearch();return}
+  if(sv.length&&!trails.length){box.innerHTML=`<div class="ns-near-grid">${sv.slice(0,4).map(nearCard).join('')}</div>`;return}}
+ const a=filtered(trails).slice(0,4);$('nsNearLabel').textContent=label?'near '+label:'';
+ box.innerHTML=a.length?`<div class="ns-near-grid">${a.map(nearCard).join('')}</div>`:`<div class="ns-near-empty"><span>No mapped trails near ${esc(label)}.</span><button class="ns-btn" type="button" data-trails-go="open">Search another place</button></div>`};
+function ensureNoMapSearch(){const l=store.last;center=[l.lat,l.lon];search(l.lat,l.lon,l.label)}
+const nearCard=t=>`<button class="ns-near-card" type="button" data-trail-open="${t.id}"><span class="tr-thumb">${thumb(t,240,96)}</span><div class="t"><div class="tr-name">${esc(t.name)}</div><div class="tr-meta">${pill(t)}<span>${fmt(t.mi)} mi</span>${t.away!=null?`<span>${fmt(t.away)} mi away</span>`:''}</div></div></button>`;
+if(document.body.dataset.app==='home')setTimeout(()=>window.nsTrailsHomeRefresh(),0);
+document.addEventListener('click',e=>{const g=e.target.closest('[data-trails-go]');if(g){window.nsGo&&nsGo('trails');if(g.dataset.trailsGo==='near')setTimeout(()=>$('trNearMe').click(),150);else setTimeout(()=>$('trQuery').focus(),150);return}
+ const o=e.target.closest('[data-trail-open]');if(o){window.nsGo&&nsGo('trails',{trail:o.dataset.trailOpen})}});
+})();
+</script>
+<!--/TRAILS-->
+
 <!--ACCOUNTS-->
 <style id="ns-accounts-css">
 body.ns-locked>*:not(script):not(style){visibility:hidden}

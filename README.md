@@ -32,6 +32,7 @@ hey! this is my little road trip app. it plans the drive, finds places to crash 
 
 - **trip planner**: double-click the map to drop a stop. it routes you, counts the miles and tells you how long you'll be driving. it can also show BLM and national forest land, so you can scope out spots to camp
 - **trips**: all your saved trips in one spot
+- **trails**: an alltrails-style finder for hikes and bike rides near you or your trip. elevation profiles, weather, photos, save and check off trails, add a trailhead to your trip. all free: trail data from openstreetmap, elevation and weather from open-meteo, photos from wikimedia commons
 - **camping**: rate campsites and find free places to sleep
 - **field kit**: safety check-ins, water and food, weather, road closures
 - **budget**: roughly what gas is gonna cost you
