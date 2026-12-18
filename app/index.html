@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f2ea"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Nomad Studio · App</title>
 <link rel="preconnect" href="https://unpkg.com"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
@@ -21,7 +21,7 @@
 
 
 
-<meta name="app-version" content="3.8.0-editor"><meta name="theme-color" content="#fbf8f3">
+<meta name="app-version" content="3.4.0-live-anywhere-trails"><meta name="theme-color" content="#fbf8f3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght,SOFT@9..144,400;9..144,500;9..144,600,100&display=swap"><style id="hearth-css">
 /* Nomad Studio v3 "Hearth": warm white, walnut and caramel. One stylesheet replaces every earlier theme layer. */
 :root{--paper:#fbf8f3;--card:#fff;--linen:#f4ede4;--line:#e8ded2;--line2:#d9cab9;--ink:#2a211b;--ink2:#4a3d33;--muted:#8a7a6c;--walnut:#6b4429;--walnut2:#57361f;--caramel:#b07a4f;--cream:#f8f1e7;--moss:#5f6f4a;--danger:#a8432f;
@@ -131,7 +131,7 @@ body:not([data-app=home]) .ns-home{display:none}
 .ns-label{max-width:1180px;margin:0 auto 12px;font:500 15px var(--serif);color:var(--ink2)}
 /* app tiles: full grid on home, a dock everywhere else */
 .ns-hub{position:fixed;z-index:3000;view-transition-name:ns-hub}
-.ns-home .ns-hub{position:static;transform:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1180px;margin:0 auto}
+.ns-home .ns-hub{position:static;transform:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1180px;margin:0 auto}
 .ns-tile{display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s,border-color .2s;min-height:150px;color:var(--ink)}
 .ns-tile:hover{transform:translateY(-2px);box-shadow:var(--sh2);border-color:var(--line2)}
 .ns-ico{width:42px;height:42px;border-radius:12px;background:var(--cream);display:grid;place-items:center;color:var(--walnut);flex:none}.ns-ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -258,7 +258,7 @@ body[data-app=trips] #ns-trips,body[data-app=settings] #ns-settings{display:bloc
  </div>
 </div>
 
-<div id="mapSettingsModal" style="position:fixed;inset:0;z-index:1200;background:#0009;backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:16px"><div class="glass modalGlass" style="width:min(460px,100%);border-radius:22px;padding:22px"><div class="row"><div><div class="eyebrow">MAP PROVIDER</div><div class="heading">Map</div></div><button class="iconbtn" id="closeMapSettings">✕</button></div><p class="muted">Optional. Without a key the free OpenStreetMap map is used.</p><div class="detailslabel">MapTiler API key</div><input class="field" id="mapKeyInput" placeholder="Paste your MapTiler key"><div class="muted">Free keys at <a href="https://cloud.maptiler.com/account/keys/" target="_blank" rel="noopener">MapTiler Cloud</a>.</div><div class="row" style="margin-top:16px"><button class="action" id="useFallback">Use fallback map</button><button class="primary" id="saveMapKey">Save map settings</button></div></div></div>
+<div id="mapSettingsModal" style="position:fixed;inset:0;z-index:1200;background:#0009;backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:16px"><div class="glass modalGlass" style="width:min(460px,100%);border-radius:22px;padding:22px"><div class="row"><div><div class="eyebrow">MAP PROVIDER</div><div class="heading">Map settings</div></div><button class="iconbtn" id="closeMapSettings">✕</button></div><p class="muted">Add a MapTiler key for an alternate basemap. Without a key, the app uses the free OpenStreetMap basemap. Map, route, geocoding and weather requests send the relevant map area or stop coordinates to those services.</p><div class="detailslabel">MapTiler API key</div><input class="field" id="mapKeyInput" placeholder="Paste your MapTiler key"><div class="muted">Create a key at <a href="https://cloud.maptiler.com/account/keys/" target="_blank" rel="noopener">MapTiler Cloud</a>. Usage limits and terms depend on your plan. The public geocoding service is throttled and cached; do not use it for bulk searches.</div><div class="row" style="margin-top:16px"><button class="action" id="useFallback">Use fallback map</button><button class="primary" id="saveMapKey">Save map settings</button></div></div></div>
 <div id="tripModal" style="position:fixed;inset:0;z-index:1200;background:#0009;backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:16px"><div class="glass modalGlass" style="width:min(520px,100%);border-radius:22px;padding:22px"><div class="row"><div><div class="eyebrow">YOUR TRIPS</div><div class="heading">Saved road trips</div></div><button class="iconbtn" id="closeTrips">✕</button></div><div id="tripListManager"></div><button class="primary full" id="newTripFromModal">＋ Create another trip</button></div></div>
 
 <div id="nomadHub" class="hub-backdrop" aria-hidden="true">
@@ -267,7 +267,7 @@ body[data-app=trips] #ns-trips,body[data-app=settings] #ns-settings{display:bloc
   <nav class="hub-tabs" aria-label="Field kit sections">
    <div class="hub-nav-note">FIELD KIT INDEX</div>
    <details class="nav-group" open><summary>Explore & camp</summary><button class="hub-tab active" data-hub="scout">Camp Scout</button><button class="hub-tab" data-hub="free">Completely free options</button></details>
-   <details class="nav-group" open><summary>Your Civic</summary><button class="hub-tab" data-hub="sleep">Night setup</button><button class="hub-tab" data-hub="cozy">Cozy car details</button></details>
+   <details class="nav-group" open><summary>Your Civic</summary><button class="hub-tab" data-hub="sleep">Sleep setup & layout</button><button class="hub-tab" data-hub="cozy">Cozy car details</button></details>
    <details class="nav-group" open><summary>On the road</summary><button class="hub-tab" data-hub="safety">Safety & check-ins</button><button class="hub-tab" data-hub="living">Daily living</button></details>
    <details class="nav-group" open><summary>Conditions</summary><button class="hub-tab" data-hub="conditions">Weather & closures</button></details>
   </nav>
@@ -278,7 +278,7 @@ body[data-app=trips] #ns-trips,body[data-app=settings] #ns-settings{display:bloc
     <article class="frame"><div class="eyebrow">HOW TO READ THE MAP</div><h3>Candidate ≠ permission</h3><p>Map markers are discovery leads, not legal campsite approvals. Public-land boundaries do not prove camping is allowed, and a flat pull-off is not automatically a campsite.</p><div class="legend-row"><span class="legend-dot free"></span><div><b>Free campground</b><small>OpenStreetMap lists a campground with fee=no.</small></div></div><div class="legend-row"><span class="legend-dot scout"></span><div><b>Dispersed candidate</b><small>Mapped camping-related feature; rules need local confirmation.</small></div></div><div class="legend-row"><span class="legend-dot service"></span><div><b>Free services</b><small>Mapped toilets, drinking water or rest areas; check access/hours.</small></div></div><div class="notice">Before staying: confirm the managing agency, local order, road designation, fire restrictions, stay limit and current closure status.</div><button class="action full" id="hubRefreshMap">Refresh markers in current map view</button>
     </article></div></section>
    <section class="hub-pane hidden" id="hub-free"><div class="hub-grid"><article class="frame"><div class="eyebrow">NO-FEE DISCOVERY</div><h3>Completely free options</h3><p class="muted">Toggle the map layers to find mapped no-fee campgrounds and useful no-fee services around the current map view.</p><div class="layer-row"><div><b>Free campgrounds</b><small>Mapped as fee=no. Not every free site is mapped.</small></div><input class="switch" id="freeCampSwitch" type="checkbox"></div><div class="layer-row"><div><b>Free dispersed-camping candidates</b><small>Camping-related OSM features; legality is not implied.</small></div><input class="switch" id="freeCandidateSwitch" type="checkbox"></div><div class="layer-row"><div><b>Free rest areas & parking leads</b><small>Mapped rest areas and parking; overnight parking rules vary.</small></div><input class="switch" id="freeStopSwitch" type="checkbox"></div><div class="layer-row"><div><b>Free water & public toilets</b><small>Mapped facilities; verify availability and opening hours.</small></div><input class="switch" id="freeServiceSwitch" type="checkbox"></div><div class="notice">“Free” means the map source labels it no-fee or it is a public facility lead. It does not mean unrestricted overnight use.</div><button class="primary full" id="freeSearch">Search free options in map view</button><div id="freeStatus" class="muted" aria-live="polite">No search run yet.</div></article><article class="frame"><h3>Free-first strategy</h3><ol class="clean-list"><li>Start with official BLM / Forest Service pages and maps.</li><li>Use free campground markers as leads, then verify fees and season.</li><li>Check free rest areas for posted overnight limits before stopping.</li><li>Keep a backup location before driving onto remote roads.</li><li>Do not treat free dispersed land as permission for long-term residence.</li></ol><p class="muted">BLM stay limits and local restrictions vary by field office. National Forest rules can also vary by district.</p></article></div></section>
-   <section class="hub-pane hidden" id="hub-sleep"><div class="hub-grid"><article class="frame" style="order:-1"><h3>Bed and storage</h3><p class="muted">Measurements, the 3D bed design and the parts list live in Car studio.</p><button class="ns-btn ns-primary" type="button" data-go="car">Open Car studio</button></article><article class="frame"><div class="eyebrow">VEHICLE PROFILE</div><h3>2013 Honda Civic LX sedan</h3><p class="muted">Factory-published interior reference dimensions. These are passenger measurements, not a guaranteed flat sleeping-platform footprint.</p><div class="spec-grid"><div><small>Rear legroom</small><b>36.2 in</b></div><div><small>Rear shoulder room</small><b>53.3 in</b></div><div><small>Rear hip room</small><b>51.4 in</b></div><div><small>Rear headroom</small><b>37.1 in</b></div><div><small>Trunk volume</small><b>12.5 cu ft</b></div><div><small>Rear seat</small><b>60/40 fold-down</b></div></div><div class="notice">Measure your actual car before cutting wood: trim, wheel wells, seatbacks and front-seat position change usable dimensions.</div><h4>Record your measured sleep platform</h4><div class="grid2"><div><label class="detailslabel" for="sleepLength">Usable length (in)</label><input class="field" id="sleepLength" type="number" min="0" placeholder="Measure"></div><div><label class="detailslabel" for="sleepWidth">Narrowest width (in)</label><input class="field" id="sleepWidth" type="number" min="0" placeholder="Measure"></div><div><label class="detailslabel" for="sleepHeight">Platform height (in)</label><input class="field" id="sleepHeight" type="number" min="0" placeholder="Optional"></div><div><label class="detailslabel" for="sleepMattress">Mattress thickness (in)</label><input class="field" id="sleepMattress" type="number" min="0" placeholder="Optional"></div></div><button class="action full" id="saveSleep">Save measurements</button></article><article class="frame"><h3>Night setup checklist</h3><div id="sleepChecklist" class="checklist"></div><h3>Build notes</h3><p class="muted">Prioritize a level, secure, removable platform with rounded/sanded edges and no interference with seat belts, airbags, door operation or emergency exit. Keep heavy items low and restrained.</p><div class="notice">Never run a fuel-burning heater, stove, lantern or generator inside the vehicle—even with windows cracked. Carbon monoxide can be fatal. Use only appropriately rated battery-powered lighting and ventilation.</div></article></div></section>
+   <section class="hub-pane hidden" id="hub-sleep"><div class="hub-grid"><article class="frame"><div class="eyebrow">VEHICLE PROFILE</div><h3>2013 Honda Civic LX sedan</h3><p class="muted">Factory-published interior reference dimensions. These are passenger measurements, not a guaranteed flat sleeping-platform footprint.</p><div class="spec-grid"><div><small>Rear legroom</small><b>36.2 in</b></div><div><small>Rear shoulder room</small><b>53.3 in</b></div><div><small>Rear hip room</small><b>51.4 in</b></div><div><small>Rear headroom</small><b>37.1 in</b></div><div><small>Trunk volume</small><b>12.5 cu ft</b></div><div><small>Rear seat</small><b>60/40 fold-down</b></div></div><div class="notice">Measure your actual car before cutting wood: trim, wheel wells, seatbacks and front-seat position change usable dimensions.</div><h4>Record your measured sleep platform</h4><div class="grid2"><div><label class="detailslabel" for="sleepLength">Usable length (in)</label><input class="field" id="sleepLength" type="number" min="0" placeholder="Measure"></div><div><label class="detailslabel" for="sleepWidth">Narrowest width (in)</label><input class="field" id="sleepWidth" type="number" min="0" placeholder="Measure"></div><div><label class="detailslabel" for="sleepHeight">Platform height (in)</label><input class="field" id="sleepHeight" type="number" min="0" placeholder="Optional"></div><div><label class="detailslabel" for="sleepMattress">Mattress thickness (in)</label><input class="field" id="sleepMattress" type="number" min="0" placeholder="Optional"></div></div><button class="action full" id="saveSleep">Save measurements</button></article><article class="frame"><h3>Night setup checklist</h3><div id="sleepChecklist" class="checklist"></div><h3>Build notes</h3><p class="muted">Prioritize a level, secure, removable platform with rounded/sanded edges and no interference with seat belts, airbags, door operation or emergency exit. Keep heavy items low and restrained.</p><div class="notice">Never run a fuel-burning heater, stove, lantern or generator inside the vehicle—even with windows cracked. Carbon monoxide can be fatal. Use only appropriately rated battery-powered lighting and ventilation.</div></article></div></section>
    <section class="hub-pane hidden" id="hub-safety"><div class="hub-grid"><article class="frame"><div class="eyebrow">CHECK-IN</div><h3>Trip safety card</h3><div class="detailslabel">Emergency contact</div><input class="field" id="safetyContact" placeholder="Name and phone"><div class="detailslabel">Expected check-in time</div><input class="field" id="safetyTime" type="datetime-local"><div class="detailslabel">Next destination / backup</div><input class="field" id="safetyDestination" placeholder="Next stop and alternate"><div class="detailslabel">Last known campsite / notes</div><textarea class="field textarea" id="safetyNotes" placeholder="Coordinates, road name, ranger office…"></textarea><button class="primary full" id="saveSafety">Save check-in details</button><button class="action full" id="copySafety" style="margin-top:8px">Copy check-in card</button></article><article class="frame"><h3>Vehicle emergency kit</h3><div id="safetyChecklist" class="checklist"></div><h3>2013 Civic maintenance check</h3><div id="maintenanceChecklist" class="checklist"></div><div class="notice">Remote areas can have limited signal and rough roads. Download offline maps, tell someone your route and return time, and turn back if road conditions exceed the Civic’s capability.</div></article></div></section>
    <section class="hub-pane hidden" id="hub-living"><div class="hub-grid"><article class="frame"><h3>Daily living inventory</h3><div class="grid2"><div><label class="detailslabel" for="waterCapacity">Water on hand (gal)</label><input class="field" id="waterCapacity" type="number" min="0" step=".25"></div><div><label class="detailslabel" for="waterTarget">Daily target (gal)</label><input class="field" id="waterTarget" type="number" min="0" step=".25" placeholder="1.0"></div><div><label class="detailslabel" for="powerPercent">Power remaining (%)</label><input class="field" id="powerPercent" type="number" min="0" max="100"></div><div><label class="detailslabel" for="foodDays">Food reserve (days)</label><input class="field" id="foodDays" type="number" min="0"></div></div><button class="action full" id="saveLiving">Save supplies</button><div id="livingSummary" class="notice">Add your supplies to see a simple reserve summary.</div></article><article class="frame"><h3>Refill & reset checklist</h3><div id="livingChecklist" class="checklist"></div><h3>Useful nearby searches</h3><div class="quick-actions"><button class="action" data-find="drinking_water">Water</button><button class="action" data-find="toilets">Restrooms</button><button class="action" data-find="laundromat">Laundry</button><button class="action" data-find="fuel">Fuel</button><button class="action" data-find="supermarket">Groceries</button><button class="action" data-find="park">Parks</button></div></article></div></section>
    <section class="hub-pane hidden" id="hub-conditions"><div class="hub-grid"><article class="frame"><div class="eyebrow">WEATHER / ACCESS</div><h3>Conditions checklist</h3><p class="muted">Live weather and agency closure feeds are not embedded in this offline HTML build. This panel keeps the checks visible and gives you a place to record verified conditions.</p><div id="conditionsChecklist" class="checklist"></div><h3>3-day stop forecast</h3><button class="action full" id="getWeather">Get forecast for selected / next stop</button><div id="weatherOutput" class="stack-list"><div class="muted">Choose a stop to load a forecast.</div></div><div class="detailslabel">Verified forecast / road / fire notes</div><textarea class="field textarea" id="conditionsNotes" placeholder="Overnight low, wind, precipitation, fire restrictions, road closure source + timestamp…"></textarea><button class="action full" id="saveConditions">Save conditions</button></article><article class="frame"><h3>Closure alerts near stops</h3><div id="closureSummary" class="notice">Closure scan checks map-reported construction and access restrictions near saved stops. It is not an official agency alert feed.</div><button class="primary full" id="runClosureScan">Check near my stops</button><div class="muted" id="closureUpdated">Not checked yet.</div><div id="closureResults"></div><div class="detailslabel">Official verification sources</div><div class="stack-list"><div class="stack-item"><b>U.S. Forest Service MVUM</b><div>Check the designated road and seasonal vehicle rules for the specific forest.</div><a href="https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_02/MapServer" target="_blank" rel="noopener">Open official MVUM map service ↗</a></div><div class="stack-item"><b>BLM geospatial & land status</b><div>National BLM map services and agency data links.</div><a href="https://www.blm.gov/services/geospatial" target="_blank" rel="noopener">Open BLM Geospatial Program ↗</a></div></div></article></div></section>
@@ -414,7 +414,7 @@ function fmtTime(m){if(!Number.isFinite(m))return'—';let h=Math.floor(m/60),mi
 async function route(){const requestId=++routeRequestId;routeLayer.clearLayers();routeMiles=0;routeMinutes=0;let pts=stops.filter(s=>!s.skipped);if(pts.length<2){renderStats();renderTimeline();renderBudget();return}
  let mode='driving',profile='driving';let coords=pts.map(s=>`${s.lon},${s.lat}`).join(';');let url=`https://router.project-osrm.org/route/v1/${profile}/${coords}?overview=full&geometries=geojson&steps=false`;
  $('routeNotice').textContent='Calculating route…';
- try{let d=routeResponseCache.get(url);if(!d){let r=await fetch(url,{signal:AbortSignal.timeout(16000)});if(!r.ok)throw Error('Routing service unavailable');d=await r.json();routeResponseCache.set(url,d);if(routeResponseCache.size>12)routeResponseCache.delete(routeResponseCache.keys().next().value)}if(requestId!==routeRequestId)return;if(d.code!=='Ok'||!d.routes?.length)throw Error('No route found');let rr=d.routes[0];routeMiles=rr.distance/1609.344;routeMinutes=rr.duration/60/(Number($('speed').value)/100);L.geoJSON(rr.geometry,{style:{color:'#6b4429',weight:5,opacity:.85}}).addTo(routeLayer);$('routeNotice').textContent='Road route calculated · OSRM public demo service.';}catch(e){if(requestId!==routeRequestId)return;let line=pts.map(s=>[s.lat,s.lon]);L.polyline(line,{color:'#bd9460',weight:4,dashArray:'7 8'}).addTo(routeLayer);routeMiles=line.slice(1).reduce((sum,p,i)=>sum+map.distance(line[i],p)/1609.344,0);routeMinutes=routeMiles/50*60/(Number($('speed').value)/100);$('routeNotice').textContent='Road route unavailable · showing an approximate straight-line estimate.'}
+ try{let d=routeResponseCache.get(url);if(!d){let r=await fetch(url,{signal:AbortSignal.timeout(16000)});if(!r.ok)throw Error('Routing service unavailable');d=await r.json();routeResponseCache.set(url,d);if(routeResponseCache.size>12)routeResponseCache.delete(routeResponseCache.keys().next().value)}if(requestId!==routeRequestId)return;if(d.code!=='Ok'||!d.routes?.length)throw Error('No route found');let rr=d.routes[0];routeMiles=rr.distance/1609.344;routeMinutes=rr.duration/60/(Number($('speed').value)/100);L.geoJSON(rr.geometry,{style:{color:'#6e9380',weight:5,opacity:.92}}).addTo(routeLayer);$('routeNotice').textContent='Road route calculated · OSRM public demo service.';}catch(e){if(requestId!==routeRequestId)return;let line=pts.map(s=>[s.lat,s.lon]);L.polyline(line,{color:'#bd9460',weight:4,dashArray:'7 8'}).addTo(routeLayer);routeMiles=line.slice(1).reduce((sum,p,i)=>sum+map.distance(line[i],p)/1609.344,0);routeMinutes=routeMiles/50*60/(Number($('speed').value)/100);$('routeNotice').textContent='Road route unavailable · showing an approximate straight-line estimate.'}
  renderStats();renderTimeline();renderBudget();save()}
 function renderStats(){$('distanceStat').textContent=routeMiles?`${Math.round(routeMiles)} mi`:'—';$('timeStat').textContent=routeMinutes?fmtTime(routeMinutes):'—'}
 function renderTimeline(){let pts=stops.filter(s=>!s.skipped);if(!pts.length){$('timeline').textContent='Add stops to build your itinerary.';return}let lim=Number($('dailyLimit').value)*60,drive=routeMinutes,days=Math.max(1,Math.ceil(drive/lim));$('timeline').innerHTML=`<div class="row"><span>Estimated driving</span><strong>${fmtTime(drive)}</strong></div><div class="row"><span>Daily limit</span><strong>${$('dailyLimit').value} hours</strong></div><div class="row"><span>Minimum driving days</span><strong>${days}</strong></div>${drive>lim?'<div class="notice">Your driving estimate exceeds one day’s limit. Plan an overnight break; lodging is not selected automatically.</div>':''}`+pts.map((s,i)=>`<div class="routeitem"><b>${i+1}. ${esc(s.name)}</b><div class="muted">${s.stay?`${s.stay} night stay`: 'Pass-through / no overnight'}${s.arrival?' · arrival locked':''}</div></div>`).join('')}
@@ -952,41 +952,43 @@ window.__cs={calc,cost,parts,S,buildCar,D,lim};
 })();
 </script>
 <!--SHELL-->
-<div class="ns-home" id="ns-home" data-content="home">
+<div class="ns-home" id="ns-home">
  <header class="ns-top"><div class="ns-word">nomad</div><div class="ns-date" id="nsDate"></div><button class="ns-k" id="nsPalBtn" type="button"><span>Search apps and trips</span><kbd>⌘K</kbd></button></header>
  <section class="ns-hero">
   <figure class="ns-photo"><img id="nsPhoto" alt="Forest canopy in soft light" src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1600&q=70" onerror="this.remove()"><figcaption></figcaption></figure>
   <div class="ns-hero-in">
    <p class="ns-greet" id="nsHello">Welcome back.</p>
-   <h1 data-edit="home.title">Live Anywhere.</h1>
+   <h1>Live Anywhere.</h1>
    <p id="nsTripLine">Pick up where you left off, or start somewhere new.</p>
    <div class="ns-stats" id="nsStats"></div>
-   <div class="ns-cta"><button class="ns-btn ns-primary" data-go="plan" type="button">Continue planning</button><button class="ns-btn" data-go="trails" type="button">Find trails</button></div>
+   <div class="ns-cta"><button class="ns-btn ns-primary" data-go="plan" type="button">Continue planning</button><button class="ns-btn" data-go="trails" type="button">Find trails</button><button class="ns-btn" data-go="car" type="button">Open car studio</button></div>
   </div>
  </section>
- <section class="ns-how" id="nsHow" aria-label="How planning works" hidden><button type="button" data-go="plan"><i>1</i><span><h4>Start and destination</h4><p>Type where you leave from and where you're going.</p></span></button><button type="button" data-go="plan"><i>2</i><span><h4>Stops, dates and nights</h4><p>Add places in between and see miles, drive days and cost.</p></span></button><button type="button" data-go="plan"><i>3</i><span><h4>Hit the road</h4><p>Check off stops in Track trip as you drive.</p></span></button></section>
-<div class="ns-label" data-edit="home.apps">Your apps</div>
+ <div class="ns-label">Your apps</div>
  <div id="nsHomeApps"></div>
  <section class="ns-near" aria-label="Trails nearby"><div class="ns-near-head"><div class="ns-label">Trails nearby</div><span id="nsNearLabel"></span><button class="ns-btn" data-go="trails" type="button">See all trails</button></div><div id="nsNearTrails"></div></section>
 </div>
 <nav class="ns-hub" id="ns-hub" aria-label="Apps">
  <button class="ns-tile" data-go="home" type="button" title="Home"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="ns-name">Home</span></button>
  <span class="ns-dsep"></span>
- <button class="ns-tile" data-go="plan" type="button" title="Trip planner"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="ns-name">Trip planner</span><span class="ns-desc">Stops, route, budget, map layers and trip tracking.</span></button>
+ <button class="ns-tile" data-go="plan" type="button" title="Trip planner"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="ns-name">Trip planner</span><span class="ns-desc">Route, stops, drive times and map layers.</span></button>
  <button class="ns-tile" data-go="trips" type="button" title="Trips"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span><span class="ns-name">Trips</span><span class="ns-desc">Open, filter and back up saved trips.</span></button>
  <button class="ns-tile" data-go="trails" type="button" title="Trails"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M3 20l6-11 4 6 2-3 6 8z"/><path d="M8 20c1-2 3-3 3-5"/><circle cx="17" cy="5" r="2"/></svg></span><span class="ns-name">Trails</span><span class="ns-desc">Hikes and rides nearby, with elevation, weather and photos.</span></button>
- <button class="ns-tile" data-go="kit" type="button" title="Field kit"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M3 20 12 4l9 16z"/><path d="M12 4v16M9 20l3-6 3 6"/></svg></span><span class="ns-name">Field kit</span><span class="ns-desc">Campsites, free places to sleep, safety, supplies and weather.</span></button>
+ <button class="ns-tile" data-go="camp" type="button" title="Camping"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M12 3c2 3 4 4.5 4 7.5a4 4 0 0 1-8 0c0-1.5.8-2.5 1.5-3.2.2 1.5 1 2.4 2 2.7C11 8 11.2 5.5 12 3z"/><path d="M5 20l14-4M5 16l14 4"/></svg></span><span class="ns-name">Camping</span><span class="ns-desc">Score campsites and find free places to sleep.</span></button>
+ <button class="ns-tile" data-go="kit" type="button" title="Field kit"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M3 20 12 4l9 16z"/><path d="M12 4v16M9 20l3-6 3 6"/></svg></span><span class="ns-name">Field kit</span><span class="ns-desc">Safety check-ins, supplies, weather and closures.</span></button>
+ <button class="ns-tile" data-go="budget" type="button" title="Budget"><span class="ns-ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg></span><span class="ns-name">Budget</span><span class="ns-desc">Fuel and costs for the current route.</span></button>
  <button class="ns-tile" data-go="car" type="button" title="Car studio"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M3 15l2-5c.4-1 1.3-2 3-2h8c1.7 0 2.6 1 3 2l2 5v3H3z"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/><path d="M5.5 11h13"/></svg></span><span class="ns-name">Car studio</span><span class="ns-desc">Design the Civic bed build in 3D.</span></button>
  <button class="ns-tile" data-go="settings" type="button" title="Settings"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span class="ns-name">Settings</span><span class="ns-desc">Map provider, features, data and shortcuts.</span></button>
-<span class="ns-dsep ns-outsep"></span><button class="ns-tile ns-out" id="nsOutTile" type="button" title="Sign out" aria-label="Sign out"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg></span><span class="ns-name">Sign out</span></button></nav>
-<section class="ns-page" id="ns-trips"><div class="ns-in"><h2>Your trips</h2><p class="ns-sub">Trips save on this device as you work. Download a backup now and then.</p>
+</nav>
+<section class="ns-page" id="ns-trips"><div class="ns-in"><h2>Your trips</h2><p class="ns-sub">Trips save on this Mac as you work. Download a backup now and then.</p>
  <div class="ns-btnrow" style="margin-bottom:16px"><input class="field" id="nsTripFilter" placeholder="Filter trips by name" style="max-width:300px"><button class="ns-btn ns-primary" data-proxy="newTrip" data-then="plan" type="button">New trip</button><button class="ns-btn" data-proxy="saveFileBtn" type="button">Back up all trips</button><button class="ns-btn" data-proxy="openFileBtn" type="button">Restore from backup</button></div>
  <div id="nsTripsSlot"></div></div></section>
 <section class="ns-page" id="ns-settings"><div class="ns-in"><h2>Settings</h2><p class="ns-sub">Tune Nomad Studio to the way you travel.</p><div class="ns-cols">
  <div class="ns-card"><h3>Your name</h3><p>Used for the greeting on the home screen.</p><input class="field" id="nsName" autocomplete="off"></div>
  <div id="nsMapSlot"></div>
+ <div class="ns-card"><h3>Your data</h3><p>Trips save in this browser. Back up to a file before clearing browser data. Car studio designs have their own Export button inside Car studio.</p><div class="ns-btnrow"><button class="ns-btn" data-proxy="saveFileBtn" type="button">Back up trips</button><button class="ns-btn" data-proxy="openFileBtn" type="button">Restore trips</button><button class="ns-btn" data-proxy="exportMenuBtn" data-then="plan" type="button">Export current trip</button></div></div>
  <div id="nsFeatSlot"></div>
- <div class="ns-card"><h3>Keyboard shortcuts</h3><div class="ns-keys"><kbd>⌘K</kbd><span>Search apps, trips and field kit sections</span><kbd>⌥1–7</kbd><span>Jump to an app (1 is Home)</span><kbd>Esc</kbd><span>Close a page and go home</span><kbd>Double-click</kbd><span>Add a stop on the map</span><kbd>1–6, R</kbd><span>Car studio camera views and reset</span></div></div>
+ <div class="ns-card"><h3>Keyboard shortcuts</h3><div class="ns-keys"><kbd>⌘K</kbd><span>Search apps, trips and field kit sections</span><kbd>⌥1–9</kbd><span>Jump to an app (1 is Home)</span><kbd>Esc</kbd><span>Close a page and go home</span><kbd>Double-click</kbd><span>Add a stop on the map</span><kbd>1–6, R</kbd><span>Car studio camera views and reset</span></div></div>
  <div class="ns-card"><h3>About</h3><p>Nomad Studio 3.1 “Hearth”. Accounts, sync and shared photos are free, through Supabase. Source on GitHub. Maps, routing and the 3D library need an internet connection.</p></div>
 </div></div></section>
 <div class="ns-pal" id="nsPal" role="dialog" aria-label="Search"><div class="ns-pal-box"><input id="nsPalIn" placeholder="Go to an app, trip or field kit section…" autocomplete="off"><div class="ns-pal-list" id="nsPalList"></div></div></div>
@@ -1027,7 +1029,6 @@ const mp=()=>{try{return map}catch(e){return null}},tripsArr=()=>{try{return tri
 /* move existing cards into app pages; their buttons keep working because handlers are bound by id */
 const mv=(modal,slot)=>{const g=$(modal)&&$(modal).querySelector('.glass');if(g&&$(slot))$(slot).appendChild(g)};
 mv('tripModal','nsTripsSlot');mv('mapSettingsModal','nsMapSlot');mv('featureModal','nsFeatSlot');
-{const fs=$('nsFeatSlot');if(fs){const d=document.createElement('details');d.className='ns-card ns-fold';d.innerHTML='<summary><h3 style="display:inline">Feature manager</h3><p>Turn parts of the trip planner on or off.</p></summary>';while(fs.firstChild)d.appendChild(fs.firstChild);fs.appendChild(d)}}
 const hint=document.querySelector('#planPane>.muted');if(hint)hint.textContent='Search for a place, or double-click the map to add a stop.';
 const oOpen=window.openHub,oClose=window.closeHub;
 const tiles=[...hub.querySelectorAll('.ns-tile')];
@@ -1042,7 +1043,6 @@ function apply(a,o){const prev=cur;
  if(a==='car'){const cs=$('carStudio');if(!cs||!cs.classList.contains('open'))$('carOpen').click()}
  if(a==='trips'){try{showTripManager()}catch(e){}filt()}
  if(a==='trails'&&window.nsTrailsOpen)nsTrailsOpen(o.trail)
- if(a==='track'){setTimeout(()=>window.nsTrackOpen&&nsTrackOpen(),30)}
  if(a==='settings'){$('nsName').value=ls.get('ns-name','');if($('mapSettingsBtn'))$('mapSettingsBtn').click()}
  ls.set('ns-last',a)}
 function go(a,o){o=o||{};if(a==='camp'){a='kit';o.tab=o.tab||'scout';o.tile='camp'}if(a==='budget'){a='plan';o.budget=1;o.tile='budget'}
@@ -1056,8 +1056,8 @@ function home(){const h=new Date().getHours(),n=ls.get('ns-name','');
  $('nsHello').textContent=(h<5?'Late night':h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(n?`, ${n}.`:'.');
  $('nsDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
  const tn=($('tripName')&&$('tripName').value)||'Untitled road trip',st=+(($('mapStops')||{}).textContent||0),d=($('distanceStat')||{}).textContent||'—',t=($('timeStat')||{}).textContent||'—',nt=tripsArr().length;
- $('nsTripLine').innerHTML=st?`You're working on <b>${tn.replace(/</g,'&lt;')}</b>. Pick up where you left off.`:`<b>${tn.replace(/</g,'&lt;')}</b> has no stops yet. Tell the planner where you're starting and where you're headed, and it works out the miles, drive time and cost.`;
- $('nsStats').innerHTML=st?`<div><b>${st}</b><span>stops</span></div><div><b>${d}</b><span>distance</span></div><div><b>${t}</b><span>driving</span></div><div><b>${nt}</b><span>saved trips</span></div>`:`<div><b>${nt}</b><span>saved trips</span></div>`;{const pb=document.querySelector('.ns-cta [data-go=plan]');if(pb)pb.textContent=st?'Continue planning':'Plan your first trip';const hw=$('nsHow');if(hw)hw.hidden=!!st}}
+ $('nsTripLine').innerHTML=st?`You're working on <b>${tn.replace(/</g,'&lt;')}</b>. Pick up where you left off.`:`<b>${tn.replace(/</g,'&lt;')}</b> has no stops yet. Open the planner and double-click the map to add one.`;
+ $('nsStats').innerHTML=st?`<div><b>${st}</b><span>stops</span></div><div><b>${d}</b><span>distance</span></div><div><b>${t}</b><span>driving</span></div><div><b>${nt}</b><span>saved trips</span></div>`:`<div><b>${nt}</b><span>saved trips</span></div>`}
 function filt(){const q=($('nsTripFilter').value||'').toLowerCase();document.querySelectorAll('#tripListManager .routeitem').forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(q)?'':'none'})}
 /* events */
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&!g.closest('.ns-pal')){go(g.dataset.go);return}
@@ -1075,286 +1075,21 @@ const KIT=[['scout','Camp Scout'],['free','Free camping options'],['sleep','Slee
 let items=[],si=0;
 function pal(open){const p=$('nsPal');p.classList.toggle('open',open);if(open){$('nsPalIn').value='';fill();setTimeout(()=>$('nsPalIn').focus(),0)}}
 function fill(){const q=$('nsPalIn').value.toLowerCase();items=[];
- tiles.forEach(t=>items.push({l:t.title,k:'App',f:()=>go(t.dataset.go)}));items.push({l:'Track trip',k:'Check off stops as you go',f:()=>go('track')},{l:'Budget',k:'Trip planner',f:()=>go('budget')},{l:'Camping',k:'Field kit',f:()=>go('camp')});KIT.forEach(k=>items.push({l:k[1],k:'Field kit',f:()=>go('kit',{tab:k[0]})}));
+ tiles.forEach(t=>items.push({l:t.title,k:'App',f:()=>go(t.dataset.go)}));KIT.forEach(k=>items.push({l:k[1],k:'Field kit',f:()=>go('kit',{tab:k[0]})}));
  tripsArr().forEach(t=>items.push({l:t.tripName||'Untitled trip',k:`Trip · ${(t.stops||[]).length} stops`,f:()=>{const s=$('tripPicker');if(s){s.value=t.id;s.dispatchEvent(new Event('change'))}go('plan')}}));
  items=items.filter(i=>!q||i.l.toLowerCase().includes(q)||i.k.toLowerCase().includes(q)).slice(0,30);si=0;draw()}
 function draw(){$('nsPalList').innerHTML=items.map((i,n)=>`<button type="button" data-i="${n}" class="${n===si?'sel':''}">${i.l.replace(/</g,'&lt;')}<span>${i.k}</span></button>`).join('')||'<div class="muted" style="padding:12px">Nothing matches.</div>'}
 $('nsPalIn').addEventListener('input',fill);$('nsPalList').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){pal(false);items[+b.dataset.i].f()}});
 $('nsPal').addEventListener('click',e=>{if(e.target.id==='nsPal')pal(false)});$('nsPalBtn').addEventListener('click',()=>pal(true));
 $('nsPalIn').addEventListener('keydown',e=>{if(e.key==='ArrowDown'){si=Math.min(items.length-1,si+1);draw();e.preventDefault()}else if(e.key==='ArrowUp'){si=Math.max(0,si-1);draw();e.preventDefault()}else if(e.key==='Enter'&&items[si]){pal(false);items[si].f()}else if(e.key==='Escape')pal(false)});
-const ORDER=['home','plan','trips','trails','kit','car','settings'];
+const ORDER=['home','plan','trips','trails','camp','kit','budget','car','settings'];
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal(!$('nsPal').classList.contains('open'));return}
- if(e.altKey&&/^Digit[1-7]$/.test(e.code)){e.preventDefault();go(ORDER[+e.code.slice(5)-1]);return}
+ if(e.altKey&&/^Digit[1-9]$/.test(e.code)){e.preventDefault();go(ORDER[+e.code.slice(5)-1]);return}
  const tg=(e.target.tagName||'');if(e.key==='Escape'&&!$('nsPal').classList.contains('open')&&['trips','settings','kit'].includes(cur)&&!/INPUT|TEXTAREA|SELECT/.test(tg))go('home')});
 const oAF=window.applyFeatures;const fixTabs=()=>{const t=document.querySelector('#journeyPanel .tab.active')||document.querySelector('#journeyPanel .tab:not(.hidden)');if(t)t.click()};if(oAF)window.applyFeatures=function(){const r=oAF.apply(this,arguments);fixTabs();return r};fixTabs();
 body.dataset.app='home';apply('home',{});
 })();
 </script>
-<!--PLANNER2-->
-<style id="ns-planner2-css">
-/* header */
-.top{gap:12px}.ns-homebtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--walnut);flex:none}
-.ns-homebtn:hover{background:var(--cream)}.ns-homebtn svg,.ns-ic{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.ns-more{position:relative}.ns-more>summary{list-style:none;cursor:pointer}.ns-more>summary::-webkit-details-marker{display:none}
-.ns-more-pop{position:absolute;right:0;top:46px;z-index:900;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh2);padding:6px;min-width:200px;display:flex;flex-direction:column}
-.ns-more-pop button{border:0!important;background:transparent!important;text-align:left;border-radius:9px!important;padding:9px 12px!important;font-size:13.5px}.ns-more-pop button:hover{background:var(--linen)!important}
-.topright>#exportMenuBtn,.topright>#saveFileBtn,.topright>#openFileBtn{display:none!important}
-/* rail: walnut */
-.workspace-rail{background:var(--walnut)!important;border-color:var(--walnut)!important}
-.rail-tab{color:rgba(255,247,236,.72)!important}.rail-tab:hover{background:rgba(255,255,255,.1)!important;color:#fff!important}
-.rail-tab.active{background:var(--cream)!important;color:var(--walnut)!important}
-.rail-tab .ns-ic{width:20px;height:20px}.rail-label{font-size:10.5px!important;margin-top:3px}
-#railJourney,#railFieldKit,.tabs,.rail-status,.rail-brand{display:none!important}
-#journeyPanel .sidehead{align-items:center}.ns-ptitle{font:500 19px/1.2 var(--serif)}#stopCount{font:13px var(--sans);color:var(--muted)}
-#journeyPanel:not([data-pane=plan]) #addBlank,#journeyPanel:not([data-pane=plan]) #stopCount{display:none}
-/* map controls */
-.mapchip{border-radius:999px!important;padding:8px 16px!important}.maptitle{display:none}.maphint{font-size:12.5px!important;color:var(--ink2)!important}
-.maptools{border-radius:999px!important;padding:4px!important;gap:2px!important}
-.maptools button{border:0;background:transparent;border-radius:999px;padding:7px 14px;font:500 13px var(--sans);color:var(--ink2);cursor:pointer;display:flex;align-items:center;gap:6px}
-.maptools button:hover{background:var(--linen)}.maptools button.go{background:var(--walnut);color:#fff}.maptools button.go:hover{background:var(--walnut2)}
-.maptools .ns-ic{width:15px;height:15px}
-.leaflet-control-zoom{border:1px solid var(--line)!important;border-radius:12px!important;overflow:hidden;box-shadow:var(--sh)!important}
-.leaflet-control-zoom a{color:var(--ink2)!important;border-color:var(--line)!important;width:34px!important;height:34px!important;line-height:32px!important}
-/* pins & popups */
-.ns-pin{width:30px;height:30px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);border:2.5px solid #fff;box-shadow:0 3px 10px rgba(42,33,27,.28);display:grid;place-items:center}
-.ns-pin span{transform:rotate(45deg);color:#fff;font:700 11.5px var(--sans)}
-.ns-pop .leaflet-popup-content-wrapper{padding:0;border-radius:16px;overflow:hidden;box-shadow:var(--sh2)}.ns-pop .leaflet-popup-content{margin:0;width:260px!important}
-.ns-pop .leaflet-popup-close-button{top:8px!important;right:8px!important;width:26px!important;height:26px!important;border-radius:50%;background:rgba(255,255,255,.92)!important;color:var(--ink2)!important;font:400 18px/24px var(--sans)!important;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.15);padding:0!important}
-.ns-pop .leaflet-popup-close-button:hover{color:var(--ink)!important;background:#fff!important}
-.pop-img{height:132px;background:linear-gradient(120deg,var(--linen),#eadccb);position:relative}.pop-img img{width:100%;height:100%;object-fit:cover;display:block}
-.pop-img a{position:absolute;left:10px;bottom:8px;right:40px;color:#fff;font-size:11px;text-shadow:0 1px 6px rgba(0,0,0,.6);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pop-body{padding:12px 14px 14px}.pop-k{font-size:11px;color:var(--caramel);font-weight:600}.pop-name{font:500 17px/1.25 var(--serif);margin:2px 0 6px}
-.pop-line{display:flex;gap:7px;align-items:center;font-size:12.5px;color:var(--ink2);margin:3px 0}.pop-line .ns-ic{width:14px;height:14px;color:var(--muted);flex:none}
-.pop-act{display:flex;gap:6px;margin-top:10px}.pop-act button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px;font:500 12.5px var(--sans);cursor:pointer;color:var(--ink2)}
-.pop-act button:hover{background:var(--cream)}.pop-act .del{flex:0 0 auto;color:var(--danger);border-color:transparent}.pop-act .del:hover{background:#fbece7}
-/* stop sheet */
-.ns-sheet{position:fixed;inset:0;z-index:3500;background:rgba(42,33,27,.32);display:none;align-items:center;justify-content:center;padding:16px}.ns-sheet.open{display:flex}
-.ns-sheet-card{width:min(420px,100%);background:var(--card);border-radius:20px;box-shadow:var(--sh2);overflow:hidden}
-.ns-sheet-card .pop-img{height:120px}.ns-sheet-in{padding:16px 18px 18px}.ns-sheet h3{font:400 24px/1.15 var(--serif);margin:0 0 2px}.ns-sheet .sub{font-size:12.5px;color:var(--muted);margin:0 0 10px}
-.ns-sheet label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}.ns-g3{display:grid;grid-template-columns:1.3fr 1fr .9fr;gap:8px}.ns-g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ns-sheet textarea{min-height:56px}.ns-g2>*,.ns-g3>*{min-width:0}.ns-g2 input,.ns-g3 input{width:100%;min-width:0}a.ns-btn,a.action{text-decoration:none}
-#planPane>.muted{display:none}.stop .stopmeta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ns-sheet-act{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
-/* details panel */
-#detailsPanel .sidehead .eyebrow{display:none}.rightcontent{display:flex;flex-direction:column;gap:12px}
-.dcard{border:1px solid var(--line);border-radius:14px;padding:14px}.dcard .section{border:0;margin:0;padding:0}.dtitle{font:500 15px var(--serif);margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}
-.dempty{text-align:center;color:var(--muted);font-size:13px;padding:6px 4px}.dempty .ns-ic{width:26px;height:26px;color:var(--caramel);margin-bottom:6px}
-.dhead{display:flex;gap:10px;align-items:center;margin-bottom:6px}.dnum{width:28px;height:28px;border-radius:50%;background:var(--walnut);color:#fff;display:grid;place-items:center;font:700 12px var(--sans);flex:none}
-.dhead input{font:500 17px var(--serif)!important;border-color:transparent!important;padding:6px 8px!important}.dhead input:hover,.dhead input:focus{border-color:var(--line)!important}
-.dlab{font-size:11.5px;color:var(--muted);margin:9px 0 4px;display:block}
-.chips{display:flex;gap:6px;margin-top:10px}.chip{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:7px;font-size:12.5px;cursor:pointer;color:var(--ink2)}
-.chip input{display:none}.chip:has(input:checked){background:var(--cream);border-color:var(--caramel);color:var(--walnut);font-weight:600}
-.drow{display:flex;gap:8px;margin-top:12px}.drow .primary{flex:1}.dlink{background:none;border:0;color:var(--danger);cursor:pointer;font:500 12.5px var(--sans);padding:6px}
-.dslider{display:flex;justify-content:space-between;font-size:13px;margin:6px 0 2px}.dslider strong{font-weight:600}
-.dtoggle{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin:10px 0}
-.track-cta{background:linear-gradient(135deg,var(--walnut),#8a5a36);color:#fff;border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center}
-.track-cta b{display:block;font:500 16px var(--serif)}.track-cta span{font-size:12px;opacity:.85}.track-cta button{margin-left:auto;background:#fff;color:var(--walnut);border:0;border-radius:999px;padding:8px 14px;font:600 13px var(--sans);cursor:pointer;white-space:nowrap}
-/* track page */
-body[data-app=track] #ns-track{display:block}#ns-track{padding:18px clamp(12px,2vw,24px) 0}
-.tk-wrap{display:grid;grid-template-columns:minmax(320px,400px) minmax(0,1fr);gap:14px;height:calc(100vh - var(--dock) - 36px);max-width:1500px;margin:0 auto}
-.tk-side{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);display:flex;flex-direction:column;min-height:0;overflow:hidden}
-.tk-head{padding:16px 16px 12px;border-bottom:1px solid var(--line)}.tk-head h2{font:400 26px/1.15 var(--serif);margin:2px 0 10px}.tk-k{font-size:12px;color:var(--caramel);font-weight:600}
-.tk-bar{height:10px;border-radius:999px;background:var(--linen);overflow:hidden}.tk-bar i{display:block;height:100%;background:var(--moss);border-radius:999px;transition:width .4s}
-.tk-nums{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:6px}.tk-nums b{color:var(--ink);font-weight:600}
-.tk-list{overflow:auto;flex:1;padding:8px 12px 14px}
-.tk-stop{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--line)}
-.tk-check{width:30px;height:30px;border-radius:50%;border:2px solid var(--line2);background:var(--card);cursor:pointer;display:grid;place-items:center;color:#fff;padding:0}
-.tk-check.on{background:var(--moss);border-color:var(--moss)}.tk-check svg{width:16px;height:16px;stroke:#fff;stroke-width:3;fill:none;opacity:0}.tk-check.on svg{opacity:1}
-.tk-name{font:500 15px var(--serif)}.tk-meta{font-size:12px;color:var(--muted)}.tk-stop.next{background:var(--cream);border-radius:12px;border-color:transparent}
-.tk-next{font-size:11px;font-weight:600;color:var(--walnut);background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 8px}
-.tk-foot{padding:10px 14px;border-top:1px solid var(--line);display:flex;gap:6px;flex-wrap:wrap}
-.tk-map{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh)}#nsTrackMap{position:absolute;inset:0;background:var(--linen)}
-.tk-legend{position:absolute;left:12px;bottom:12px;z-index:500;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:12px;display:flex;gap:14px}
-.tk-legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
-@media(max-width:820px){.tk-wrap{grid-template-columns:1fr;grid-template-rows:42vh 1fr;height:auto}.tk-map{order:-1;min-height:42vh}}
-
-#ns-settings .ns-cols{display:block;columns:3 300px;column-gap:14px}#ns-settings .ns-cols>*{break-inside:avoid;display:block;margin:0 0 14px}#ns-settings .ns-cols>.ns-wide{column-span:all}
-#ns-settings .ns-card:has(#nsName){display:none!important}
-#nsFeatSlot .glass>.row:first-child,#nsFeatSlot .glass>.muted:first-of-type{display:none}.ns-fold>summary{list-style:none;cursor:pointer}.ns-fold>summary::-webkit-details-marker{display:none}.ns-fold>summary h3::after{content:" ›";color:var(--muted)}.ns-fold[open]>summary h3::after{content:" ⌄"}
-#nsTripsSlot .glass>.row:first-child,#newTripFromModal{display:none!important}
-#hub-sleep .hub-grid>article:nth-child(2){display:none}
-</style>
-<div class="ns-sheet" id="nsStopSheet" role="dialog" aria-modal="true" aria-labelledby="nsSheetTitle">
- <form class="ns-sheet-card" id="nsSheetForm" novalidate>
-  <div class="pop-img" id="nsSheetImg"></div>
-  <div class="ns-sheet-in">
-   <h3 id="nsSheetTitle">Add a stop</h3><p class="sub" id="nsSheetSub">Check the details, then add it to your trip.</p>
-   <label for="nsSName">Name</label><input class="field" id="nsSName" autocomplete="off">
-   <div class="ns-g3"><div><label for="nsSDate">Arrival date</label><input class="field" id="nsSDate" type="date"></div><div><label for="nsSTime">Time</label><input class="field" id="nsSTime" type="time"></div><div><label for="nsSNights">Nights</label><input class="field" id="nsSNights" type="number" min="0" max="60" value="0"></div></div>
-   <div class="ns-g2"><div><label for="nsSCost">Cost ($)</label><input class="field" id="nsSCost" type="number" min="0" step=".01" placeholder="0"></div><div><label for="nsSPos">Position in trip</label><select class="field" id="nsSPos"></select></div></div>
-   <label for="nsSNotes">Notes</label><textarea class="field" id="nsSNotes" placeholder="Campsite, reservation, what to see…"></textarea>
-   <div class="ns-sheet-act"><button class="ns-btn" type="button" id="nsSCancel">Cancel</button><button class="ns-btn ns-primary" type="submit" id="nsSAdd">Add stop</button></div>
-  </div>
- </form>
-</div>
-<section class="ns-page" id="ns-track" aria-label="Track trip">
- <div class="tk-wrap">
-  <aside class="tk-side">
-   <div class="tk-head"><div class="tk-k">Tracking</div><h2 id="tkTitle">Your trip</h2><div class="tk-bar"><i id="tkBar" style="width:0"></i></div><div class="tk-nums"><span id="tkMiles">0 of 0 mi</span><span id="tkStops">0 of 0 stops</span></div></div>
-   <div class="tk-list" id="tkList"></div>
-   <div class="tk-foot"><button class="ns-btn" type="button" data-go="plan">Back to planner</button><a class="ns-btn" id="tkDirections" target="_blank" rel="noopener" href="#">Directions to next stop</a><button class="ns-btn" type="button" id="tkReset">Reset progress</button></div>
-  </aside>
-  <div class="tk-map"><div id="nsTrackMap"></div><div class="tk-legend"><span><i style="background:#4f7a3a"></i>Done</span><span><i style="background:#6b4429"></i>Still to drive</span></div></div>
- </div>
-</section>
-<script id="ns-planner2-js">
-(()=>{'use strict';
-const $=id=>document.getElementById(id),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const IC={home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',pin:'<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',moon:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',stops:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.5"/>',search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',wallet:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/>',layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',sliders:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',fit:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',plus:'<path d="M12 5v14M5 12h14"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',dots:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',check:'<path d="M5 12l5 5 9-10"/>'};
-const ic=n=>`<svg class="ns-ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
-const MOSS='#4f7a3a',WAL='#6b4429';
-/* ---------- header: home button + trimmed actions ---------- */
-const top=document.querySelector('.top');
-if(top&&!$('nsHomeBtn')){const b=document.createElement('button');b.className='ns-homebtn';b.id='nsHomeBtn';b.type='button';b.title='Home';b.setAttribute('aria-label','Home');b.innerHTML=ic('home');b.onclick=()=>window.nsGo&&nsGo('home');top.prepend(b)}
-const tr=document.querySelector('.topright');
-if(tr&&!document.querySelector('.ns-more')){const d=document.createElement('details');d.className='ns-more';d.innerHTML=`<summary class="action" aria-label="More trip actions" title="Export and backup">${ic('dots')}</summary><div class="ns-more-pop"></div>`;
- const pop=d.querySelector('.ns-more-pop');[['Export spreadsheet (CSV)',()=>exportCSV()],['Export for GPS apps (GPX)',()=>exportGPX()],['Print itinerary',()=>window.print()],['All trips and backups',()=>nsGo('trips')]].forEach(([t,f])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;pop.appendChild(b)});
- pop.addEventListener('click',()=>d.open=false);tr.insertBefore(d,$('newTrip'));document.addEventListener('click',e=>{if(!d.contains(e.target))d.open=false})}
-if($('newTrip'))$('newTrip').textContent='New trip';
-/* ---------- rail ---------- */
-const railDef={railPlan:['stops','Stops'],railFind:['search','Discover'],railBudget:['wallet','Budget'],railLayers:['layers','Layers'],railDetails:['sliders','Details']};
-Object.entries(railDef).forEach(([id,[i,t]])=>{const b=$(id);if(b)b.innerHTML=`${ic(i)}<span class="rail-label">${t}</span>`});
-const rail=document.querySelector('.workspace-rail'),railDetails=$('railDetails'),sp=document.querySelector('.rail-spacer');if(rail&&railDetails&&sp)rail.insertBefore(railDetails,sp.nextSibling);
-const panel=$('journeyPanel'),titles={plan:'Stops',find:'Discover',budget:'Budget'};
-const sh=panel&&panel.querySelector('.sidehead > div');if(sh&&!$('nsPTitle')){const sc=$('stopCount');sc.className='';sh.innerHTML=`<div class="ns-ptitle" id="nsPTitle">Stops</div>`;sh.appendChild(sc)}
-panel.dataset.pane='plan';
-let wasOpenSame=false;
-rail&&rail.addEventListener('click',e=>{const b=e.target.closest('[data-worktab]');wasOpenSame=!!b&&panel.dataset.pane===b.dataset.worktab&&!panel.classList.contains('panel-collapsed')},true);
-document.querySelectorAll('[data-worktab]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.worktab;
- if(wasOpenSame){wasOpenSame=false;setWorkspacePanel('journey',false);b.classList.remove('active');return}
- panel.dataset.pane=k;$('nsPTitle').textContent=titles[k]||'Stops'}));
-const rp=$('railPlan');if(rp)rp.classList.add('active');
-/* ---------- map tools ---------- */
-const mt=document.querySelector('.maptools');if(mt){$('fitMap').innerHTML=ic('fit')+'Fit route';$('mapAdd').innerHTML=ic('plus')+'Add stop';
- const t=document.createElement('button');t.id='nsTrackBtn';t.type='button';t.className='go';t.hidden=true;t.innerHTML=ic('flag')+'Track trip';t.onclick=()=>nsGo('track');mt.appendChild(t)}
-/* ---------- photos (Wikipedia, then Wikimedia Commons) ---------- */
-const photoMem=new Map();
-async function photoNear(lat,lon){const key=lat.toFixed(2)+','+lon.toFixed(2);if(photoMem.has(key))return photoMem.get(key);
- let cached=null;try{cached=JSON.parse(localStorage.getItem('rt-photo-'+key)||'null')}catch(e){}if(cached!==null&&cached!=='miss'){photoMem.set(key,cached);return cached}
- const job=(async()=>{try{const u=`https://en.wikipedia.org/w/api.php?action=query&generator=geosearch&ggscoord=${lat}|${lon}&ggsradius=10000&ggslimit=15&prop=pageimages&piprop=thumbnail&pithumbsize=600&format=json&origin=*`;
-   const j=await (await fetch(u)).json();const pages=Object.values((j.query&&j.query.pages)||{}).filter(p=>p.thumbnail&&p.thumbnail.width>=300&&!/\.svg/i.test(p.thumbnail.source)).sort((a,b)=>(a.index||0)-(b.index||0));
-   if(pages[0]){const p={src:pages[0].thumbnail.source,title:pages[0].title,href:'https://en.wikipedia.org/wiki/'+encodeURIComponent(pages[0].title.replace(/ /g,'_'))};try{localStorage.setItem('rt-photo-'+key,JSON.stringify(p))}catch(e){}return p}
-   const c=`https://commons.wikimedia.org/w/api.php?action=query&generator=geosearch&ggscoord=${lat}|${lon}&ggsradius=10000&ggslimit=10&ggsnamespace=6&prop=imageinfo&iiprop=url&iiurlwidth=600&format=json&origin=*`;
-   const k=await (await fetch(c)).json();const im=Object.values((k.query&&k.query.pages)||{}).map(x=>x.imageinfo&&x.imageinfo[0]).find(i=>i&&i.thumburl&&/\.(jpe?g|png|webp)$/i.test(i.url));
-   const p=im?{src:im.thumburl,title:'Photo from Wikimedia Commons',href:im.descriptionurl||im.url}:null;try{localStorage.setItem('rt-photo-'+key,JSON.stringify(p))}catch(e){}return p}catch(e){return null}})();
- photoMem.set(key,job);return job}
-function fillPhoto(el,p){if(!el)return;el.innerHTML=p?`<img src="${E(p.src)}" alt="${E(p.title)}"><a href="${E(p.href)}" target="_blank" rel="noopener">${E(p.title)}</a>`:''}
-const fmtArrival=a=>{if(!a)return'No date set';const d=new Date(a.length<=10?a+'T12:00':a);if(isNaN(d))return a;return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+(a.length>10&&!/T00:00$/.test(a)?' · '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}):'')};
-/* ---------- add-stop sheet ---------- */
-let pending=null,ghost=null;
-function nameFor(lat,lon){return typeof nearestCityName==='function'?nearestCityName(lat,lon):Promise.resolve('')}
-window.nsProposeStop=function(lat,lon,name){pending={lat,lon};const sheet=$('nsStopSheet');
- $('nsSheetTitle').textContent='Add a stop';$('nsSheetSub').textContent=`${lat.toFixed(4)}, ${lon.toFixed(4)}`;
- $('nsSName').value=name||'';$('nsSName').placeholder='Finding the nearest town…';$('nsSDate').value='';$('nsSTime').value='';$('nsSNights').value=0;$('nsSCost').value='';$('nsSNotes').value='';
- const pos=$('nsSPos');pos.innerHTML=stops.map((s,i)=>`<option value="${i}">Before ${i+1}. ${E(s.name)}</option>`).join('')+`<option value="${stops.length}" selected>At the end</option>`;
- $('nsSheetImg').innerHTML='';photoNear(lat,lon).then(p=>{if(pending&&pending.lat===lat)fillPhoto($('nsSheetImg'),p);if(!p)$('nsSheetImg').style.display='none'});$('nsSheetImg').style.display='';
- if(!name)nameFor(lat,lon).then(c=>{if(pending&&pending.lat===lat&&!$('nsSName').value)$('nsSName').value=c||'';$('nsSName').placeholder='Name this stop'});
- try{if(ghost)map.removeLayer(ghost);ghost=L.marker([lat,lon],{icon:L.divIcon({className:'',html:`<div class="ns-pin" style="background:${'#b07a4f'};opacity:.85"><span>+</span></div>`,iconSize:[30,30],iconAnchor:[15,30]}),interactive:false}).addTo(map)}catch(e){}
- sheet.classList.add('open');setTimeout(()=>$('nsSName').focus(),40)};
-function closeSheet(){$('nsStopSheet').classList.remove('open');pending=null;try{if(ghost){map.removeLayer(ghost);ghost=null}}catch(e){}}
-$('nsSCancel').onclick=closeSheet;$('nsStopSheet').addEventListener('click',e=>{if(e.target.id==='nsStopSheet')closeSheet()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nsStopSheet').classList.contains('open'))closeSheet()});
-$('nsSheetForm').addEventListener('submit',e=>{e.preventDefault();if(!pending)return;const p=pending,nm=$('nsSName').value.trim();
- const s=addStop(p.lat,p.lon,nm||'New stop');const d=$('nsSDate').value,t=$('nsSTime').value;s.arrival=d?(t?d+'T'+t:d):'';s.stay=Math.max(0,+$('nsSNights').value||0);s.cost=Math.max(0,+$('nsSCost').value||0);s.notes=$('nsSNotes').value;
- const want=+$('nsSPos').value,cur=stops.indexOf(s);if(want<cur){stops.splice(cur,1);stops.splice(want,0,s)}
- closeSheet();render();route();try{map.panTo([s.lat,s.lon])}catch(e){}});
-/* rebind every way of adding a stop */
-try{map.off('dblclick');map.on('dblclick',e=>{if(typeof active==='function'&&!active('plan'))return;nsProposeStop(e.latlng.lat,e.latlng.lng)})}catch(e){}
-$('mapAdd').onclick=()=>{const c=map.getCenter();nsProposeStop(c.lat,c.lng)};$('addBlank').onclick=()=>{const c=map.getCenter();nsProposeStop(c.lat,c.lng)};
-window.searchPlace=async function(){const q=$('placeSearch').value.trim();if(!q)return;const b=$('searchBtn');b.textContent='…';b.disabled=true;
- try{const hits=await geocode(q);if(!hits.length){$('placeSearch').setCustomValidity('No matching places');$('placeSearch').reportValidity();setTimeout(()=>$('placeSearch').setCustomValidity(''),1500);return}
-  const h=hits[0];map.flyTo([+h.lat,+h.lon],10);nsProposeStop(+h.lat,+h.lon,h.name||h.display_name.split(',')[0]);$('placeSearch').value=''}
- catch(e){alert(e.message+' Please try again shortly.')}finally{b.textContent='Go';b.disabled=false}};
-$('searchBtn').onclick=()=>window.searchPlace();
-/* ---------- pins and popups ---------- */
-window.renderMarkers=function(){const live=new Set(stops.map(s=>s.id));
- for(const [id,m] of stopMarkerCache){if(!live.has(id)){markerLayer.removeLayer(m);stopMarkerCache.delete(id)}}
- stops.forEach((s,i)=>{const color=s.skipped?'#a89a8c':selected===s.id?'#b07a4f':s.booked?'#5f6f4a':WAL;
-  const icon=L.divIcon({className:'',html:`<div class="ns-pin" style="background:${color}"><span>${i+1}</span></div>`,iconSize:[30,30],iconAnchor:[15,30],popupAnchor:[0,-28]});
-  let m=stopMarkerCache.get(s.id);
-  if(!m){const id=s.id;m=L.marker([s.lat,s.lon],{draggable:true,icon}).addTo(markerLayer);stopMarkerCache.set(id,m);
-   m.on('click',()=>openPop(id));
-   m.on('dragend',e=>{const c=stops.find(x=>x.id===id);if(!c)return;const p=e.target.getLatLng();c.lat=p.lat;c.lon=p.lng;render();route()})}
-  else{m.setLatLng([s.lat,s.lon]);m.setIcon(icon)}
-  m.unbindTooltip();m.bindTooltip(E(s.name),{direction:'top',offset:[0,-26]})})};
-function openPop(id){const s=stops.find(x=>x.id===id);if(!s)return;const m=stopMarkerCache.get(id),i=stops.indexOf(s);selected=id;renderStops();window.renderDetails();window.renderMarkers();
- const html=`<div class="pop-img" id="popImg"></div><div class="pop-body"><div class="pop-k">Stop ${i+1} of ${stops.length}${s.booked?' · Booked':''}${s.skipped?' · Skipped':''}</div><div class="pop-name">${E(s.name)}</div>
- <div class="pop-line">${ic('pin')}<span id="popPlace">${s.lat.toFixed(3)}, ${s.lon.toFixed(3)}</span></div><div class="pop-line">${ic('cal')}<span>${E(fmtArrival(s.arrival))}</span></div>${s.stay?`<div class="pop-line">${ic('moon')}<span>${s.stay} night${s.stay>1?'s':''}</span></div>`:''}
- <div class="pop-act"><button type="button" data-pop="edit">Edit details</button><button type="button" class="del" data-pop="del">Delete</button></div></div>`;
- m.unbindPopup();m.bindPopup(html,{className:'ns-pop',maxWidth:260,minWidth:260,autoPanPadding:[40,40]}).openPopup();
- photoNear(s.lat,s.lon).then(p=>{const el=$('popImg');if(el){if(p)fillPhoto(el,p);else el.remove()}});
- placeName(s.lat,s.lon).then(t=>{const el=$('popPlace');if(el&&t)el.textContent=t})}
-const placeMem=new Map();
-async function placeName(lat,lon){const k=lat.toFixed(3)+','+lon.toFixed(3);if(placeMem.has(k))return placeMem.get(k);
- const job=fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&lat=${lat}&lon=${lon}`,{headers:{'Accept-Language':'en'}}).then(r=>r.json()).then(j=>{const a=j.address||{};return[a.city||a.town||a.village||a.hamlet||a.county,a.state||a.country].filter(Boolean).join(', ')}).catch(()=>'');placeMem.set(k,job);return job}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-pop]');if(!b)return;const id=selected;if(b.dataset.pop==='del'){if(confirm('Delete this stop?'))window.deleteRoadtripStop(id)}else{map.closePopup();setWorkspacePanel('details',true);window.renderDetails();setTimeout(()=>{const n=$('dName');if(n)n.focus()},80)}});
-/* ---------- details panel ---------- */
-const dh=document.querySelector('#detailsPanel .heading');if(dh)dh.textContent='Trip details';
-const rc=document.querySelector('#detailsPanel .rightcontent');
-if(rc&&!$('nsDrive')){const secs=[...rc.querySelectorAll(':scope > .section')];
- const drive=document.createElement('div');drive.className='dcard';drive.id='nsDrive';
- drive.innerHTML=`<div class="dtitle">Driving</div><div class="dslider"><span>Daily driving limit</span><strong><span id="limitValX"></span></strong></div><div id="nsLimitSlot"></div><div class="dslider"><span>Driving pace</span><strong><span id="speedValX"></span></strong></div><div id="nsSpeedSlot"></div><label class="dtoggle"><span>Non-stop travel</span></label><div id="nsDriveFoot"></div>`;
- rc.appendChild(drive);
- $('nsLimitSlot').appendChild($('dailyLimit'));$('nsSpeedSlot').appendChild($('speed'));drive.querySelector('.dtoggle').appendChild($('nonstop'));$('nsDriveFoot').appendChild($('recalc'));$('nsDriveFoot').appendChild($('routeNotice'));
- const lv=$('limitVal'),sv=$('speedVal');$('limitValX').appendChild(lv);$('limitValX').append(' h');$('speedValX').appendChild(sv);$('speedValX').append('%');
- secs.forEach(x=>{x.hidden=true;x.style.display='none'});
- const cta=document.createElement('div');cta.id='nsTrackCta';rc.prepend(cta);
- const sd=$('selectedDetails');sd.classList.add('dcard');rc.insertBefore(sd,drive)}
-window.renderDetails=function(){const box=$('selectedDetails');const s=stops.find(x=>x.id===selected);
- if(!s){box.innerHTML=`<div class="dempty">${ic('pin')}<div>Select a stop on the map or list to edit it.</div></div>`;return}
- const i=stops.indexOf(s),d=(s.arrival||'').slice(0,10),t=(s.arrival||'').length>10?s.arrival.slice(11,16):'';
- box.innerHTML=`<div class="dhead"><span class="dnum">${i+1}</span><input class="field" id="dName" value="${E(s.name)}" aria-label="Stop name"></div>
- <div class="ns-g2"><div><span class="dlab">Arrival date</span><input class="field" id="dDate" type="date" value="${E(d)}"></div><div><span class="dlab">Time</span><input class="field" id="dTime" type="time" value="${E(t)}"></div></div>
- <div class="ns-g2"><div><span class="dlab">Nights</span><input class="field" id="dStay" type="number" min="0" max="60" value="${s.stay||0}"></div><div><span class="dlab">Cost ($)</span><input class="field" id="dCost" type="number" min="0" step=".01" value="${s.cost||0}"></div></div>
- <span class="dlab">Notes</span><textarea class="field" id="dNotes" rows="3">${E(s.notes||'')}</textarea>
- <div class="chips"><label class="chip"><input type="checkbox" id="dBooked" ${s.booked?'checked':''}>Booked</label><label class="chip"><input type="checkbox" id="dSkipped" ${s.skipped?'checked':''}>Skip stop</label></div>
- <details style="margin-top:8px"><summary class="dlab" style="cursor:pointer">Exact location</summary><div class="ns-g2"><input class="field" id="dLat" type="number" step="any" value="${s.lat}" aria-label="Latitude"><input class="field" id="dLon" type="number" step="any" value="${s.lon}" aria-label="Longitude"></div></details>
- <div class="drow"><button class="primary" type="button" id="saveStop">Save changes</button><button class="dlink" type="button" id="dDelete">Delete</button></div>`;
- $('saveStop').onclick=()=>{const lat=+$('dLat').value,lon=+$('dLon').value;if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180){alert('Enter valid coordinates.');return}
-  s.name=$('dName').value.trim()||'Unnamed stop';s.lat=lat;s.lon=lon;s.stay=Math.max(0,+$('dStay').value||0);s.cost=Math.max(0,+$('dCost').value||0);const dd=$('dDate').value,tt=$('dTime').value;s.arrival=dd?(tt?dd+'T'+tt:dd):'';
-  s.notes=$('dNotes').value;s.booked=$('dBooked').checked;s.skipped=$('dSkipped').checked;render();route();const b=$('saveStop');if(b){b.textContent='Saved ✓';setTimeout(()=>{if(b.isConnected)b.textContent='Save changes'},1400)}};
- $('dDelete').onclick=()=>{if(confirm('Delete this stop?'))window.deleteRoadtripStop(s.id)}};
-/* track button + CTA follow the route */
-function updateTrackCta(){const n=stops.filter(s=>!s.skipped).length,b=$('nsTrackBtn'),c=$('nsTrackCta');if(b)b.hidden=n<2;
- if(c){const pr=progressFor();const done=Object.keys(pr.done||{}).length;c.innerHTML=n<2?'':`<div class="track-cta"><div><b>${done?'Trip in progress':'Ready to roll?'}</b><span>${done?`${done} of ${n} stops checked off`:'Check off stops as you drive'}</span></div><button type="button" onclick="nsGo('track')">${done?'Keep tracking':'Track trip'}</button></div>`}}
-const _rs=window.renderStats;window.renderStats=function(){_rs.apply(this,arguments);updateTrackCta()};
-/* ---------- track page ---------- */
-const TK='nomad-track-v1';
-const tkAll=()=>{try{return JSON.parse(localStorage.getItem(TK)||'{}')}catch(e){return{}}};
-function progressFor(){const a=tkAll();return a[currentTripId]||{done:{}}}
-function saveProgress(p){const a=tkAll();a[currentTripId]=p;try{localStorage.setItem(TK,JSON.stringify(a))}catch(e){}}
-let tmap=null,tlayer=null;
-function routePoints(){const pts=[];try{routeLayer.eachLayer(l=>{const walk=x=>{if(x.getLatLngs){const g=x.getLatLngs();const flat=(Array.isArray(g[0])?g.flat(3):g);flat.forEach(p=>pts.push([p.lat,p.lng]))}else if(x.eachLayer)x.eachLayer(walk)};walk(l)})}catch(e){}return pts}
-function legsFor(trip){const g=routePoints(),legs=[];if(g.length<2){for(let i=1;i<trip.length;i++)legs.push([[trip[i-1].lat,trip[i-1].lon],[trip[i].lat,trip[i].lon]]);return legs}
- const d2=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2;let from=0;const idx=[0];
- for(let k=1;k<trip.length;k++){const t=[trip[k].lat,trip[k].lon];let best=from,bd=1e18;const end=k===trip.length-1?g.length-1:g.length;for(let j=from;j<end;j++){const v=d2(g[j],t);if(v<bd){bd=v;best=j}}if(k===trip.length-1)best=g.length-1;idx.push(best);from=best}
- for(let k=1;k<idx.length;k++){const seg=g.slice(idx[k-1],idx[k]+1);legs.push(seg.length>1?seg:[[trip[k-1].lat,trip[k-1].lon],[trip[k].lat,trip[k].lon]])}return legs}
-const mi=seg=>{let d=0;for(let i=1;i<seg.length;i++)d+=L.latLng(seg[i-1]).distanceTo(L.latLng(seg[i]));return d/1609.344};
-function drawTrack(fit){const trip=stops.filter(s=>!s.skipped),pr=progressFor(),done=pr.done||{};$('tkTitle').textContent=$('tripName').value||'Your trip';
- if(trip.length<2){$('tkList').innerHTML='<div class="tr-empty"><b>Add at least two stops</b>Plan a route in the Trip planner, then come back to track it.</div>';$('tkBar').style.width='0';$('tkMiles').textContent='0 of 0 mi';$('tkStops').textContent='0 of 0 stops';if(tlayer)tlayer.clearLayers();return}
- const legs=legsFor(trip),legMi=legs.map(mi),total=legMi.reduce((a,b)=>a+b,0);let doneMi=0;legMi.forEach((m,k)=>{if(done[trip[k+1].id])doneMi+=m});
- const nDone=trip.filter(s=>done[s.id]).length,next=trip.find(s=>!done[s.id]);
- $('tkBar').style.width=(total?doneMi/total*100:0).toFixed(1)+'%';$('tkMiles').innerHTML=`<b>${Math.round(doneMi)}</b> of ${Math.round(total)} mi`;$('tkStops').innerHTML=`<b>${nDone}</b> of ${trip.length} stops`;
- $('tkList').innerHTML=trip.map((s,k)=>`<div class="tk-stop${next&&next.id===s.id?' next':''}"><button class="tk-check${done[s.id]?' on':''}" type="button" data-tk="${s.id}" aria-label="${done[s.id]?'Mark not done':'Mark done'}: ${E(s.name)}" aria-pressed="${!!done[s.id]}"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button><div><div class="tk-name">${k+1}. ${E(s.name)}</div><div class="tk-meta">${k?Math.round(legMi[k-1])+' mi from stop '+k:'Start'}${s.arrival?' · '+E(fmtArrival(s.arrival)):''}${done[s.id]?' · reached '+new Date(done[s.id]).toLocaleDateString(undefined,{month:'short',day:'numeric'}):''}</div></div>${next&&next.id===s.id?'<span class="tk-next">Up next</span>':''}</div>`).join('');
- const dir=$('tkDirections');if(next){dir.href=`https://www.google.com/maps/dir/?api=1&destination=${next.lat},${next.lon}`;dir.style.display=''}else dir.style.display='none';
- if(!tmap){tmap=L.map('nsTrackMap',{zoomControl:true});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(tmap);tlayer=L.layerGroup().addTo(tmap);fit=true}
- tlayer.clearLayers();legs.forEach((seg,k)=>{const ok=!!done[trip[k+1].id];L.polyline(seg,ok?{color:MOSS,weight:7,opacity:1}:{color:WAL,weight:5,opacity:.75}).addTo(tlayer)});
- trip.forEach((s,k)=>{const ok=!!done[s.id];L.marker([s.lat,s.lon],{icon:L.divIcon({className:'',html:`<div class="ns-pin" style="background:${ok?MOSS:WAL}"><span>${ok?'✓':k+1}</span></div>`,iconSize:[30,30],iconAnchor:[15,30]})}).bindTooltip(E(s.name)).addTo(tlayer)});
- setTimeout(()=>{tmap.invalidateSize();if(fit)tmap.fitBounds(L.latLngBounds(trip.map(s=>[s.lat,s.lon])).pad(.2))},60)}
-$('tkList').addEventListener('click',e=>{const b=e.target.closest('[data-tk]');if(!b)return;const p=progressFor();p.done=p.done||{};const id=b.dataset.tk;if(p.done[id])delete p.done[id];else p.done[id]=new Date().toISOString();saveProgress(p);drawTrack(false);updateTrackCta()});
-$('tkReset').onclick=()=>{if(!confirm('Clear all check-offs for this trip?'))return;saveProgress({done:{}});drawTrack(false);updateTrackCta()};
-window.nsTrackOpen=()=>drawTrack(true);
-/* lean stop list + timeline */
-const _rt=window.renderTimeline;window.renderTimeline=function(){_rt.apply(this,arguments);const t=$('timeline');if(!t)return;[...t.children].forEach(c=>{if(c.classList.contains('notice'))return;if(c.classList.contains('row')&&/driving days/i.test(c.textContent))return;c.remove()})};
-window.renderStops=function(){$('stopCount').textContent=`${stops.length} ${stops.length===1?'stop':'stops'}`;$('mapStops').textContent=stops.length;
- $('stopList').innerHTML=stops.length?stops.map((s,i)=>{const meta=[s.arrival?fmtArrival(s.arrival):'',s.stay?`${s.stay} night${s.stay>1?'s':''}`:'',s.booked?'Booked':'',s.skipped?'Skipped':''].filter(Boolean).join(' · ')||'No date yet';
-  return`<div class="stop ${selected===s.id?'selected':''}" draggable="true" data-id="${E(s.id)}"><div class="num">${i+1}</div><div style="min-width:0"><div class="stopname">${E(s.name||'Unnamed stop')}</div><div class="stopmeta">${E(meta)}</div></div><div class="tinyactions"><button class="tiny" data-act="up" title="Move up" aria-label="Move up">↑</button><button class="tiny" data-act="down" title="Move down" aria-label="Move down">↓</button><button class="tiny" data-act="remove" title="Remove" aria-label="Remove">×</button></div></div>`}).join(''):`<div class="empty"><b>Your trip starts here</b>Search a place above, or double-click the map.</div>`};
-render();
-
-updateTrackCta();
-})();
-</script>
-<!--/PLANNER2-->
-
 <!--TRAILS-->
 <style id="ns-trails-css">
 body[data-app=trails] #ns-trails{display:block}
@@ -1431,7 +1166,7 @@ body[data-app=trails] #ns-trails{display:block}
 <script id="ns-trails-js">
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
-const KEY='nomad-trails-v1',OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+const KEY='nomad-trails-v1',OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
 const ls={get(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
 let store=Object.assign({saved:{},done:{},last:null},ls.get());store.saved=store.saved||{};store.done=store.done||{};
 const save=()=>ls.set(store);
@@ -1442,31 +1177,20 @@ const lineLen=pts=>{let d=0;for(let i=1;i<pts.length;i++)d+=hav(pts[i-1],pts[i])
 const fmt=(n,d=1)=>(Math.round(n*10**d)/10**d).toLocaleString();
 let quietUntil=0,map=null,layer=null,markers=null,center=null,label='',trails=[],sel=null,busy=0,showingSaved=false;
 /* ---------- data ---------- */
-async function overpass(q){
- /* ask every mirror at once and keep the first real answer; mirrors sometimes reply 200 with an error page */
- for(let attempt=0;attempt<2;attempt++){const ctl=new AbortController();
-  const one=async u=>{const sig=AbortSignal.any?AbortSignal.any([ctl.signal,AbortSignal.timeout(28000)]):ctl.signal;
-   const r=await fetch(u,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'},signal:sig});
-   if(!r.ok)throw Error('Trail service answered '+r.status);const j=JSON.parse(await r.text());
-   if(!j||!Array.isArray(j.elements)||(j.remark&&/error/i.test(j.remark)&&!j.elements.length))throw Error('Trail service error');return j};
-  const t=setTimeout(()=>ctl.abort(),30000);
-  try{const j=await Promise.any(OVERPASS.map(one));ctl.abort();return j}catch(e){}finally{clearTimeout(t)}
-  await new Promise(r=>setTimeout(r,1500))}
- throw Error('Trail service unreachable')}
+async function overpass(q){let last;for(const u of OVERPASS){try{const r=await fetch(u,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}});if(r.ok)return await r.json();last=Error('Trail service answered '+r.status)}catch(e){last=e}}throw last||Error('Trail service unreachable')}
 function kindOf(t){const r=(t.route||'').toLowerCase(),h=(t.highway||'').toLowerCase();if(/bicycle|mtb/.test(r)||h==='cycleway'||t['mtb:scale']!==undefined)return'bike';return'hike'}
 function diffOf(t,mi,gainFt){const s=t.sac_scale||'',m=t['mtb:scale'];
  if(s){if(s==='hiking')return['Easy',false];if(s==='mountain_hiking')return['Moderate',false];return['Hard',false]}
  if(m!==undefined){const v=parseInt(m,10);return[v<=1?'Easy':v<=2?'Moderate':'Hard',false]}
  const g=gainFt||0;if(mi<3&&g<500)return['Easy',true];if(mi>8||g>2000)return['Hard',true];return['Moderate',true]}
-const segs=g=>{const out=[];let cur=[];for(const p of g||[]){if(p&&Number.isFinite(p.lat)&&Number.isFinite(p.lon))cur.push([p.lat,p.lon]);else{if(cur.length>1)out.push(cur);cur=[]}}if(cur.length>1)out.push(cur);return out};
- function parse(json){const out=[],byName={};
+function parse(json){const out=[],byName={};
  for(const el of json.elements||[]){const t=el.tags||{};
-  if(el.type==='relation'){const lines=(el.members||[]).filter(m=>m.type==='way').flatMap(m=>segs(m.geometry));if(!lines.length)continue;
+  if(el.type==='relation'){const lines=(el.members||[]).filter(m=>m.type==='way'&&m.geometry).map(m=>m.geometry.map(p=>[p.lat,p.lon]));if(!lines.length)continue;
    const name=t.name||t.ref||(t.network?t.network.toUpperCase()+' route':'');if(!name)continue;
    out.push({id:'r'+el.id,osm:'relation/'+el.id,name,tags:t,lines,kind:kindOf(t)})}
-  else if(el.type==='way'&&el.geometry&&t.name){const ls=segs(el.geometry);if(!ls.length)continue;const k=t.name+'|'+kindOf(t);
-   if(byName[k]){byName[k].lines.push(...ls);continue}
-   byName[k]={id:'w'+el.id,osm:'way/'+el.id,name:t.name,tags:t,lines:ls,kind:kindOf(t)};out.push(byName[k])}}
+  else if(el.type==='way'&&el.geometry&&t.name){const k=t.name+'|'+kindOf(t);const line=el.geometry.map(p=>[p.lat,p.lon]);
+   if(byName[k]){byName[k].lines.push(line);continue}
+   byName[k]={id:'w'+el.id,osm:'way/'+el.id,name:t.name,tags:t,lines:[line],kind:kindOf(t)};out.push(byName[k])}}
  const seen=new Set();
  return out.map(tr=>{tr.mi=tr.lines.reduce((s,l)=>s+lineLen(l),0);let best=null,bd=1e9;for(const l of tr.lines)for(const p of [l[0],l[l.length-1]]){const d=hav(center,p);if(d<bd){bd=d;best=p}}tr.start=best;tr.away=bd;
   const df=diffOf(tr.tags,tr.mi);tr.diff=df[0];tr.est=df[1];return tr})
@@ -1475,7 +1199,7 @@ async function search(lat,lon,why){if(busy)return;busy=1;center=[lat,lon];label=
  store.last={lat,lon,label};save();setStatus(`<span class="tr-spin"></span>Finding trails near ${esc(label)}…`);$('trHere').classList.remove('show');
  const meters=Math.round(+$('trRadius').value*1000);
  const dLat=meters/111320,dLon=meters/(111320*Math.cos(rad(lat)));const bb=[lat-dLat,lon-dLon,lat+dLat,lon+dLon].map(v=>v.toFixed(5)).join(',');
- const q=`[out:json][timeout:25];(relation["type"="route"]["route"~"^(hiking|foot|walking|bicycle|mtb)$"](around:${meters},${lat},${lon});way["highway"~"^(path|footway|bridleway|cycleway)$"]["name"](around:${meters},${lat},${lon}););out body geom(${bb}) 300;`;
+ const q=`[out:json][timeout:25];(relation["type"="route"]["route"~"^(hiking|foot|walking|bicycle|mtb)$"](around:${meters},${lat},${lon});way["highway"~"^(path|footway|bridleway|cycleway)$"]["name"](around:${meters},${lat},${lon}););out tags geom(${bb}) 300;`;
  try{const key='trailcache:'+q;let json=null;try{json=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){}
   if(!json){json=await overpass(q);try{sessionStorage.setItem(key,JSON.stringify(json))}catch(e){}}
   trails=parse(json);renderList();drawAll(true);if(window.nsTrailsHomeRefresh)nsTrailsHomeRefresh()}
@@ -1598,10 +1322,8 @@ body.ns-locked>*:not(script):not(style){visibility:hidden}
 .ns-imgs img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .ns-imgs figcaption{padding:7px 9px;font-size:12px;display:flex;flex-direction:column;gap:4px}.ns-imgs figcaption span{color:var(--muted)}
 .ns-imgs button{align-self:flex-start}
-.ns-edsw{display:inline-flex;gap:6px;align-items:center;white-space:nowrap;font-size:12.5px;cursor:pointer}.ns-edsw input{accent-color:var(--walnut)}.ns-edhint{font-size:12.5px;color:var(--muted);margin:10px 0 0}
 </style>
 <script src="../assets/cloud.js"></script>
-<script src="../assets/editor.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" async id="nsSbLib"></script>
 <script id="ns-accounts">
 (()=>{'use strict';
@@ -1637,9 +1359,7 @@ async function onUser(u){user=u;
  renderAccount();loadShared()}
 setInterval(()=>{if(user)push()},5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&user)push()});
-async function signOut(){const t=$('nsOutTile');if(t)t.disabled=true;try{await push(true);await sb.auth.signOut()}catch(e){}applySnap({});ls.del('ns-owner');ls.del('ns-synced-at');location.replace('../')}
- function outTile(){const t=$('nsOutTile');if(!t)return;const n=t.querySelector('.ns-name'),lbl=user?'Sign out':'Sign in';n.textContent=lbl;t.title=lbl;t.setAttribute('aria-label',lbl)}
- {const t=$('nsOutTile');if(t)t.addEventListener('click',()=>{if(user&&sb)signOut();else{ls.del('ns-mode');location.href=SIGNIN}})}
+async function signOut(){await push(true);await sb.auth.signOut();applySnap({});ls.del('ns-owner');ls.del('ns-synced-at');location.replace('../')}
 /* ---------- shared images (everyone sees them; only the admin can change them) ---------- */
 const PLACES={hero:'Home screen photo',gallery:'Home screen gallery',landing:'Landing page'};
 let images=[];
@@ -1674,14 +1394,12 @@ function renderImageAdmin(){const cols=document.querySelector('#ns-settings .ns-
  $('nsImgList').innerHTML=images.length?images.map(i=>`<figure><img loading="lazy" src="${esc(i.url)}" alt=""><figcaption><b>${esc(i.caption||'No caption')}</b><span>${PLACES[i.placement]||i.placement}</span><button class="ns-btn" type="button" data-rm="${i.id}">Remove</button></figcaption></figure>`).join(''):'<p class="muted">No shared photos yet.</p>'}
 /* ---------- account UI ---------- */
 function initials(){const n=(profile&&profile.display_name)||(user&&user.email)||'?';return n.trim()[0].toUpperCase()}
-function renderAccount(){outTile();const top=document.querySelector('.ns-top');
+function renderAccount(){const top=document.querySelector('.ns-top');
  if(top&&!$('nsAcct')){const b=document.createElement('button');b.className='ns-acct';b.id='nsAcct';b.type='button';b.addEventListener('click',()=>window.nsGo&&nsGo('settings'));top.appendChild(b)}
  const chip=$('nsAcct');if(chip)chip.innerHTML=user?`<span class="ns-av">${initials()}</span><span>${esc((profile&&profile.display_name)||user.email)}</span>`:`<span class="ns-av">·</span><span>Sign in</span>`;
  const cols=document.querySelector('#ns-settings .ns-cols');if(!cols)return;let c=$('nsAcctCard');if(!c){c=document.createElement('div');c.className='ns-card';c.id='nsAcctCard';cols.prepend(c)}
- const nmF=`<label class="ns-flab" for="nsNameField">Name on your home screen</label><input class="field" id="nsNameField" value="${esc(localStorage.getItem('ns-name')||'')}" autocomplete="name">`;
- c.innerHTML=user?`<h3>Your account</h3><p>${esc(user.email)}${profile&&profile.is_admin?' (admin)':''}<br><span class="ns-sync" data-ns-sync>${state==='idle'?'Synced to your account':state}</span></p><label class="ns-flab" for="nsPhone">Phone number for signing in</label>${nmF}<div class="ns-btnrow" style="margin:10px 0 12px"><input class="field" id="nsPhone" type="tel" placeholder="(555) 123-4567" value="${esc(fmtPhone(profile&&profile.phone))}" style="flex:1;min-width:160px"><button class="ns-btn" id="nsPhoneSave" type="button">Save</button></div><div class="ns-btnrow"><button class="ns-btn" id="nsSyncNow" type="button">Sync now</button><button class="ns-btn" id="nsSignOut" type="button">Sign out</button></div>`
-  :`<h3>Your account</h3><p>You're using Nomad Studio without an account, so trips stay on this computer.</p>${nmF}<div class="ns-btnrow" style="margin-top:12px"><a class="ns-btn ns-primary" href="${SIGNIN}">Sign in or create account</a></div>`;
- const nf=$('nsNameField');if(nf)nf.addEventListener('input',()=>{try{localStorage.setItem('ns-name',nf.value.trim())}catch(e){}});
+ c.innerHTML=user?`<h3>Your account</h3><p>${esc(user.email)}${profile&&profile.is_admin?' (admin)':''}<br><span class="ns-sync" data-ns-sync>${state==='idle'?'Synced to your account':state}</span></p><label class="ns-flab" for="nsPhone">Phone number for signing in</label><div class="ns-btnrow" style="margin-bottom:12px"><input class="field" id="nsPhone" type="tel" placeholder="(555) 123-4567" value="${esc(fmtPhone(profile&&profile.phone))}" style="flex:1;min-width:160px"><button class="ns-btn" id="nsPhoneSave" type="button">Save</button></div><div class="ns-btnrow"><button class="ns-btn" id="nsSyncNow" type="button">Sync now</button><button class="ns-btn" id="nsSignOut" type="button">Sign out</button></div>`
+  :`<h3>Your account</h3><p>You're using Nomad Studio without an account, so trips stay on this computer.</p><a class="ns-btn ns-primary" href="${SIGNIN}">Sign in or create account</a>`;
  $('nsSyncNow')&&$('nsSyncNow').addEventListener('click',()=>push(true));$('nsPhoneSave')&&$('nsPhoneSave').addEventListener('click',savePhone);$('nsSignOut')&&$('nsSignOut').addEventListener('click',signOut);
  let a=$('nsAdminCard');if(profile&&profile.is_admin){if(!a){a=document.createElement('div');a.className='ns-card ns-wide';a.id='nsAdminCard';cols.appendChild(a)}a.innerHTML=`<h3>People using Nomad Studio</h3><p>Everyone who has created an account. Only you can see this.</p><div class="ns-btnrow"><button class="ns-btn ns-primary" id="nsXlsx" type="button">Download users.xlsx</button><button class="ns-btn" id="nsUsersRefresh" type="button">Refresh</button><button class="ns-btn" id="nsCopyLink" type="button">Copy site link</button></div><div id="nsUsers" class="muted" style="margin-top:10px">Loading…</div>`;
   $('nsXlsx').addEventListener('click',xlsx);$('nsUsersRefresh').addEventListener('click',loadUsers);$('nsCopyLink').addEventListener('click',e=>{navigator.clipboard.writeText(new URL('../',location.href).href).then(()=>e.target.textContent='Link copied')});loadUsers()}else if(a)a.remove();
@@ -1689,15 +1407,14 @@ function renderAccount(){outTile();const top=document.querySelector('.ns-top');
 const fmtPhone=p=>{p=String(p||'');return p.length===11&&p[0]==='1'?`(${p.slice(1,4)}) ${p.slice(4,7)}-${p.slice(7)}`:p?'+'+p:''};
 const fmt=d=>d?new Date(d).toLocaleString(undefined,{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
 let users=[];
-async function loadUsers(){const {data,error}=await sb.from('profiles').select('*').order('created_at',{ascending:false});
+async function loadUsers(){const {data,error}=await sb.from('profiles').select('email,phone,display_name,created_at,last_seen,is_admin').order('created_at',{ascending:false});
  if(error){$('nsUsers').textContent='Could not load users: '+error.message;return}users=data||[];
- $('nsUsers').innerHTML=`<b>${users.length}</b> account${users.length===1?'':'s'}<table class="ns-utable"><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Last active</th><th>Editor</th></tr>${users.map(u=>`<tr><td>${esc(u.display_name)}${u.is_admin?' (admin)':''}</td><td>${esc(u.email)}</td><td>${esc(fmtPhone(u.phone))}</td><td>${fmt(u.created_at)}</td><td>${fmt(u.last_seen)}</td><td>${u.is_admin?'Always':`<label class="ns-edsw"><input type="checkbox" data-editor="${esc(u.id)}" ${u.is_editor?'checked':''}> Can edit pages</label>`}</td></tr>`).join('')}</table><p class="ns-edhint">Editors can change the landing page and home screen text and photo. Sign up as brandonfrinzi+editor@gmail.com and that account becomes an editor by itself.</p>`;
- $('nsUsers').querySelectorAll('[data-editor]').forEach(c=>c.addEventListener('change',async()=>{c.disabled=true;const {error}=await sb.rpc('set_editor',{target:c.dataset.editor,make_editor:c.checked});c.disabled=false;if(error){c.checked=!c.checked;alert('Could not change editor access: '+error.message)}else{const u=users.find(x=>x.id===c.dataset.editor);if(u)u.is_editor=c.checked}}))}
+ $('nsUsers').innerHTML=`<b>${users.length}</b> account${users.length===1?'':'s'}<table class="ns-utable"><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Last active</th></tr>${users.map(u=>`<tr><td>${esc(u.display_name)}${u.is_admin?' (admin)':''}</td><td>${esc(u.email)}</td><td>${esc(fmtPhone(u.phone))}</td><td>${fmt(u.created_at)}</td><td>${fmt(u.last_seen)}</td></tr>`).join('')}</table>`}
 async function xlsx(){const b=$('nsXlsx');b.disabled=true;b.textContent='Preparing…';
  try{if(!window.XLSX)await new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=r;s.onerror=()=>j(new Error('Could not load the Excel library. Check your connection.'));document.head.appendChild(s)});
   if(!users.length)await loadUsers();
-  const rows=users.map((u,i)=>({'#':i+1,Name:u.display_name||'',Email:u.email||'',Phone:fmtPhone(u.phone),Joined:u.created_at?new Date(u.created_at):'','Last active':u.last_seen?new Date(u.last_seen):'',Admin:u.is_admin?'Yes':'No',Editor:u.is_admin||u.is_editor?'Yes':'No'}));
-  const ws=XLSX.utils.json_to_sheet(rows,{cellDates:true});ws['!cols']=[{wch:4},{wch:22},{wch:32},{wch:16},{wch:20},{wch:20},{wch:7},{wch:7}];ws['!autofilter']={ref:ws['!ref']};
+  const rows=users.map((u,i)=>({'#':i+1,Name:u.display_name||'',Email:u.email||'',Phone:fmtPhone(u.phone),Joined:u.created_at?new Date(u.created_at):'','Last active':u.last_seen?new Date(u.last_seen):'',Admin:u.is_admin?'Yes':'No'}));
+  const ws=XLSX.utils.json_to_sheet(rows,{cellDates:true});ws['!cols']=[{wch:4},{wch:22},{wch:32},{wch:16},{wch:20},{wch:20},{wch:7}];ws['!autofilter']={ref:ws['!ref']};
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Users');XLSX.writeFile(wb,`nomad-studio-users-${new Date().toISOString().slice(0,10)}.xlsx`,{cellDates:true});b.textContent='Downloaded'}
  catch(x){alert(x.message||x);b.textContent='Download users.xlsx'}finally{b.disabled=false;setTimeout(()=>{if(b.isConnected)b.textContent='Download users.xlsx'},2500)}}
 
@@ -1755,189 +1472,5 @@ const lib=$('nsSbLib');if(window.supabase)boot();else{lib.addEventListener('load
 })();
 </script>
 <!--/ACCOUNTS-->
-
-<!--RESPONSIVE-->
-<style id="ns-resp-css">
-/* ---------- first trip + at a glance ---------- */
-.ns-first{border:1px solid var(--line);border-radius:16px;padding:16px;background:linear-gradient(180deg,var(--cream),var(--card));margin:0 0 12px}
-.ns-first h3{font:400 22px/1.15 var(--serif);margin:0 0 4px}.ns-first p{margin:0 0 12px;color:var(--ink2);font-size:13px}
-.ns-first label{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin:0 0 4px}.ns-first .nf-row{display:flex;gap:6px;margin:0 0 10px}.ns-first .nf-row .field{flex:1;min-width:0}
-.ns-first .nf-here{flex:none;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 10px;font-size:12px;color:var(--walnut);cursor:pointer}
-.ns-first .nf-go{width:100%;margin-top:2px}.ns-first .nf-err{color:#a4432c;font-size:12.5px;min-height:0;margin:6px 0 0}
-.ns-first ol{margin:12px 0 0;padding:12px 0 0 18px;border-top:1px solid var(--line);color:var(--ink2);font-size:12.5px;line-height:1.5}.ns-first ol li{margin:0 0 3px}
-.ns-first .nf-alt{font-size:12px;color:var(--muted);margin:10px 0 0}
-#planPane.nf-on .searchrow,#planPane.nf-on #stopList .empty,#planPane.nf-on .section{display:none}
-.ns-next{font-size:12.5px;color:var(--ink2);background:var(--cream);border-radius:12px;padding:10px 12px;margin:0 0 10px}
-.ns-glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 12px}
-.ns-glance .g{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card);min-width:0}
-.ns-glance small{display:block;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}.ns-glance b{display:block;font:500 16px/1.25 var(--serif);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ns-glance .g span{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ns-todo{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}.ns-todo button{display:flex;align-items:center;gap:8px;text-align:left;border:1px dashed var(--line2);background:transparent;border-radius:12px;padding:9px 12px;font-size:12.5px;color:var(--ink2);cursor:pointer}
-.ns-todo button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--caramel);flex:none}.ns-todo button:hover{background:var(--linen)}
-.bottomstats{display:none!important}.main.journey-closed .bottomstats{display:flex!important}
-.ns-grab{display:none}
-#nsTrackBtn[hidden],.ns-how[hidden],.ns-first[hidden],.ns-next[hidden]{display:none!important}
-/* home: first-timer steps */
-.ns-how{max-width:1180px;margin:14px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.ns-how button{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px;cursor:pointer;color:var(--ink)}
-.ns-how button:hover{border-color:var(--line2);box-shadow:var(--sh)}.ns-how i{font:500 15px var(--serif);font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--walnut);color:#fff;display:grid;place-items:center;flex:none}
-.ns-how h4{margin:2px 0 2px;font:500 16px var(--serif)}.ns-how p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.45}
-
-/* ---------- medium windows and tablets ---------- */
-@media (max-width:1100px){
- .main #detailsPanel{display:flex;position:absolute!important;top:0!important;right:0!important;bottom:0;left:auto!important;width:min(370px,100%)!important;height:auto!important;z-index:900;box-shadow:var(--sh2)}
- .maptools #fitMap .ns-bl,.maptools #mapAdd .ns-bl{display:none}
- .main #detailsPanel.panel-collapsed{display:none!important}
- .brand{display:none!important}
- .mapchip{display:none!important}.mapglass{justify-content:flex-end}
- .maptools{flex-wrap:nowrap;white-space:nowrap}
-}
-@media (max-width:900px){.topright #saveState{display:none!important}#tripPicker{width:140px!important}.ns-how{grid-template-columns:1fr}}
-
-/* ---------- phones ---------- */
-@media (max-width:760px){
- :root{--dock:calc(72px + env(safe-area-inset-bottom,0px))}
- .app{padding:max(6px,env(safe-area-inset-top)) 8px 0;grid-template-rows:46px minmax(0,1fr);gap:6px}
- .top{gap:8px;padding:0}.top>*:not(.ns-homebtn):not(.trip-control):not(.topright){display:none!important}
- .trip-control{flex:1}.tripname{font-size:17px!important;width:100%!important;padding:6px 4px!important}
- .topright>*:not(.ns-more){display:none!important}.topright>.ns-more{display:block!important}.ns-homebtn{width:40px;height:40px}
- .ns-more-pop .ns-ph{display:block!important}
- .main,.main.journey-closed,.main.details-closed,.main.journey-closed.details-closed{display:grid;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(150px,1fr) auto;gap:6px}
- .workspace-rail{grid-row:1;flex-direction:row!important;align-items:stretch;padding:4px!important;gap:2px!important;overflow-x:auto;border-radius:14px!important;scrollbar-width:none}
- .workspace-rail::-webkit-scrollbar{display:none}.rail-spacer{display:none!important}
- .rail-tab{flex:1 1 0;min-width:58px;width:auto!important;height:50px!important;margin:0!important}
- .mapwrap{grid-row:2;min-height:150px}
- .main #journeyPanel{display:flex!important;grid-row:3;max-height:min(48dvh,460px);border-radius:18px!important}
- .main #journeyPanel.ns-tall{max-height:calc(100dvh - var(--dock) - 120px)}
- .main #journeyPanel.panel-collapsed{display:none!important}
- .ns-grab{display:block;width:100%;height:16px;border:0;background:transparent;cursor:pointer;flex:none;position:relative;margin:-4px 0 0}
- .ns-grab::after{content:"";position:absolute;left:50%;top:6px;width:40px;height:4px;border-radius:4px;background:var(--line2);transform:translateX(-50%)}
- .main #detailsPanel{top:auto!important;left:0!important;right:0!important;width:auto!important;max-height:86%;border-radius:20px 20px 0 0!important}
- .main:not(.details-closed) #journeyPanel{display:none!important}
- .main:not(.details-closed) .leaflet-bottom{display:none}
- .mapglass{top:8px;left:8px;right:8px}
- .maptools button{min-height:40px}
- .leaflet-control-zoom{display:none}
- #layersToggle{display:none!important}
- .layer-popover{position:fixed!important;left:8px!important;right:8px!important;bottom:calc(var(--dock) + 8px)!important;top:auto!important;width:auto!important;max-height:60dvh;overflow:auto}
- .ns-pop .leaflet-popup-content{width:min(240px,70vw)!important}
- .ns-sheet{align-items:flex-end;padding:0}.ns-sheet-card{width:100%;border-radius:22px 22px 0 0;max-height:92dvh;overflow:auto;padding-bottom:env(safe-area-inset-bottom,0px)}
- .ns-glance b{font-size:15px}
- /* dock */
- body:not([data-app=home]) .ns-hub{bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 16px)}
- body:not([data-app=home]) .ns-tile.on .ns-name{max-width:0;padding-right:0}
- body:not([data-app=home]) .ns-ico{width:42px;height:42px}.ns-dsep{margin:8px 2px!important}
- /* home */
- .ns-home{padding:max(16px,env(safe-area-inset-top)) 16px calc(var(--dock) + 24px)}
- .ns-date{display:none}.ns-top{gap:8px}.ns-word{margin-right:auto}.ns-k{min-width:0!important;padding:8px 12px!important}.ns-k kbd{display:none}
- /* pages */
- .ns-page{padding:max(16px,env(safe-area-inset-top)) 14px 24px}
- #ns-trails{padding:10px 8px 0}
- #nomadHub{padding:max(14px,env(safe-area-inset-top)) 14px 0}
- .hub-window{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr) auto!important;gap:0!important}
- .hub-head,.hub-tabs,.hub-body,.hub-foot{grid-column:1!important}
- .hub-tabs{grid-row:2!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:6px!important;padding:6px 0 10px;overflow-x:auto;scrollbar-width:none}.hub-tabs::-webkit-scrollbar{display:none}
- .hub-body{grid-row:3!important}.hub-foot{grid-row:4!important}.hub-tabs .nav-group{display:contents}.hub-tabs .nav-group>:not(.hub-tab){display:none}
- .hub-tab{width:auto!important;flex:none;white-space:nowrap;border:1px solid var(--line)!important;border-radius:999px!important;padding:9px 14px!important}
-}
-@media (max-width:380px){.rail-tab .rail-label{font-size:10px}.ns-glance{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* touch devices: bigger targets, no zoom-on-focus */
-@media (pointer:coarse){
- #stopList .tiny{min-width:34px;min-height:34px}
- .layer-grid button,.ns-more-pop button{min-height:44px}
-}
-@media (pointer:coarse) and (max-width:760px){input,select,textarea{font-size:16px!important}}
-@media (max-height:560px) and (min-width:761px){.app{grid-template-rows:46px minmax(0,1fr);gap:6px;padding-top:6px}}
-
-.ns-out,.ns-outsep{display:none!important}body:not([data-app=home]) .ns-out{display:flex!important}body:not([data-app=home]) .ns-outsep{display:block!important}
-body:not([data-app=home]) .ns-out:hover .ns-name{max-width:110px;padding-right:14px}
-@media (max-width:760px){body:not([data-app=home]) .ns-ico{width:40px;height:40px}body:not([data-app=home]) .ns-out:hover .ns-name{max-width:0;padding:0}}
-@media (max-width:360px){body:not([data-app=home]) .ns-ico{width:36px;height:36px}}
-</style>
-<script id="ns-resp-js">
-(()=>{'use strict';
-const $=id=>document.getElementById(id),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const TOUCH=matchMedia('(pointer:coarse)').matches,MID=matchMedia('(max-width:1100px)'),PHONE=matchMedia('(max-width:760px)');
-const addWord=TOUCH?'press and hold the map':'double-click the map';
-/* long-press (touch) or right-click adds a stop, same sheet as double-click */
-try{map.on('contextmenu',e=>{if(typeof active==='function'&&!active('plan'))return;if(e.originalEvent)e.originalEvent.preventDefault();nsProposeStop(e.latlng.lat,e.latlng.lng)})}catch(e){}
-if(TOUCH){const h=document.querySelector('.maphint');if(h)h.textContent='Press and hold the map to add a stop'}
-/* map tool labels can collapse to icons on phones */
-['fitMap','mapAdd'].forEach(id=>{const b=$(id);if(!b)return;const t=b.textContent.trim();b.setAttribute('aria-label',t);b.title=t;[...b.childNodes].forEach(n=>{if(n.nodeType===3&&n.textContent.trim()){const s=document.createElement('span');s.className='ns-bl';s.textContent=n.textContent;n.replaceWith(s)}})});
-/* phone-only items in the ⋯ menu */
-const pop=document.querySelector('.ns-more-pop');if(pop&&!pop.querySelector('.ns-ph')){const b=document.createElement('button');b.type='button';b.className='ns-ph';b.style.display='none';b.textContent='New trip';b.onclick=()=>$('newTrip')&&$('newTrip').click();pop.prepend(b)}
-/* details drawer starts closed on smaller windows */
-const det=$('detailsPanel');
-function fitDetails(){if(MID.matches&&det&&!det.classList.contains('panel-collapsed'))setWorkspacePanel('details',false)}
-fitDetails();MID.addEventListener('change',e=>{if(e.matches)fitDetails();else setWorkspacePanel('details',true);setTimeout(()=>map.invalidateSize({pan:false}),200)});
-PHONE.addEventListener('change',()=>setTimeout(()=>map.invalidateSize({pan:false}),200));
-window.addEventListener('resize',()=>{clearTimeout(window.__nsRz);window.__nsRz=setTimeout(()=>{try{map.invalidateSize({pan:false})}catch(e){}},150)});
-/* opening one panel on a phone closes the other so the map stays visible */
-const jp=$('journeyPanel');
-if(jp&&!jp.querySelector('.ns-grab')){const g=document.createElement('button');g.type='button';g.className='ns-grab';g.setAttribute('aria-label','Make the panel taller or shorter');g.onclick=()=>{jp.classList.toggle('ns-tall');setTimeout(()=>map.invalidateSize({pan:false}),250)};jp.prepend(g)}
-new MutationObserver(()=>{if(PHONE.matches&&det&&!det.classList.contains('panel-collapsed')&&jp.classList.contains('ns-tall'))jp.classList.remove('ns-tall')}).observe(det,{attributes:true,attributeFilter:['class']});
-
-/* ---------- first trip card ---------- */
-const pane=$('planPane'),list=$('stopList');
-const card=document.createElement('div');card.className='ns-first';card.id='nsFirst';
-card.innerHTML=`<h3>Plan your first trip</h3><p>Start with two places. Nomad Studio draws the route and works out the miles, drive time and cost.</p>
-<form id="nfForm" novalidate>
-<label for="nfFrom">Starting from</label><div class="nf-row"><input class="field" id="nfFrom" placeholder="City or address" autocomplete="off" enterkeyhint="next"><button type="button" class="nf-here" id="nfHere">Use my location</button></div>
-<label for="nfTo">Going to</label><div class="nf-row"><input class="field" id="nfTo" placeholder="City, park or address" autocomplete="off" enterkeyhint="go"></div>
-<label for="nfDate">Leaving on (optional)</label><div class="nf-row"><input class="field" id="nfDate" type="date"></div>
-<button class="primary nf-go" id="nfGo" type="submit">Build my route</button><div class="nf-err" id="nfErr" role="status"></div></form>
-<ol><li>Add places in between with search, or ${addWord}.</li><li>Tap a stop to set its date, nights and cost.</li><li>When you leave, open Track trip and check off stops as you go.</li></ol>`;
-const glance=document.createElement('div');glance.id='nsGlance';
-const next=document.createElement('div');next.className='ns-next';next.id='nsNext';
-pane.insertBefore(card,pane.firstChild);list.before(glance);list.before(next);
-let here=null;
-$('nfFrom').addEventListener('input',()=>{here=null});
-$('nfHere').onclick=()=>{const b=$('nfHere');if(!navigator.geolocation){$('nfErr').textContent='Location is not available on this device. Type a town instead.';return}
- b.textContent='Finding…';navigator.geolocation.getCurrentPosition(async p=>{here={lat:p.coords.latitude,lon:p.coords.longitude};const n=await nearestCityName(here.lat,here.lon);here.name=n||'My location';$('nfFrom').value=here.name;b.textContent='Use my location';$('nfTo').focus()},
- ()=>{b.textContent='Use my location';$('nfErr').textContent='Location was blocked. Type a town instead.'},{timeout:12000,maximumAge:600000})};
-async function place(q){const h=await geocode(q);if(!h||!h.length)throw Error(`Couldn't find “${q}”. Try adding the state.`);return{lat:+h[0].lat,lon:+h[0].lon,name:h[0].name||h[0].display_name.split(',')[0]}}
-$('nfForm').addEventListener('submit',async e=>{e.preventDefault();const f=$('nfFrom').value.trim(),t=$('nfTo').value.trim(),err=$('nfErr'),go=$('nfGo');err.textContent='';
- if(!f){err.textContent='Add where you are starting from.';$('nfFrom').focus();return}if(!t){err.textContent='Add where you are going.';$('nfTo').focus();return}
- go.disabled=true;go.textContent='Finding places…';
- try{const a=here&&here.name===f?here:await place(f);const b=await place(t);if(stops.length)return;
-  const s1=addStop(a.lat,a.lon,a.name);if($('nfDate').value)s1.arrival=$('nfDate').value;addStop(b.lat,b.lon,b.name);selected=null;render();route();
-  try{map.fitBounds(L.latLngBounds([[a.lat,a.lon],[b.lat,b.lon]]).pad(.25))}catch(x){}
-  $('nfFrom').value=$('nfTo').value=$('nfDate').value='';here=null}
- catch(x){err.textContent=x.message||'Place search is busy. Try again in a moment.'}
- finally{go.disabled=false;go.textContent='Build my route'}});
-
-/* ---------- trip at a glance ---------- */
-const money=n=>'$'+Math.round(n).toLocaleString();
-const day=iso=>{const d=new Date(iso+'T12:00');return d.toLocaleDateString(undefined,{month:'short',day:'numeric'})};
-function openStop(id){selected=id;render();try{renderDetails()}catch(e){}setWorkspacePanel('details',true);const s=stops.find(x=>x.id===id);if(s)try{map.panTo([s.lat,s.lon])}catch(e){}}
-function upd(){if(!pane)return;const n=stops.length,pts=stops.filter(s=>!s.skipped);
- card.hidden=n>0;pane.classList.toggle('nf-on',n===0);
- next.hidden=n!==1;if(n===1)next.innerHTML=`<b>Next: where are you headed?</b><br>Search a place above, or ${addWord}.`;
- if(pts.length<2){glance.innerHTML='';return}
- const lim=Math.max(1,Number(($('dailyLimit')||{}).value||8)),drv=routeMinutes||0,days=drv?Math.max(1,Math.ceil(drv/(lim*60))):0;
- const nights=pts.reduce((a,s)=>a+(Number(s.stay)||0),0);
- const mpg=Number(($('mpg')||{}).value)||28,fp=Number(($('fuelPrice')||{}).value)||0,fuel=routeMiles?routeMiles/mpg*fp:0;
- const stopCost=pts.reduce((a,s)=>a+(Number(s.cost)||0),0),other=Number(($('otherCost')||{}).value)||0,total=fuel+stopCost+other;
- const dated=pts.filter(s=>s.arrival).map(s=>s.arrival).sort();let dates='Not set',dsub='Tap to add';
- if(dated.length){const last=pts.filter(s=>s.arrival).sort((a,b)=>a.arrival<b.arrival?-1:1).pop();const end=new Date(last.arrival+'T12:00');end.setDate(end.getDate()+(Number(last.stay)||0));const e=end.toISOString().slice(0,10);
-  const sd=new Date(dated[0]+'T12:00');dates=dated[0]===e?day(e):sd.getMonth()===end.getMonth()?`${day(dated[0])}–${end.getDate()}`:`${day(dated[0])}–${day(e)}`;const nd=Math.round((end-new Date(dated[0]+'T12:00'))/864e5)+1;dsub=nd+(nd>1?' days':' day')}
- const up=pts.find(s=>s.arrival&&s.arrival>=new Date().toISOString().slice(0,10));
- glance.innerHTML=`<div class="ns-glance" aria-label="Trip at a glance">
- <div class="g"><small>Distance</small><b>${routeMiles?Math.round(routeMiles).toLocaleString()+' mi':'…'}</b><span>${pts.length} stops</span></div>
- <div class="g"><small>Driving</small><b>${drv?fmtTime(drv):'…'}</b><span>${days?days+' day'+(days>1?'s':'')+' at '+lim+' h':'routing'}</span></div>
- <div class="g"><small>Nights</small><b>${nights}</b><span>${nights?'planned':'none yet'}</span></div>
- <div class="g"><small>Dates</small><b>${E(dates)}</b><span>${E(dsub)}</span></div>
- <div class="g"><small>Est. cost</small><b>${money(total)}</b><span>${money(fuel)} fuel</span></div>
- <div class="g" title="${E((up||pts[1]||pts[0]).name||'')}"><small>Next stop</small><b>${E((up||pts[1]||pts[0]).name||'—')}</b><span>${up?day(up.arrival):'by route order'}</span></div></div>`;
- const todo=[];const undated=pts.filter(s=>!s.arrival);if(undated.length)todo.push([undated[0].id,`${undated.length} stop${undated.length>1?'s need':' needs'} a date`]);
-if(days>1&&!nights)todo.push([pts[1].id,`${days} driving days but no nights planned`]);
- if(todo.length)glance.innerHTML+=`<div class="ns-todo">${todo.map(([id,t])=>`<button type="button" data-open="${E(id)}">${E(t)}</button>`).join('')}</div>`}
-glance.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openStop(b.dataset.open)});
-['renderStats','renderStops','renderBudget'].forEach(k=>{const o=window[k];if(typeof o!=='function')return;window[k]=function(){const r=o.apply(this,arguments);try{upd()}catch(e){}return r}});
-['dailyLimit','mpg','fuelPrice','otherCost'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',()=>{try{upd()}catch(e){}})});
-upd();
-})();
-</script>
-<!--/RESPONSIVE-->
 
 </body></html>
