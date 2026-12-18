@@ -1,0 +1,29 @@
+/* Nomad Studio motion kit: mountain backdrop, layered ridges, birds, mist, reveals. */
+.mx-bg{position:fixed;inset:0;z-index:-3;overflow:hidden;background:#1f2a22}
+.mx-bg img{position:absolute;inset:-6% -4%;width:108%;height:112%;object-fit:cover;transform-origin:50% 40%;will-change:transform}
+.mx-shade{position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,rgba(14,19,15,.4),rgba(14,19,15,.12) 35%,rgba(14,19,15,.55))}
+.mx-dim{position:fixed;inset:0;z-index:-2;pointer-events:none;background:#0e130f;opacity:var(--mx-dim,.15)}
+.mx-grain{position:fixed;inset:-50%;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* a scene is any box that gets ridges, birds and mist */
+.mx-scene{position:relative;overflow:hidden;isolation:isolate}
+.mx-layer{position:absolute;left:0;right:0;will-change:transform;pointer-events:none}
+.mx-giant{--gs:clamp(110px,23.5vw,380px);top:calc(58% - var(--gs)*.78);text-align:center;font:600 var(--gs)/.8 var(--serif);letter-spacing:.04em;color:rgba(255,255,255,.93);text-transform:uppercase;margin:0;text-shadow:0 10px 60px rgba(0,0,0,.25);user-select:none;z-index:0}
+.mx-ridge{bottom:-2px;height:72%;z-index:1}.mx-ridge svg{width:100%;height:100%;display:block}
+.mx-ridge.back{opacity:.75}.mx-ridge.mid{opacity:.92}
+.mx-mist{position:absolute;width:60%;height:22%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.26),rgba(255,255,255,0));filter:blur(6px);animation:mxDrift 40s linear infinite;pointer-events:none;z-index:1}
+.mx-mist.m1{top:44%;left:-40%}.mx-mist.m2{top:56%;left:-70%;animation-duration:55s;animation-delay:-22s;opacity:.7}
+@keyframes mxDrift{to{transform:translateX(260%)}}
+.mx-birds{position:absolute;top:16%;left:-14%;width:200px;animation:mxFly 46s linear infinite;pointer-events:none;z-index:1}.mx-birds.b2{top:26%;width:130px;animation-duration:62s;animation-delay:-26s;opacity:.8}
+.mx-birds path{fill:none;stroke:rgba(20,26,21,.75);stroke-width:2;stroke-linecap:round;transform-box:fill-box;transform-origin:center;animation:mxFlap .9s ease-in-out infinite alternate}
+.mx-birds path:nth-child(2n){animation-delay:-.4s}
+@keyframes mxFly{to{transform:translateX(calc(100vw + 300px)) translateY(-40px)}}@keyframes mxFlap{to{transform:scaleY(.35)}}
+/* reveal on scroll (only when the script runs) */
+.mx-js [data-reveal]{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*90ms)}
+.mx-js [data-reveal].in{opacity:1;transform:none}
+/* entrance for app screens */
+@keyframes mxUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.mx-enter{animation:mxUp .65s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*55ms)}
+@keyframes mxSlideL{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@keyframes mxSlideR{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.mx-left{animation:mxSlideL .6s cubic-bezier(.2,.7,.2,1) both}.mx-right{animation:mxSlideR .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:.08s}
+@media (prefers-reduced-motion:reduce){.mx-mist,.mx-birds,.mx-birds path,.mx-enter,.mx-left,.mx-right{animation:none!important}.mx-birds{display:none}.mx-js [data-reveal]{opacity:1;transform:none}.mx-layer,.mx-bg img{transform:none!important}}

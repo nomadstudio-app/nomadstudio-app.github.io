@@ -4,21 +4,36 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Page not found · Nomad Studio</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f2efe8">
+<meta name="theme-color" content="#141a15">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Figtree:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=grove1">
-<style>main{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px}h1{font:400 clamp(36px,6vw,60px)/1.05 var(--serif);margin:14px 0 10px}p{color:var(--ink2);margin:0 0 24px}.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}</style>
+<link rel="stylesheet" href="/assets/site.css?v=grove1"><link rel="stylesheet" href="/assets/motion.css?v=1">
+<style>
+body{background:#141a15;color:#fff}
+header{position:absolute;top:0;left:0;right:0;z-index:5}header .wrap{display:flex;align-items:center;padding-top:22px}.word{color:#fff}.word small{color:rgba(255,255,255,.75)}
+main{min-height:100svh}
+.copy{position:absolute;left:0;right:0;bottom:clamp(40px,10vh,100px);z-index:3;text-align:center}
+.eyebrow{color:rgba(255,255,255,.75)}
+h1{font:400 clamp(34px,4.4vw,58px)/1.08 var(--serif);margin:0 0 12px}
+p{color:rgba(255,255,255,.85);margin:0 0 28px}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn.white{background:#fff;color:var(--ink);border-color:#fff}.btn.white:hover{background:var(--cream)}
+.btn.light{border-color:rgba(255,255,255,.65);color:#fff}.btn.light:hover{background:#fff;color:var(--ink)}
+@media(max-width:820px){main .mx-giant{--gs:min(34vw,24svh);top:calc(40% - var(--gs)*.78)}}
+</style>
 </head>
 <body>
-<main>
- <div>
-  <a class="word" href="/" aria-label="Nomad Studio home">Nomad<small>Studio</small></a>
+<div class="mx-bg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=2000&q=70" alt="" onerror="this.remove()"></div><div class="mx-shade" aria-hidden="true"></div><div class="mx-grain" aria-hidden="true"></div>
+<header><div class="wrap"><a class="word" href="/" aria-label="Nomad Studio home">Nomad<small>Studio</small></a></div></header>
+<main data-mx-scene="404" data-mx-global style="height:100svh">
+ <div class="copy"><div class="wrap">
+  <span class="eyebrow">Page not found</span>
   <h1>This road doesn't go anywhere.</h1>
   <p>The page you were looking for isn't here. It may have moved.</p>
-  <div class="row"><a class="btn primary" href="/">Go to the home page</a><a class="btn" href="/app/">Open the app</a></div>
- </div>
+  <div class="row"><a class="btn white" href="/">Go to the home page</a><a class="btn light" href="/app/">Open the app</a></div>
+ </div></div>
 </main>
+<script src="/assets/motion.js?v=1"></script>
 </body>
 </html>

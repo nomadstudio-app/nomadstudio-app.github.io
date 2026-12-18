@@ -4,20 +4,21 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sign in · Nomad Studio</title>
 <meta name="description" content="Sign in to Nomad Studio, or create a free account.">
-<meta name="theme-color" content="#f2efe8">
+<meta name="theme-color" content="#141a15">
 <link rel="canonical" href="https://nomadstudio-app.github.io/signin.html">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:title" content="Sign in · Nomad Studio"><meta property="og:image" content="https://nomadstudio-app.github.io/assets/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Figtree:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=grove1">
+<link rel="stylesheet" href="assets/site.css?v=grove1"><link rel="stylesheet" href="assets/motion.css?v=1">
 <style>
-body{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.art{position:relative;background:var(--forest);overflow:hidden;min-height:100vh}.art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,26,21,.7),rgba(20,26,21,.05) 55%)}
-.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.art p{position:absolute;left:44px;right:44px;bottom:44px;margin:0;color:#fff;font:400 clamp(26px,2.8vw,38px)/1.2 var(--serif);z-index:1}
+body{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);background:#141a15}
+.stage{position:fixed;inset:0;z-index:-1}
+.art{position:relative;min-height:100svh}
+
+.art p{position:absolute;left:clamp(24px,4vw,56px);right:clamp(24px,4vw,56px);bottom:clamp(36px,7vh,64px);margin:0;color:#fff;font:400 clamp(28px,3vw,44px)/1.15 var(--serif);z-index:3;max-width:18ch}
 .art small{display:block;font:500 13px var(--sans);margin-top:8px;opacity:.9}
-main{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,6vw,80px);max-width:540px;width:100%;margin:0 auto}
+main{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,4vw,52px);max-width:500px;width:calc(100% - 32px);margin:clamp(16px,5vh,48px) auto;align-self:center;background:rgba(242,239,232,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.5);box-shadow:0 30px 90px rgba(0,0,0,.35)}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:48px}
 .top a.back{color:var(--muted);font-size:14px;text-decoration:none}.top a.back:hover{color:var(--walnut)}
 h1{font:400 46px/1.08 var(--serif);margin:0 0 10px;letter-spacing:-.005em}
@@ -33,12 +34,13 @@ form .btn.primary{width:100%;margin-top:22px;padding:13px}
 .codeLinks{display:flex;gap:18px;margin-top:14px}.linkbtn{background:none;border:0;color:var(--walnut);text-decoration:underline;cursor:pointer;padding:0;font:14px var(--sans)}
 .legal{font-size:13px;color:var(--muted);margin:18px 0 0}.legal a{color:var(--muted)}
 .local{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0;font:14px var(--sans);margin-top:26px;align-self:flex-start}
-@media(max-width:860px){body{grid-template-columns:1fr}.art{display:none}}
+@media(max-width:860px){body{grid-template-columns:1fr}.art{display:none}.stage .mx-scene{height:100svh}}
 </style>
 </head>
 <body>
+<div class="mx-bg" aria-hidden="true"><img id="artImg" src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=2000&q=70" alt="" onerror="this.remove()"></div><div class="mx-shade" aria-hidden="true"></div><div class="mx-grain" aria-hidden="true"></div>
+<div class="stage" aria-hidden="true"><div data-mx-scene data-mx-global style="position:absolute;inset:0"></div></div>
 <aside class="art" aria-hidden="true">
- <img id="artImg" src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=70" alt="" onerror="this.remove()">
  <p id="artLine">Plan the road, build the bed, and keep every trip in one place.<small id="artCap"></small></p>
 </aside>
 <main>
@@ -64,6 +66,7 @@ form .btn.primary{width:100%;margin-top:22px;padding:13px}
  <p class="legal">Your trips are private and never sold. <a href="privacy.html">Privacy</a> · <a href="mailto:brandonfrinzi@gmail.com?subject=Nomad%20Studio%20sign-in%20help">Help signing in</a></p>
  <button type="button" class="local" id="local">Continue without an account (saves on this computer only)</button>
 </main>
+<script src="assets/motion.js?v=1"></script>
 <script src="assets/cloud.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
@@ -135,7 +138,7 @@ $('codeForm').addEventListener('submit',async function(e){e.preventDefault();
 var lastResend=0;
 $('resend').addEventListener('click',async function(){if(Date.now()-lastResend<60000)return cmsg('A new code was just sent. Give it a minute before asking again.','err');
  lastResend=Date.now();cmsg('Sending a new code…');var r=await sb.auth.resend({type:'signup',email:pendingEmail});cmsg(r.error?friendly(r.error.message):'New code sent to '+pendingEmail+'.',r.error?'err':'ok')});
-window.nomadImages('landing').then(function(list){if(list&&list[0]){var i=$('artImg');if(!i){i=document.createElement('img');document.querySelector('.art').prepend(i)}i.src=list[0].url;if(list[0].caption)$('artCap').textContent=list[0].caption}});
+window.nomadImages('landing').then(function(list){if(list&&list[0]){var i=$('artImg');if(!i){i=document.createElement('img');document.querySelector('.mx-bg').prepend(i)}i.src=list[0].url;if(list[0].caption)$('artCap').textContent=list[0].caption}});
 })();
 </script>
 </body>

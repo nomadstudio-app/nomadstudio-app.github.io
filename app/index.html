@@ -21,9 +21,10 @@
 
 
 
-<meta name="app-version" content="3.5.0-grove"><meta name="theme-color" content="#f2efe8">
+<meta name="app-version" content="3.6.0-motion"><meta name="theme-color" content="#f2efe8">
 <meta name="description" content="Nomad Studio app: plan road trips, find trails and places to sleep, and design a car-camping bed.">
 <meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/motion.css?v=1">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Figtree:wght@400;500;600&display=swap"><style id="hearth-css">
 /* Nomad Studio v3 "Hearth": warm white, walnut and caramel. One stylesheet replaces every earlier theme layer. */
@@ -1508,6 +1509,45 @@ run();let tm;new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(run,300)})
 })();
 </script>
 <!--/A11Y-->
+<!--MOTION-->
+<style id="ns-motion-css">
+/* home banner gets the same layered mountains as the landing page */
+.ns-hero .mx-ridge{height:62%}
+.ns-hero .mx-ridge.front svg path{fill:#141a15}
+.ns-hero-in{z-index:3}
+.ns-hero .ns-photo img{transition:transform .2s linear;will-change:transform}
+/* a quiet mountain line along the bottom of every app page */
+.ns-page,#nomadHub{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 200' preserveAspectRatio='none'%3E%3Cpath d='M0 120 L120 80 L210 104 L330 50 L450 96 L560 66 L700 110 L820 60 L960 104 L1080 70 L1210 110 L1330 80 L1440 100 V200 H0Z' fill='%23e8e3d8'/%3E%3Cpath d='M0 160 L90 132 L180 150 L300 116 L420 146 L540 124 L640 152 L780 120 L900 156 L1020 128 L1150 160 L1270 132 L1440 152 V200 H0Z' fill='%23dfd9cc'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center bottom;background-size:100% 150px}
+</style>
+<script id="ns-motion-js" src="../assets/motion.js?v=1"></script>
+<script>
+/* Motion for the app: layered mountains on the home banner, and a gentle entrance each time you open a screen. */
+(()=>{'use strict';
+if(!window.MX)return;
+const hero=document.querySelector('.ns-hero'),home=document.getElementById('ns-home');
+if(hero){MX.scene(hero,{scroller:home,z:1,fade:false,before:hero.querySelector('.ns-hero-in')});
+ const img=hero.querySelector('.ns-photo img');
+ if(img&&!MX.still&&matchMedia('(pointer:fine)').matches){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;img.style.transform=`scale(1.06) translate(${x*-14}px,${y*-10}px)`});hero.addEventListener('pointerleave',()=>{img.style.transform=''})}}
+const SETS={
+ home:['.ns-top','.ns-hero-in > *','#nsHomeApps .ns-tile,.ns-hub .ns-tile','.ns-near'],
+ trips:['#ns-trips .ns-in > *'],settings:['#ns-settings .ns-in > h2,#ns-settings .ns-in > p,#ns-settings .ns-cols > *'],
+ trails:['#ns-trails .tr-side > *','#ns-trails .tr-mapbox'],
+ kit:['#nomadHub .hub-head','#nomadHub .hub-tabs','#nomadHub .hub-pane:not(.hidden) .hub-grid > *'],camp:['#nomadHub .hub-head','#nomadHub .hub-tabs','#nomadHub .hub-pane:not(.hidden) .hub-grid > *'],
+ car:['#carStudio .cs-head','#carStudio .cs-side','#carStudio .cs-body > :not(.cs-side)']};
+function play(app){
+ if(app==='plan'){['.workspace-rail','#journeyPanel'].forEach(q=>{const el=document.querySelector(q);if(el)side(el,'mx-left')});const d=document.getElementById('detailsPanel');if(d)side(d,'mx-right');return}
+ const qs=SETS[app]||[];const els=[];qs.forEach(q=>document.querySelectorAll(q).forEach(el=>{if(el.offsetParent!==null&&els.length<16)els.push(el)}));
+ if(els.length)MX.enter(els);
+}
+function side(el,c){if(MX.still)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c);el.addEventListener('animationend',function f(){el.classList.remove(c);el.removeEventListener('animationend',f)})}
+let last=document.body.dataset.app;
+new MutationObserver(()=>{const a=document.body.dataset.app;if(a&&a!==last){last=a;requestAnimationFrame(()=>requestAnimationFrame(()=>play(a)))}}).observe(document.body,{attributes:true,attributeFilter:['data-app']});
+/* field kit sections animate when you switch tabs too */
+document.addEventListener('click',e=>{if(e.target.closest('.hub-tab'))requestAnimationFrame(()=>requestAnimationFrame(()=>play('kit')))});
+setTimeout(()=>play(document.body.dataset.app||'home'),120);
+})();
+</script>
+<!--/MOTION-->
 <!--GROVE-->
 <style id="ns-grove">
 /* "Grove" visual layer: stone and olive palette, Cormorant headings, square controls. Loaded last so it wins. */
