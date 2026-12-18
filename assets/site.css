@@ -1,17 +1,24 @@
-:root{--paper:#fbf8f3;--card:#fff;--linen:#f4ede4;--line:#e8ded2;--line2:#d9cab9;--ink:#2a211b;--ink2:#4a3d33;--muted:#76675b;--walnut:#6b4429;--walnut2:#57361f;--caramel:#b07a4f;--cream:#f8f1e7;--moss:#5f6f4a;--danger:#a8432f;
---sh:0 1px 2px rgba(60,40,20,.05),0 8px 24px rgba(60,40,20,.06);--sh2:0 2px 6px rgba(60,40,20,.08),0 18px 48px rgba(60,40,20,.12);
---serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color-scheme:light}
+/* Nomad Studio · "Grove" design tokens (shared by the public pages; the app mirrors them) */
+:root{--paper:#f2efe8;--card:#fbfaf6;--linen:#e8e3d8;--band:#e8e3d8;--line:#dcd6ca;--line2:#c9c1b2;--ink:#26251f;--ink2:#46443b;--muted:#65614f;
+--walnut:#6b6242;--walnut2:#575036;--caramel:#9a8758;--cream:#ebe6da;--moss:#55684a;--danger:#9c3f2c;--forest:#1f2a22;
+--sh:0 1px 2px rgba(38,37,31,.05),0 10px 30px rgba(38,37,31,.06);--sh2:0 2px 6px rgba(38,37,31,.08),0 24px 60px rgba(38,37,31,.14);
+--serif:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;--sans:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--rb:3px;color-scheme:light}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:var(--walnut)}:focus-visible{outline:2px solid var(--caramel);outline-offset:2px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--walnut)}:focus-visible{outline:2px solid var(--walnut);outline-offset:3px}
 img{max-width:100%;display:block}
-.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-.word{font:600 22px var(--serif);color:var(--walnut);text-decoration:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:10px 20px;font:500 15px var(--sans);text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
-.btn:hover{background:var(--cream);border-color:var(--line2)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.005em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.eyebrow{display:block;font:600 11.5px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.rule{display:block;width:44px;height:1px;background:var(--caramel);margin:18px 0}
+.word{font:600 21px/1 var(--serif);color:var(--ink);text-decoration:none;letter-spacing:.32em;text-transform:uppercase;display:inline-flex;flex-direction:column;gap:4px}
+.word small{font:600 9px/1 var(--sans);letter-spacing:.36em;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--ink2);background:transparent;color:var(--ink);border-radius:var(--rb);padding:13px 24px;font:600 12px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .btn.primary{background:var(--walnut);border-color:var(--walnut);color:#fff}.btn.primary:hover{background:var(--walnut2);border-color:var(--walnut2)}
+.btn.light{border-color:rgba(255,255,255,.7);color:#fff}.btn.light:hover{background:#fff;color:var(--ink);border-color:#fff}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.field{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:11px 13px;font:15px var(--sans);color:var(--ink);outline:none}
-.field:focus{border-color:var(--caramel);box-shadow:0 0 0 3px rgba(176,122,79,.15)}
+.field{width:100%;border:1px solid var(--line2);background:var(--card);border-radius:var(--rb);padding:12px 14px;font:15px var(--sans);color:var(--ink);outline:none}
+.field:focus{border-color:var(--walnut);box-shadow:0 0 0 3px rgba(107,98,66,.14)}
 .muted{color:var(--muted)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

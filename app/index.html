@@ -21,14 +21,14 @@
 
 
 
-<meta name="app-version" content="3.4.0-live-anywhere-trails"><meta name="theme-color" content="#fbf8f3">
+<meta name="app-version" content="3.5.0-grove"><meta name="theme-color" content="#f2efe8">
 <meta name="description" content="Nomad Studio app: plan road trips, find trails and places to sleep, and design a car-camping bed.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght,SOFT@9..144,400;9..144,500;9..144,600,100&display=swap"><style id="hearth-css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Figtree:wght@400;500;600&display=swap"><style id="hearth-css">
 /* Nomad Studio v3 "Hearth": warm white, walnut and caramel. One stylesheet replaces every earlier theme layer. */
-:root{--paper:#fbf8f3;--card:#fff;--linen:#f4ede4;--line:#e8ded2;--line2:#d9cab9;--ink:#2a211b;--ink2:#4a3d33;--muted:#76675b;--walnut:#6b4429;--walnut2:#57361f;--caramel:#b07a4f;--cream:#f8f1e7;--moss:#5f6f4a;--danger:#a8432f;
---r:14px;--r-sm:9px;--sh:0 1px 2px rgba(60,40,20,.05),0 8px 24px rgba(60,40,20,.06);--sh2:0 2px 6px rgba(60,40,20,.08),0 18px 48px rgba(60,40,20,.12);
+:root{--paper:#f2efe8;--card:#fff;--linen:#e8e3d8;--line:#dcd6ca;--line2:#c9c1b2;--ink:#26251f;--ink2:#46443b;--muted:#76675b;--walnut:#6b6242;--walnut2:#575036;--caramel:#9a8758;--cream:#ebe6da;--moss:#5f6f4a;--danger:#a8432f;
+--r:14px;--r-sm:9px;--sh:0 1px 2px rgba(38,37,31,.05),0 8px 24px rgba(38,37,31,.06);--sh2:0 2px 6px rgba(38,37,31,.08),0 18px 48px rgba(38,37,31,.12);
 --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--dock:84px;color-scheme:light}
 *{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:var(--paper);color:var(--ink);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}a{color:var(--walnut)}
@@ -43,7 +43,7 @@ button,input,select,textarea{font:inherit;color:inherit}a{color:var(--walnut)}
 .tiny,.iconbtn,.panel-close{padding:3px 9px;font-size:12px}.panel-close{width:28px;height:28px;padding:0;display:grid;place-items:center}
 .full{width:100%;margin-top:8px}button:disabled{opacity:.45;cursor:not-allowed}
 .field,textarea,.textarea,select.field,input[type=number],input[type=text],input[type=datetime-local]{width:100%;border:1px solid var(--line);background:var(--card);border-radius:var(--r-sm);padding:8px 11px;outline:none}
-.field:focus,textarea:focus{border-color:var(--caramel);box-shadow:0 0 0 3px rgba(176,122,79,.15)}textarea{min-height:76px;resize:vertical}
+.field:focus,textarea:focus{border-color:var(--caramel);box-shadow:0 0 0 3px rgba(154,135,88,.15)}textarea{min-height:76px;resize:vertical}
 input[type=range]{accent-color:var(--walnut)}input[type=checkbox]{accent-color:var(--walnut);width:16px;height:16px}
 .muted{color:var(--muted);font-size:13px}.eyebrow{color:#946540;font-size:12px;font-weight:600;letter-spacing:.01em}.heading{font:500 19px/1.25 var(--serif);color:var(--ink)}
 .pill,.tag{display:inline-flex;align-items:center;gap:5px;border-radius:999px;background:var(--linen);color:var(--ink2);padding:3px 10px;font-size:12px}
@@ -56,7 +56,8 @@ input[type=range]{accent-color:var(--walnut)}input[type=checkbox]{accent-color:v
 .app{position:fixed;inset:0 0 var(--dock) 0;display:grid;grid-template-rows:56px minmax(0,1fr);gap:10px;padding:10px 12px 0;background:var(--paper)}
 body:not([data-app=plan]) .app{visibility:hidden;pointer-events:none}
 .top{display:flex;align-items:center;gap:14px;padding:0 6px;background:transparent;border:0;box-shadow:none}
-.brand{display:flex;align-items:baseline;gap:6px;font:600 20px var(--serif);color:var(--walnut)}.brand .logo,.brand .pill{display:none}.brand-sub{color:var(--muted);font:400 14px var(--sans)}
+.brand{display:flex;align-items:baseline;gap:6px;font:600 20px var(--serif);color:var(--walnut)}.brand .logo,.brand .pill{display:none}#nsPalBtn,#nsAcct,.ns-k,#tripPicker,select{border-radius:var(--rb)!important}
+.brand-sub{color:var(--muted);font:400 14px var(--sans)}
 .trip-control{flex:1;min-width:0;display:flex;align-items:center;gap:8px}.trip-control .eyebrow{display:none}
 .tripname{border:0;background:transparent;font:500 18px var(--serif);color:var(--ink);padding:6px 8px;border-radius:8px;width:min(420px,100%)}.tripname:hover,.tripname:focus{background:var(--linen);outline:none}
 .topright{display:flex;align-items:center;gap:8px}.topright #saveState{background:transparent;color:var(--muted)}#tripPicker{width:170px!important;border-radius:999px!important;padding:6px 12px!important}
@@ -117,7 +118,7 @@ body[data-app=kit] #nomadHub{display:block}
 body:not([data-app=home]) .ns-home{display:none}
 .ns-top{display:flex;align-items:center;gap:14px;max-width:1180px;margin:0 auto}.ns-word{font:600 22px var(--serif);color:var(--walnut)}.ns-date{color:var(--muted);font-size:13px;margin-right:auto}
 .ns-k{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 8px 7px 14px;color:var(--muted);cursor:pointer;min-width:220px;justify-content:space-between}kbd{font:500 11px var(--sans);background:var(--linen);border-radius:6px;padding:2px 6px;color:var(--ink2)}
-.ns-hero{position:relative;max-width:1180px;margin:18px auto 34px;min-height:min(560px,64vh);border-radius:28px;overflow:hidden;display:flex;align-items:flex-end;background:linear-gradient(160deg,#e9dccb,#9c7552);box-shadow:var(--sh2)}
+.ns-hero{position:relative;max-width:1180px;margin:18px auto 34px;min-height:min(560px,64vh);border-radius:28px;overflow:hidden;display:flex;align-items:flex-end;background:linear-gradient(160deg,#3a4a3c,#1f2a22);box-shadow:var(--sh2)}
 .ns-hero .ns-photo{position:absolute;inset:0;margin:0;border-radius:0;box-shadow:none;aspect-ratio:auto;display:block!important;background:transparent}
 .ns-hero .ns-photo img{width:100%;height:100%;object-fit:cover;filter:sepia(.16) saturate(.9) brightness(.98)}
 .ns-hero .ns-photo figcaption{left:auto;right:18px;top:16px;bottom:auto;font-size:12px;opacity:.9}
@@ -376,7 +377,7 @@ function renderMarkers(){
  const liveIds=new Set(stops.map(s=>s.id));
  for(const [id,m] of stopMarkerCache){if(!liveIds.has(id)){markerLayer.removeLayer(m);stopMarkerCache.delete(id)}}
  stops.forEach((s,i)=>{
-  const color=s.booked?'#3988c7':s.skipped?'#9ba6a3':selected===s.id?'#d18a3c':'#176b60';
+  const color=s.booked?'#55684a':s.skipped?'#9ba6a3':selected===s.id?'#9a8758':'#1f2a22';
   const icon=L.divIcon({className:'',html:`<div style="width:28px;height:28px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:${color};border:2px solid white;box-shadow:0 3px 10px #0003;display:grid;place-items:center;color:white;font-weight:800"><span style="transform:rotate(45deg);font-size:11px">${i+1}</span></div>`,iconSize:[28,28],iconAnchor:[14,28]});
   let m=stopMarkerCache.get(s.id);
   if(!m){
@@ -983,7 +984,7 @@ window.__cs={calc,cost,parts,S,buildCar,D,lim};
  <button class="ns-tile" data-go="car" type="button" title="Car studio"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M3 15l2-5c.4-1 1.3-2 3-2h8c1.7 0 2.6 1 3 2l2 5v3H3z"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/><path d="M5.5 11h13"/></svg></span><span class="ns-name">Car studio</span><span class="ns-desc">Design the Civic bed build in 3D.</span></button>
  <button class="ns-tile" data-go="settings" type="button" title="Settings"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span class="ns-name">Settings</span><span class="ns-desc">Map provider, features, data and shortcuts.</span></button>
 </nav>
-<section class="ns-page" id="ns-trips"><div class="ns-in"><h2>Your trips</h2><p class="ns-sub">Trips save on this Mac as you work. Download a backup now and then.</p>
+<section class="ns-page" id="ns-trips"><div class="ns-in"><h2>Your trips</h2><p class="ns-sub">Trips save on this device as you work. Download a backup now and then.</p>
  <div class="ns-btnrow" style="margin-bottom:16px"><input class="field" id="nsTripFilter" placeholder="Filter trips by name" style="max-width:300px"><button class="ns-btn ns-primary" data-proxy="newTrip" data-then="plan" type="button">New trip</button><button class="ns-btn" data-proxy="saveFileBtn" type="button">Back up all trips</button><button class="ns-btn" data-proxy="openFileBtn" type="button">Restore from backup</button></div>
  <div id="nsTripsSlot"></div></div></section>
 <section class="ns-page" id="ns-settings"><div class="ns-in"><h2>Settings</h2><p class="ns-sub">Tune Nomad Studio to the way you travel.</p><div class="ns-cols">
@@ -1243,9 +1244,9 @@ function ensureMap(){if(map||!window.L)return;map=L.map('nsTrailsMap',{zoomContr
  layer=L.layerGroup().addTo(map);markers=L.layerGroup().addTo(map);
  map.on('moveend',()=>{if(Date.now()-quietUntil<0)return;if(center&&map.getZoom()>=9&&hav(center,[map.getCenter().lat,map.getCenter().lng])>2)$('trHere').classList.add('show')})}
 function drawAll(fit){if(!map)return;if(fit)quietUntil=Date.now()+1500;layer.clearLayers();markers.clearLayers();const a=showingSaved?trails:filtered(trails),b=[];
- for(const t of a){const on=sel&&sel.id===t.id;for(const l of t.lines){const pl=L.polyline(l,{color:on?'#b07a4f':'#6b4429',weight:on?5:3,opacity:on?1:.7}).addTo(layer);pl.on('click',()=>openTrail(t.id));b.push(...l)}}
- if(center&&!showingSaved)L.circleMarker(center,{radius:6,color:'#fff',weight:2,fillColor:'#6b4429',fillOpacity:1}).addTo(markers).bindTooltip(esc(label));
- if(sel&&sel.start)L.circleMarker(sel.start,{radius:7,color:'#fff',weight:2,fillColor:'#b07a4f',fillOpacity:1}).addTo(markers).bindTooltip('Trailhead');
+ for(const t of a){const on=sel&&sel.id===t.id;for(const l of t.lines){const pl=L.polyline(l,{color:on?'#9a8758':'#6b6242',weight:on?5:3,opacity:on?1:.7}).addTo(layer);pl.on('click',()=>openTrail(t.id));b.push(...l)}}
+ if(center&&!showingSaved)L.circleMarker(center,{radius:6,color:'#fff',weight:2,fillColor:'#6b6242',fillOpacity:1}).addTo(markers).bindTooltip(esc(label));
+ if(sel&&sel.start)L.circleMarker(sel.start,{radius:7,color:'#fff',weight:2,fillColor:'#9a8758',fillOpacity:1}).addTo(markers).bindTooltip('Trailhead');
  if(fit){if(sel)map.fitBounds(L.latLngBounds(sel.lines.flat()),{padding:[40,40],maxZoom:15});else if(b.length)map.fitBounds(L.latLngBounds(b),{padding:[30,30],maxZoom:14});else if(center)map.setView(center,12)}}
 /* ---------- detail ---------- */
 const WX={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',61:'Rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Snow',73:'Snow',75:'Heavy snow',77:'Snow',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',95:'Storms',96:'Storms',99:'Storms'};
@@ -1256,7 +1257,7 @@ async function elevation(t){const s=sample(t);if(s.length<2)return null;
  const dist=[0];for(let i=1;i<s.length;i++)dist.push(dist[i-1]+hav(s[i-1],s[i]));return{ft,dist,gain,min:Math.min(...ft),max:Math.max(...ft)}}
 function profileSVG(e){const W=360,H=110,P=26,mx=e.dist.at(-1)||1,lo=e.min,hi=Math.max(e.max,lo+10);
  const x=d=>P+(d/mx)*(W-P-8),y=v=>H-18-((v-lo)/(hi-lo))*(H-30);const line=e.ft.map((v,i)=>`${x(e.dist[i]).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
- return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Elevation profile"><polygon points="${x(0)},${H-18} ${line} ${x(mx)},${H-18}" fill="#b07a4f" fill-opacity=".15"/><polyline points="${line}" fill="none" stroke="#6b4429" stroke-width="1.8"/><text x="${P-4}" y="${y(hi)+4}" font-size="10" text-anchor="end" fill="#8a7a6c">${fmt(hi,0)}</text><text x="${P-4}" y="${H-18}" font-size="10" text-anchor="end" fill="#8a7a6c">${fmt(lo,0)}</text><text x="${W-8}" y="${H-4}" font-size="10" text-anchor="end" fill="#8a7a6c">${fmt(mx)} mi</text><text x="${P}" y="${H-4}" font-size="10" fill="#8a7a6c">ft</text></svg>`}
+ return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Elevation profile"><polygon points="${x(0)},${H-18} ${line} ${x(mx)},${H-18}" fill="#9a8758" fill-opacity=".15"/><polyline points="${line}" fill="none" stroke="#6b6242" stroke-width="1.8"/><text x="${P-4}" y="${y(hi)+4}" font-size="10" text-anchor="end" fill="#65614f">${fmt(hi,0)}</text><text x="${P-4}" y="${H-18}" font-size="10" text-anchor="end" fill="#65614f">${fmt(lo,0)}</text><text x="${W-8}" y="${H-4}" font-size="10" text-anchor="end" fill="#65614f">${fmt(mx)} mi</text><text x="${P}" y="${H-4}" font-size="10" fill="#65614f">ft</text></svg>`}
 async function weather(p){const u=`https://api.open-meteo.com/v1/forecast?latitude=${p[0].toFixed(4)}&longitude=${p[1].toFixed(4)}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=auto&forecast_days=3`;const j=await (await fetch(u)).json();return j.daily}
 async function photos(p){const u=`https://commons.wikimedia.org/w/api.php?action=query&generator=geosearch&ggscoord=${p[0]}|${p[1]}&ggsradius=2000&ggslimit=12&ggsnamespace=6&prop=imageinfo&iiprop=url&iiurlwidth=360&format=json&origin=*`;
  const j=await (await fetch(u)).json();return Object.values((j.query&&j.query.pages)||{}).map(x=>x.imageinfo&&x.imageinfo[0]).filter(i=>i&&i.thumburl&&/\.(jpe?g|png|webp)$/i.test(i.url)).slice(0,4)}
@@ -1506,4 +1507,45 @@ run();let tm;new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(run,300)})
 })();
 </script>
 <!--/A11Y-->
+<!--GROVE-->
+<style id="ns-grove">
+/* "Grove" visual layer: stone and olive palette, Cormorant headings, square controls. Loaded last so it wins. */
+:root{--paper:#f2efe8;--card:#fbfaf6;--linen:#e8e3d8;--line:#dcd6ca;--line2:#c9c1b2;--ink:#26251f;--ink2:#46443b;--muted:#65614f;--walnut:#6b6242;--walnut2:#575036;--caramel:#9a8758;--cream:#ebe6da;--moss:#55684a;--danger:#9c3f2c;--forest:#1f2a22;
+ --serif:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;--r:6px;--rb:3px;
+ --sh:0 1px 2px rgba(38,37,31,.05),0 8px 26px rgba(38,37,31,.06);--sh2:0 2px 6px rgba(38,37,31,.08),0 22px 56px rgba(38,37,31,.13)}
+/* every button starts from one look; component rules still refine it */
+:where(button){font:500 13px/1.2 var(--sans);color:var(--ink2);background:var(--card);border:1px solid var(--line2);border-radius:var(--rb);padding:8px 14px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+:where(button:hover:not(:disabled)){background:var(--cream);border-color:var(--ink2);color:var(--ink)}
+.primary,.ns-primary,button.action.on,.cs-tabs button.on{background:var(--walnut)!important;border:1px solid var(--walnut)!important;color:#fff!important}
+.primary:hover,.ns-primary:hover{background:var(--walnut2)!important;border-color:var(--walnut2)!important}
+.danger{color:var(--danger)}
+button.tiny{padding:4px 9px;min-width:28px;font-size:12px}
+.ns-btn{border-radius:var(--rb);border-color:var(--line2);padding:8px 15px;font-size:13px}
+.ns-btn:hover{border-color:var(--ink2)}
+[id^=toggle].active,[id^=toggle][aria-pressed=true]{background:var(--cream);border-color:var(--walnut);color:var(--ink);box-shadow:inset 3px 0 0 var(--walnut)}
+.cs-tabs button{border-radius:var(--rb)}
+select.field,input.field,textarea.field,.field{border-radius:var(--rb)}
+/* type */
+h1,h2,h3,.ns-page h2{font-family:var(--serif);font-weight:500;letter-spacing:-.005em}
+.ns-card h3,.ns-page h3{font:500 22px/1.2 var(--serif)}
+.ns-label,.sectiontitle,.eyebrow{font:600 11px/1.4 var(--sans)!important;letter-spacing:.22em!important;text-transform:uppercase;color:var(--muted)!important}
+.tripname{font:500 24px var(--serif)!important}
+/* surfaces */
+.ns-card,.glass,.workspace-rail,.panel,.mapwrap,.ns-tile{border-radius:var(--r)!important}
+/* home hero: photo behind, forest shade, light serif like the template */
+.ns-hero{border-radius:var(--r)!important;background:var(--forest)!important}
+.ns-hero h1{font:400 clamp(56px,8.6vw,118px)/.98 var(--serif)!important;letter-spacing:-.01em!important;text-shadow:none!important}
+.ns-greet{font:600 11.5px/1.4 var(--sans)!important;letter-spacing:.24em!important;text-transform:uppercase;color:rgba(255,255,255,.85)!important}
+/* dock and rail */
+body:not([data-app=home]) .ns-hub{border-radius:10px!important}
+.ns-ico{border-radius:var(--rb)!important}
+.rail-tab{border-radius:var(--rb)!important}
+.rail-tab.active{background:var(--cream)!important;color:var(--ink)!important;box-shadow:inset 0 -2px 0 var(--walnut)}
+.hub-tab{border-radius:var(--rb)}.hub-tab.active{background:var(--cream);color:var(--ink);box-shadow:inset 2px 0 0 var(--walnut)}
+.tab.active{box-shadow:inset 0 -2px 0 var(--walnut)}
+.tabs{border-radius:var(--rb)!important}.tab{border-radius:2px!important}
+.brand>span:not(.brand-sub):not(.pill),.ns-word,.brand-name,.brand b{font-family:var(--serif)!important;text-transform:uppercase;letter-spacing:.3em!important;font-weight:600!important;color:var(--ink)!important}
+.brand-sub{font:600 9.5px var(--sans)!important;letter-spacing:.32em!important;text-transform:uppercase;color:var(--muted)!important}
+</style>
+<!--/GROVE-->
 </body></html>

@@ -4,28 +4,28 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sign in · Nomad Studio</title>
 <meta name="description" content="Sign in to Nomad Studio, or create a free account.">
-<meta name="theme-color" content="#fbf8f3">
+<meta name="theme-color" content="#f2efe8">
 <link rel="canonical" href="https://nomadstudio-app.github.io/signin.html">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:title" content="Sign in · Nomad Studio"><meta property="og:image" content="https://nomadstudio-app.github.io/assets/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght,SOFT@9..144,400;9..144,500;9..144,600,100&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Figtree:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <style>
 body{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.art{position:relative;background:linear-gradient(160deg,#e9dccb,#b8916b);overflow:hidden;min-height:100vh}
-.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.18) saturate(.92)}
-.art p{position:absolute;left:36px;right:36px;bottom:32px;margin:0;color:#fff;font:400 clamp(22px,2.4vw,30px)/1.25 var(--serif);text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.art{position:relative;background:var(--forest);overflow:hidden;min-height:100vh}.art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,26,21,.7),rgba(20,26,21,.05) 55%)}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art p{position:absolute;left:44px;right:44px;bottom:44px;margin:0;color:#fff;font:400 clamp(26px,2.8vw,38px)/1.2 var(--serif);z-index:1}
 .art small{display:block;font:500 13px var(--sans);margin-top:8px;opacity:.9}
 main{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,6vw,80px);max-width:540px;width:100%;margin:0 auto}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:48px}
 .top a.back{color:var(--muted);font-size:14px;text-decoration:none}.top a.back:hover{color:var(--walnut)}
-h1{font:400 40px/1.1 var(--serif);margin:0 0 8px;letter-spacing:-.01em}
+h1{font:400 46px/1.08 var(--serif);margin:0 0 10px;letter-spacing:-.005em}
 .sub{color:var(--muted);margin:0 0 24px}
-.seg{display:flex;background:var(--linen);border-radius:999px;padding:3px;margin-bottom:20px}
-.seg button{flex:1;border:0;background:transparent;border-radius:999px;padding:9px;cursor:pointer;color:var(--ink2);font:500 14px var(--sans)}
-.seg button.on{background:var(--card);color:var(--walnut);box-shadow:var(--sh)}
-label{display:block;font-size:13px;color:var(--ink2);margin:14px 0 6px}
+.seg{display:flex;border-bottom:1px solid var(--line2);margin-bottom:22px}
+.seg button{flex:1;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent;padding:12px 6px;cursor:pointer;color:var(--muted);font:600 11.5px var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.seg button.on{color:var(--ink);border-bottom-color:var(--walnut)}
+label{display:block;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:16px 0 7px}
 .pw{position:relative}.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--muted);cursor:pointer;font:500 13px var(--sans);padding:6px}
 form .btn.primary{width:100%;margin-top:22px;padding:13px}
 .msg{min-height:22px;margin-top:12px;font-size:14px}.msg.err{color:var(--danger)}.msg.ok{color:var(--moss)}
@@ -42,7 +42,7 @@ form .btn.primary{width:100%;margin-top:22px;padding:13px}
  <p id="artLine">Plan the road, build the bed, and keep every trip in one place.<small id="artCap"></small></p>
 </aside>
 <main>
- <div class="top"><a class="word" href="./">nomad</a><a class="back" href="./">Back to home</a></div>
+ <div class="top"><a class="word" href="./" aria-label="Nomad Studio home">Nomad<small>Studio</small></a><a class="back" href="./">Back to home</a></div>
  <h1 id="title">Welcome back.</h1>
  <p class="sub" id="sub">Sign in with your email or phone number.</p>
  <div class="seg" role="tablist"><button type="button" class="on" data-mode="in" role="tab">Sign in</button><button type="button" data-mode="up" role="tab">Create account</button></div>
