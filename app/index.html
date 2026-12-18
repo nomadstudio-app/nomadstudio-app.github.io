@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f2ea"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <title>Nomad Studio · App</title>
 <link rel="preconnect" href="https://unpkg.com"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
@@ -21,7 +21,7 @@
 
 
 
-<meta name="app-version" content="3.6.0-minimal"><meta name="theme-color" content="#fbf8f3">
+<meta name="app-version" content="3.7.0-mobile"><meta name="theme-color" content="#fbf8f3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght,SOFT@9..144,400;9..144,500;9..144,600,100&display=swap"><style id="hearth-css">
 /* Nomad Studio v3 "Hearth": warm white, walnut and caramel. One stylesheet replaces every earlier theme layer. */
 :root{--paper:#fbf8f3;--card:#fff;--linen:#f4ede4;--line:#e8ded2;--line2:#d9cab9;--ink:#2a211b;--ink2:#4a3d33;--muted:#8a7a6c;--walnut:#6b4429;--walnut2:#57361f;--caramel:#b07a4f;--cream:#f8f1e7;--moss:#5f6f4a;--danger:#a8432f;
@@ -964,7 +964,8 @@ window.__cs={calc,cost,parts,S,buildCar,D,lim};
    <div class="ns-cta"><button class="ns-btn ns-primary" data-go="plan" type="button">Continue planning</button><button class="ns-btn" data-go="trails" type="button">Find trails</button></div>
   </div>
  </section>
- <div class="ns-label">Your apps</div>
+ <section class="ns-how" id="nsHow" aria-label="How planning works" hidden><button type="button" data-go="plan"><i>1</i><span><h4>Start and destination</h4><p>Type where you leave from and where you're going.</p></span></button><button type="button" data-go="plan"><i>2</i><span><h4>Stops, dates and nights</h4><p>Add places in between and see miles, drive days and cost.</p></span></button><button type="button" data-go="plan"><i>3</i><span><h4>Hit the road</h4><p>Check off stops in Track trip as you drive.</p></span></button></section>
+<div class="ns-label">Your apps</div>
  <div id="nsHomeApps"></div>
  <section class="ns-near" aria-label="Trails nearby"><div class="ns-near-head"><div class="ns-label">Trails nearby</div><span id="nsNearLabel"></span><button class="ns-btn" data-go="trails" type="button">See all trails</button></div><div id="nsNearTrails"></div></section>
 </div>
@@ -978,7 +979,7 @@ window.__cs={calc,cost,parts,S,buildCar,D,lim};
  <button class="ns-tile" data-go="car" type="button" title="Car studio"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M3 15l2-5c.4-1 1.3-2 3-2h8c1.7 0 2.6 1 3 2l2 5v3H3z"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/><path d="M5.5 11h13"/></svg></span><span class="ns-name">Car studio</span><span class="ns-desc">Design the Civic bed build in 3D.</span></button>
  <button class="ns-tile" data-go="settings" type="button" title="Settings"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span class="ns-name">Settings</span><span class="ns-desc">Map provider, features, data and shortcuts.</span></button>
 </nav>
-<section class="ns-page" id="ns-trips"><div class="ns-in"><h2>Your trips</h2><p class="ns-sub">Trips save on this Mac as you work. Download a backup now and then.</p>
+<section class="ns-page" id="ns-trips"><div class="ns-in"><h2>Your trips</h2><p class="ns-sub">Trips save on this device as you work. Download a backup now and then.</p>
  <div class="ns-btnrow" style="margin-bottom:16px"><input class="field" id="nsTripFilter" placeholder="Filter trips by name" style="max-width:300px"><button class="ns-btn ns-primary" data-proxy="newTrip" data-then="plan" type="button">New trip</button><button class="ns-btn" data-proxy="saveFileBtn" type="button">Back up all trips</button><button class="ns-btn" data-proxy="openFileBtn" type="button">Restore from backup</button></div>
  <div id="nsTripsSlot"></div></div></section>
 <section class="ns-page" id="ns-settings"><div class="ns-in"><h2>Settings</h2><p class="ns-sub">Tune Nomad Studio to the way you travel.</p><div class="ns-cols">
@@ -1055,8 +1056,8 @@ function home(){const h=new Date().getHours(),n=ls.get('ns-name','');
  $('nsHello').textContent=(h<5?'Late night':h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(n?`, ${n}.`:'.');
  $('nsDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
  const tn=($('tripName')&&$('tripName').value)||'Untitled road trip',st=+(($('mapStops')||{}).textContent||0),d=($('distanceStat')||{}).textContent||'—',t=($('timeStat')||{}).textContent||'—',nt=tripsArr().length;
- $('nsTripLine').innerHTML=st?`You're working on <b>${tn.replace(/</g,'&lt;')}</b>. Pick up where you left off.`:`<b>${tn.replace(/</g,'&lt;')}</b> has no stops yet. Open the planner and double-click the map to add one.`;
- $('nsStats').innerHTML=st?`<div><b>${st}</b><span>stops</span></div><div><b>${d}</b><span>distance</span></div><div><b>${t}</b><span>driving</span></div><div><b>${nt}</b><span>saved trips</span></div>`:`<div><b>${nt}</b><span>saved trips</span></div>`}
+ $('nsTripLine').innerHTML=st?`You're working on <b>${tn.replace(/</g,'&lt;')}</b>. Pick up where you left off.`:`<b>${tn.replace(/</g,'&lt;')}</b> has no stops yet. Tell the planner where you're starting and where you're headed, and it works out the miles, drive time and cost.`;
+ $('nsStats').innerHTML=st?`<div><b>${st}</b><span>stops</span></div><div><b>${d}</b><span>distance</span></div><div><b>${t}</b><span>driving</span></div><div><b>${nt}</b><span>saved trips</span></div>`:`<div><b>${nt}</b><span>saved trips</span></div>`;{const pb=document.querySelector('.ns-cta [data-go=plan]');if(pb)pb.textContent=st?'Continue planning':'Plan your first trip';const hw=$('nsHow');if(hw)hw.hidden=!!st}}
 function filt(){const q=($('nsTripFilter').value||'').toLowerCase();document.querySelectorAll('#tripListManager .routeitem').forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(q)?'':'none'})}
 /* events */
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&!g.closest('.ns-pal')){go(g.dataset.go);return}
@@ -1738,5 +1739,184 @@ const lib=$('nsSbLib');if(window.supabase)boot();else{lib.addEventListener('load
 })();
 </script>
 <!--/ACCOUNTS-->
+
+<!--RESPONSIVE-->
+<style id="ns-resp-css">
+/* ---------- first trip + at a glance ---------- */
+.ns-first{border:1px solid var(--line);border-radius:16px;padding:16px;background:linear-gradient(180deg,var(--cream),var(--card));margin:0 0 12px}
+.ns-first h3{font:400 22px/1.15 var(--serif);margin:0 0 4px}.ns-first p{margin:0 0 12px;color:var(--ink2);font-size:13px}
+.ns-first label{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin:0 0 4px}.ns-first .nf-row{display:flex;gap:6px;margin:0 0 10px}.ns-first .nf-row .field{flex:1;min-width:0}
+.ns-first .nf-here{flex:none;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 10px;font-size:12px;color:var(--walnut);cursor:pointer}
+.ns-first .nf-go{width:100%;margin-top:2px}.ns-first .nf-err{color:#a4432c;font-size:12.5px;min-height:0;margin:6px 0 0}
+.ns-first ol{margin:12px 0 0;padding:12px 0 0 18px;border-top:1px solid var(--line);color:var(--ink2);font-size:12.5px;line-height:1.5}.ns-first ol li{margin:0 0 3px}
+.ns-first .nf-alt{font-size:12px;color:var(--muted);margin:10px 0 0}
+#planPane.nf-on .searchrow,#planPane.nf-on #stopList .empty,#planPane.nf-on .section{display:none}
+.ns-next{font-size:12.5px;color:var(--ink2);background:var(--cream);border-radius:12px;padding:10px 12px;margin:0 0 10px}
+.ns-glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.ns-glance .g{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card);min-width:0}
+.ns-glance small{display:block;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}.ns-glance b{display:block;font:500 16px/1.25 var(--serif);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ns-glance .g span{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ns-todo{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}.ns-todo button{display:flex;align-items:center;gap:8px;text-align:left;border:1px dashed var(--line2);background:transparent;border-radius:12px;padding:9px 12px;font-size:12.5px;color:var(--ink2);cursor:pointer}
+.ns-todo button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--caramel);flex:none}.ns-todo button:hover{background:var(--linen)}
+.bottomstats{display:none!important}.main.journey-closed .bottomstats{display:flex!important}
+.ns-grab{display:none}
+#nsTrackBtn[hidden],.ns-how[hidden],.ns-first[hidden],.ns-next[hidden]{display:none!important}
+/* home: first-timer steps */
+.ns-how{max-width:1180px;margin:14px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ns-how button{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px;cursor:pointer;color:var(--ink)}
+.ns-how button:hover{border-color:var(--line2);box-shadow:var(--sh)}.ns-how i{font:500 15px var(--serif);font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--walnut);color:#fff;display:grid;place-items:center;flex:none}
+.ns-how h4{margin:2px 0 2px;font:500 16px var(--serif)}.ns-how p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.45}
+
+/* ---------- medium windows and tablets ---------- */
+@media (max-width:1100px){
+ .main #detailsPanel{display:flex;position:absolute!important;top:0!important;right:0!important;bottom:0;left:auto!important;width:min(370px,100%)!important;height:auto!important;z-index:900;box-shadow:var(--sh2)}
+ .maptools #fitMap .ns-bl,.maptools #mapAdd .ns-bl{display:none}
+ .main #detailsPanel.panel-collapsed{display:none!important}
+ .brand{display:none!important}
+ .mapchip{display:none!important}.mapglass{justify-content:flex-end}
+ .maptools{flex-wrap:nowrap;white-space:nowrap}
+}
+@media (max-width:900px){.topright #saveState{display:none!important}#tripPicker{width:140px!important}.ns-how{grid-template-columns:1fr}}
+
+/* ---------- phones ---------- */
+@media (max-width:760px){
+ :root{--dock:calc(72px + env(safe-area-inset-bottom,0px))}
+ .app{padding:max(6px,env(safe-area-inset-top)) 8px 0;grid-template-rows:46px minmax(0,1fr);gap:6px}
+ .top{gap:8px;padding:0}.top>*:not(.ns-homebtn):not(.trip-control):not(.topright){display:none!important}
+ .trip-control{flex:1}.tripname{font-size:17px!important;width:100%!important;padding:6px 4px!important}
+ .topright>*:not(.ns-more){display:none!important}.topright>.ns-more{display:block!important}.ns-homebtn{width:40px;height:40px}
+ .ns-more-pop .ns-ph{display:block!important}
+ .main,.main.journey-closed,.main.details-closed,.main.journey-closed.details-closed{display:grid;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(150px,1fr) auto;gap:6px}
+ .workspace-rail{grid-row:1;flex-direction:row!important;align-items:stretch;padding:4px!important;gap:2px!important;overflow-x:auto;border-radius:14px!important;scrollbar-width:none}
+ .workspace-rail::-webkit-scrollbar{display:none}.rail-spacer{display:none!important}
+ .rail-tab{flex:1 1 0;min-width:58px;width:auto!important;height:50px!important;margin:0!important}
+ .mapwrap{grid-row:2;min-height:150px}
+ .main #journeyPanel{display:flex!important;grid-row:3;max-height:min(48dvh,460px);border-radius:18px!important}
+ .main #journeyPanel.ns-tall{max-height:calc(100dvh - var(--dock) - 120px)}
+ .main #journeyPanel.panel-collapsed{display:none!important}
+ .ns-grab{display:block;width:100%;height:16px;border:0;background:transparent;cursor:pointer;flex:none;position:relative;margin:-4px 0 0}
+ .ns-grab::after{content:"";position:absolute;left:50%;top:6px;width:40px;height:4px;border-radius:4px;background:var(--line2);transform:translateX(-50%)}
+ .main #detailsPanel{top:auto!important;left:0!important;right:0!important;width:auto!important;max-height:86%;border-radius:20px 20px 0 0!important}
+ .main:not(.details-closed) #journeyPanel{display:none!important}
+ .main:not(.details-closed) .leaflet-bottom{display:none}
+ .mapglass{top:8px;left:8px;right:8px}
+ .maptools button{min-height:40px}
+ .leaflet-control-zoom{display:none}
+ #layersToggle{display:none!important}
+ .layer-popover{position:fixed!important;left:8px!important;right:8px!important;bottom:calc(var(--dock) + 8px)!important;top:auto!important;width:auto!important;max-height:60dvh;overflow:auto}
+ .ns-pop .leaflet-popup-content{width:min(240px,70vw)!important}
+ .ns-sheet{align-items:flex-end;padding:0}.ns-sheet-card{width:100%;border-radius:22px 22px 0 0;max-height:92dvh;overflow:auto;padding-bottom:env(safe-area-inset-bottom,0px)}
+ .ns-glance b{font-size:15px}
+ /* dock */
+ body:not([data-app=home]) .ns-hub{bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 16px)}
+ body:not([data-app=home]) .ns-tile.on .ns-name{max-width:0;padding-right:0}
+ body:not([data-app=home]) .ns-ico{width:42px;height:42px}.ns-dsep{margin:8px 2px!important}
+ /* home */
+ .ns-home{padding:max(16px,env(safe-area-inset-top)) 16px calc(var(--dock) + 24px)}
+ .ns-date{display:none}.ns-top{gap:8px}.ns-word{margin-right:auto}.ns-k{min-width:0!important;padding:8px 12px!important}.ns-k kbd{display:none}
+ /* pages */
+ .ns-page{padding:max(16px,env(safe-area-inset-top)) 14px 24px}
+ #ns-trails{padding:10px 8px 0}
+ #nomadHub{padding:max(14px,env(safe-area-inset-top)) 14px 0}
+ .hub-window{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr) auto!important;gap:0!important}
+ .hub-head,.hub-tabs,.hub-body,.hub-foot{grid-column:1!important}
+ .hub-tabs{grid-row:2!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:6px!important;padding:6px 0 10px;overflow-x:auto;scrollbar-width:none}.hub-tabs::-webkit-scrollbar{display:none}
+ .hub-body{grid-row:3!important}.hub-foot{grid-row:4!important}.hub-tabs .nav-group{display:contents}.hub-tabs .nav-group>:not(.hub-tab){display:none}
+ .hub-tab{width:auto!important;flex:none;white-space:nowrap;border:1px solid var(--line)!important;border-radius:999px!important;padding:9px 14px!important}
+}
+@media (max-width:380px){.rail-tab .rail-label{font-size:10px}.ns-glance{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* touch devices: bigger targets, no zoom-on-focus */
+@media (pointer:coarse){
+ #stopList .tiny{min-width:34px;min-height:34px}
+ .layer-grid button,.ns-more-pop button{min-height:44px}
+}
+@media (pointer:coarse) and (max-width:760px){input,select,textarea{font-size:16px!important}}
+@media (max-height:560px) and (min-width:761px){.app{grid-template-rows:46px minmax(0,1fr);gap:6px;padding-top:6px}}
+</style>
+<script id="ns-resp-js">
+(()=>{'use strict';
+const $=id=>document.getElementById(id),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TOUCH=matchMedia('(pointer:coarse)').matches,MID=matchMedia('(max-width:1100px)'),PHONE=matchMedia('(max-width:760px)');
+const addWord=TOUCH?'press and hold the map':'double-click the map';
+/* long-press (touch) or right-click adds a stop, same sheet as double-click */
+try{map.on('contextmenu',e=>{if(typeof active==='function'&&!active('plan'))return;if(e.originalEvent)e.originalEvent.preventDefault();nsProposeStop(e.latlng.lat,e.latlng.lng)})}catch(e){}
+if(TOUCH){const h=document.querySelector('.maphint');if(h)h.textContent='Press and hold the map to add a stop'}
+/* map tool labels can collapse to icons on phones */
+['fitMap','mapAdd'].forEach(id=>{const b=$(id);if(!b)return;const t=b.textContent.trim();b.setAttribute('aria-label',t);b.title=t;[...b.childNodes].forEach(n=>{if(n.nodeType===3&&n.textContent.trim()){const s=document.createElement('span');s.className='ns-bl';s.textContent=n.textContent;n.replaceWith(s)}})});
+/* phone-only items in the ⋯ menu */
+const pop=document.querySelector('.ns-more-pop');if(pop&&!pop.querySelector('.ns-ph')){const b=document.createElement('button');b.type='button';b.className='ns-ph';b.style.display='none';b.textContent='New trip';b.onclick=()=>$('newTrip')&&$('newTrip').click();pop.prepend(b)}
+/* details drawer starts closed on smaller windows */
+const det=$('detailsPanel');
+function fitDetails(){if(MID.matches&&det&&!det.classList.contains('panel-collapsed'))setWorkspacePanel('details',false)}
+fitDetails();MID.addEventListener('change',e=>{if(e.matches)fitDetails();else setWorkspacePanel('details',true);setTimeout(()=>map.invalidateSize({pan:false}),200)});
+PHONE.addEventListener('change',()=>setTimeout(()=>map.invalidateSize({pan:false}),200));
+window.addEventListener('resize',()=>{clearTimeout(window.__nsRz);window.__nsRz=setTimeout(()=>{try{map.invalidateSize({pan:false})}catch(e){}},150)});
+/* opening one panel on a phone closes the other so the map stays visible */
+const jp=$('journeyPanel');
+if(jp&&!jp.querySelector('.ns-grab')){const g=document.createElement('button');g.type='button';g.className='ns-grab';g.setAttribute('aria-label','Make the panel taller or shorter');g.onclick=()=>{jp.classList.toggle('ns-tall');setTimeout(()=>map.invalidateSize({pan:false}),250)};jp.prepend(g)}
+new MutationObserver(()=>{if(PHONE.matches&&det&&!det.classList.contains('panel-collapsed')&&jp.classList.contains('ns-tall'))jp.classList.remove('ns-tall')}).observe(det,{attributes:true,attributeFilter:['class']});
+
+/* ---------- first trip card ---------- */
+const pane=$('planPane'),list=$('stopList');
+const card=document.createElement('div');card.className='ns-first';card.id='nsFirst';
+card.innerHTML=`<h3>Plan your first trip</h3><p>Start with two places. Nomad Studio draws the route and works out the miles, drive time and cost.</p>
+<form id="nfForm" novalidate>
+<label for="nfFrom">Starting from</label><div class="nf-row"><input class="field" id="nfFrom" placeholder="City or address" autocomplete="off" enterkeyhint="next"><button type="button" class="nf-here" id="nfHere">Use my location</button></div>
+<label for="nfTo">Going to</label><div class="nf-row"><input class="field" id="nfTo" placeholder="City, park or address" autocomplete="off" enterkeyhint="go"></div>
+<label for="nfDate">Leaving on (optional)</label><div class="nf-row"><input class="field" id="nfDate" type="date"></div>
+<button class="primary nf-go" id="nfGo" type="submit">Build my route</button><div class="nf-err" id="nfErr" role="status"></div></form>
+<ol><li>Add places in between with search, or ${addWord}.</li><li>Tap a stop to set its date, nights and cost.</li><li>When you leave, open Track trip and check off stops as you go.</li></ol>`;
+const glance=document.createElement('div');glance.id='nsGlance';
+const next=document.createElement('div');next.className='ns-next';next.id='nsNext';
+pane.insertBefore(card,pane.firstChild);list.before(glance);list.before(next);
+let here=null;
+$('nfFrom').addEventListener('input',()=>{here=null});
+$('nfHere').onclick=()=>{const b=$('nfHere');if(!navigator.geolocation){$('nfErr').textContent='Location is not available on this device. Type a town instead.';return}
+ b.textContent='Finding…';navigator.geolocation.getCurrentPosition(async p=>{here={lat:p.coords.latitude,lon:p.coords.longitude};const n=await nearestCityName(here.lat,here.lon);here.name=n||'My location';$('nfFrom').value=here.name;b.textContent='Use my location';$('nfTo').focus()},
+ ()=>{b.textContent='Use my location';$('nfErr').textContent='Location was blocked. Type a town instead.'},{timeout:12000,maximumAge:600000})};
+async function place(q){const h=await geocode(q);if(!h||!h.length)throw Error(`Couldn't find “${q}”. Try adding the state.`);return{lat:+h[0].lat,lon:+h[0].lon,name:h[0].name||h[0].display_name.split(',')[0]}}
+$('nfForm').addEventListener('submit',async e=>{e.preventDefault();const f=$('nfFrom').value.trim(),t=$('nfTo').value.trim(),err=$('nfErr'),go=$('nfGo');err.textContent='';
+ if(!f){err.textContent='Add where you are starting from.';$('nfFrom').focus();return}if(!t){err.textContent='Add where you are going.';$('nfTo').focus();return}
+ go.disabled=true;go.textContent='Finding places…';
+ try{const a=here&&here.name===f?here:await place(f);const b=await place(t);if(stops.length)return;
+  const s1=addStop(a.lat,a.lon,a.name);if($('nfDate').value)s1.arrival=$('nfDate').value;addStop(b.lat,b.lon,b.name);selected=null;render();route();
+  try{map.fitBounds(L.latLngBounds([[a.lat,a.lon],[b.lat,b.lon]]).pad(.25))}catch(x){}
+  $('nfFrom').value=$('nfTo').value=$('nfDate').value='';here=null}
+ catch(x){err.textContent=x.message||'Place search is busy. Try again in a moment.'}
+ finally{go.disabled=false;go.textContent='Build my route'}});
+
+/* ---------- trip at a glance ---------- */
+const money=n=>'$'+Math.round(n).toLocaleString();
+const day=iso=>{const d=new Date(iso+'T12:00');return d.toLocaleDateString(undefined,{month:'short',day:'numeric'})};
+function openStop(id){selected=id;render();try{renderDetails()}catch(e){}setWorkspacePanel('details',true);const s=stops.find(x=>x.id===id);if(s)try{map.panTo([s.lat,s.lon])}catch(e){}}
+function upd(){if(!pane)return;const n=stops.length,pts=stops.filter(s=>!s.skipped);
+ card.hidden=n>0;pane.classList.toggle('nf-on',n===0);
+ next.hidden=n!==1;if(n===1)next.innerHTML=`<b>Next: where are you headed?</b><br>Search a place above, or ${addWord}.`;
+ if(pts.length<2){glance.innerHTML='';return}
+ const lim=Math.max(1,Number(($('dailyLimit')||{}).value||8)),drv=routeMinutes||0,days=drv?Math.max(1,Math.ceil(drv/(lim*60))):0;
+ const nights=pts.reduce((a,s)=>a+(Number(s.stay)||0),0);
+ const mpg=Number(($('mpg')||{}).value)||28,fp=Number(($('fuelPrice')||{}).value)||0,fuel=routeMiles?routeMiles/mpg*fp:0;
+ const stopCost=pts.reduce((a,s)=>a+(Number(s.cost)||0),0),other=Number(($('otherCost')||{}).value)||0,total=fuel+stopCost+other;
+ const dated=pts.filter(s=>s.arrival).map(s=>s.arrival).sort();let dates='Not set',dsub='Tap to add';
+ if(dated.length){const last=pts.filter(s=>s.arrival).sort((a,b)=>a.arrival<b.arrival?-1:1).pop();const end=new Date(last.arrival+'T12:00');end.setDate(end.getDate()+(Number(last.stay)||0));const e=end.toISOString().slice(0,10);
+  const sd=new Date(dated[0]+'T12:00');dates=dated[0]===e?day(e):sd.getMonth()===end.getMonth()?`${day(dated[0])}–${end.getDate()}`:`${day(dated[0])}–${day(e)}`;const nd=Math.round((end-new Date(dated[0]+'T12:00'))/864e5)+1;dsub=nd+(nd>1?' days':' day')}
+ const up=pts.find(s=>s.arrival&&s.arrival>=new Date().toISOString().slice(0,10));
+ glance.innerHTML=`<div class="ns-glance" aria-label="Trip at a glance">
+ <div class="g"><small>Distance</small><b>${routeMiles?Math.round(routeMiles).toLocaleString()+' mi':'…'}</b><span>${pts.length} stops</span></div>
+ <div class="g"><small>Driving</small><b>${drv?fmtTime(drv):'…'}</b><span>${days?days+' day'+(days>1?'s':'')+' at '+lim+' h':'routing'}</span></div>
+ <div class="g"><small>Nights</small><b>${nights}</b><span>${nights?'planned':'none yet'}</span></div>
+ <div class="g"><small>Dates</small><b>${E(dates)}</b><span>${E(dsub)}</span></div>
+ <div class="g"><small>Est. cost</small><b>${money(total)}</b><span>${money(fuel)} fuel</span></div>
+ <div class="g" title="${E((up||pts[1]||pts[0]).name||'')}"><small>Next stop</small><b>${E((up||pts[1]||pts[0]).name||'—')}</b><span>${up?day(up.arrival):'by route order'}</span></div></div>`;
+ const todo=[];const undated=pts.filter(s=>!s.arrival);if(undated.length)todo.push([undated[0].id,`${undated.length} stop${undated.length>1?'s need':' needs'} a date`]);
+if(days>1&&!nights)todo.push([pts[1].id,`${days} driving days but no nights planned`]);
+ if(todo.length)glance.innerHTML+=`<div class="ns-todo">${todo.map(([id,t])=>`<button type="button" data-open="${E(id)}">${E(t)}</button>`).join('')}</div>`}
+glance.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openStop(b.dataset.open)});
+['renderStats','renderStops','renderBudget'].forEach(k=>{const o=window[k];if(typeof o!=='function')return;window[k]=function(){const r=o.apply(this,arguments);try{upd()}catch(e){}return r}});
+['dailyLimit','mpg','fuelPrice','otherCost'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',()=>{try{upd()}catch(e){}})});
+upd();
+})();
+</script>
+<!--/RESPONSIVE-->
 
 </body></html>
