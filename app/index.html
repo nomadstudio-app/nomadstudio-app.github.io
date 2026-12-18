@@ -1166,7 +1166,7 @@ body[data-app=trails] #ns-trails{display:block}
 <script id="ns-trails-js">
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
-const KEY='nomad-trails-v1',OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+const KEY='nomad-trails-v1',OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
 const ls={get(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
 let store=Object.assign({saved:{},done:{},last:null},ls.get());store.saved=store.saved||{};store.done=store.done||{};
 const save=()=>ls.set(store);
@@ -1177,20 +1177,31 @@ const lineLen=pts=>{let d=0;for(let i=1;i<pts.length;i++)d+=hav(pts[i-1],pts[i])
 const fmt=(n,d=1)=>(Math.round(n*10**d)/10**d).toLocaleString();
 let quietUntil=0,map=null,layer=null,markers=null,center=null,label='',trails=[],sel=null,busy=0,showingSaved=false;
 /* ---------- data ---------- */
-async function overpass(q){let last;for(const u of OVERPASS){try{const r=await fetch(u,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}});if(r.ok)return await r.json();last=Error('Trail service answered '+r.status)}catch(e){last=e}}throw last||Error('Trail service unreachable')}
+async function overpass(q){
+ /* ask every mirror at once and keep the first real answer; mirrors sometimes reply 200 with an error page */
+ for(let attempt=0;attempt<2;attempt++){const ctl=new AbortController();
+  const one=async u=>{const sig=AbortSignal.any?AbortSignal.any([ctl.signal,AbortSignal.timeout(28000)]):ctl.signal;
+   const r=await fetch(u,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'},signal:sig});
+   if(!r.ok)throw Error('Trail service answered '+r.status);const j=JSON.parse(await r.text());
+   if(!j||!Array.isArray(j.elements)||(j.remark&&/error/i.test(j.remark)&&!j.elements.length))throw Error('Trail service error');return j};
+  const t=setTimeout(()=>ctl.abort(),30000);
+  try{const j=await Promise.any(OVERPASS.map(one));ctl.abort();return j}catch(e){}finally{clearTimeout(t)}
+  await new Promise(r=>setTimeout(r,1500))}
+ throw Error('Trail service unreachable')}
 function kindOf(t){const r=(t.route||'').toLowerCase(),h=(t.highway||'').toLowerCase();if(/bicycle|mtb/.test(r)||h==='cycleway'||t['mtb:scale']!==undefined)return'bike';return'hike'}
 function diffOf(t,mi,gainFt){const s=t.sac_scale||'',m=t['mtb:scale'];
  if(s){if(s==='hiking')return['Easy',false];if(s==='mountain_hiking')return['Moderate',false];return['Hard',false]}
  if(m!==undefined){const v=parseInt(m,10);return[v<=1?'Easy':v<=2?'Moderate':'Hard',false]}
  const g=gainFt||0;if(mi<3&&g<500)return['Easy',true];if(mi>8||g>2000)return['Hard',true];return['Moderate',true]}
+const segs=g=>{const out=[];let cur=[];for(const p of g||[]){if(p&&Number.isFinite(p.lat)&&Number.isFinite(p.lon))cur.push([p.lat,p.lon]);else{if(cur.length>1)out.push(cur);cur=[]}}if(cur.length>1)out.push(cur);return out};
 function parse(json){const out=[],byName={};
  for(const el of json.elements||[]){const t=el.tags||{};
-  if(el.type==='relation'){const lines=(el.members||[]).filter(m=>m.type==='way'&&m.geometry).map(m=>m.geometry.map(p=>[p.lat,p.lon]));if(!lines.length)continue;
+  if(el.type==='relation'){const lines=(el.members||[]).filter(m=>m.type==='way').flatMap(m=>segs(m.geometry));if(!lines.length)continue;
    const name=t.name||t.ref||(t.network?t.network.toUpperCase()+' route':'');if(!name)continue;
    out.push({id:'r'+el.id,osm:'relation/'+el.id,name,tags:t,lines,kind:kindOf(t)})}
-  else if(el.type==='way'&&el.geometry&&t.name){const k=t.name+'|'+kindOf(t);const line=el.geometry.map(p=>[p.lat,p.lon]);
-   if(byName[k]){byName[k].lines.push(line);continue}
-   byName[k]={id:'w'+el.id,osm:'way/'+el.id,name:t.name,tags:t,lines:[line],kind:kindOf(t)};out.push(byName[k])}}
+  else if(el.type==='way'&&el.geometry&&t.name){const ls=segs(el.geometry);if(!ls.length)continue;const k=t.name+'|'+kindOf(t);
+   if(byName[k]){byName[k].lines.push(...ls);continue}
+   byName[k]={id:'w'+el.id,osm:'way/'+el.id,name:t.name,tags:t,lines:ls,kind:kindOf(t)};out.push(byName[k])}}
  const seen=new Set();
  return out.map(tr=>{tr.mi=tr.lines.reduce((s,l)=>s+lineLen(l),0);let best=null,bd=1e9;for(const l of tr.lines)for(const p of [l[0],l[l.length-1]]){const d=hav(center,p);if(d<bd){bd=d;best=p}}tr.start=best;tr.away=bd;
   const df=diffOf(tr.tags,tr.mi);tr.diff=df[0];tr.est=df[1];return tr})
@@ -1199,7 +1210,7 @@ async function search(lat,lon,why){if(busy)return;busy=1;center=[lat,lon];label=
  store.last={lat,lon,label};save();setStatus(`<span class="tr-spin"></span>Finding trails near ${esc(label)}…`);$('trHere').classList.remove('show');
  const meters=Math.round(+$('trRadius').value*1000);
  const dLat=meters/111320,dLon=meters/(111320*Math.cos(rad(lat)));const bb=[lat-dLat,lon-dLon,lat+dLat,lon+dLon].map(v=>v.toFixed(5)).join(',');
- const q=`[out:json][timeout:25];(relation["type"="route"]["route"~"^(hiking|foot|walking|bicycle|mtb)$"](around:${meters},${lat},${lon});way["highway"~"^(path|footway|bridleway|cycleway)$"]["name"](around:${meters},${lat},${lon}););out tags geom(${bb}) 300;`;
+ const q=`[out:json][timeout:25];(relation["type"="route"]["route"~"^(hiking|foot|walking|bicycle|mtb)$"](around:${meters},${lat},${lon});way["highway"~"^(path|footway|bridleway|cycleway)$"]["name"](around:${meters},${lat},${lon}););out body geom(${bb}) 300;`;
  try{const key='trailcache:'+q;let json=null;try{json=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){}
   if(!json){json=await overpass(q);try{sessionStorage.setItem(key,JSON.stringify(json))}catch(e){}}
   trails=parse(json);renderList();drawAll(true);if(window.nsTrailsHomeRefresh)nsTrailsHomeRefresh()}
