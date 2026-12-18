@@ -21,7 +21,7 @@
 
 
 
-<meta name="app-version" content="3.7.0-mobile"><meta name="theme-color" content="#fbf8f3">
+<meta name="app-version" content="3.8.0-editor"><meta name="theme-color" content="#fbf8f3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght,SOFT@9..144,400;9..144,500;9..144,600,100&display=swap"><style id="hearth-css">
 /* Nomad Studio v3 "Hearth": warm white, walnut and caramel. One stylesheet replaces every earlier theme layer. */
 :root{--paper:#fbf8f3;--card:#fff;--linen:#f4ede4;--line:#e8ded2;--line2:#d9cab9;--ink:#2a211b;--ink2:#4a3d33;--muted:#8a7a6c;--walnut:#6b4429;--walnut2:#57361f;--caramel:#b07a4f;--cream:#f8f1e7;--moss:#5f6f4a;--danger:#a8432f;
@@ -952,20 +952,20 @@ window.__cs={calc,cost,parts,S,buildCar,D,lim};
 })();
 </script>
 <!--SHELL-->
-<div class="ns-home" id="ns-home">
+<div class="ns-home" id="ns-home" data-content="home">
  <header class="ns-top"><div class="ns-word">nomad</div><div class="ns-date" id="nsDate"></div><button class="ns-k" id="nsPalBtn" type="button"><span>Search apps and trips</span><kbd>⌘K</kbd></button></header>
  <section class="ns-hero">
   <figure class="ns-photo"><img id="nsPhoto" alt="Forest canopy in soft light" src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1600&q=70" onerror="this.remove()"><figcaption></figcaption></figure>
   <div class="ns-hero-in">
    <p class="ns-greet" id="nsHello">Welcome back.</p>
-   <h1>Live Anywhere.</h1>
+   <h1 data-edit="home.title">Live Anywhere.</h1>
    <p id="nsTripLine">Pick up where you left off, or start somewhere new.</p>
    <div class="ns-stats" id="nsStats"></div>
    <div class="ns-cta"><button class="ns-btn ns-primary" data-go="plan" type="button">Continue planning</button><button class="ns-btn" data-go="trails" type="button">Find trails</button></div>
   </div>
  </section>
  <section class="ns-how" id="nsHow" aria-label="How planning works" hidden><button type="button" data-go="plan"><i>1</i><span><h4>Start and destination</h4><p>Type where you leave from and where you're going.</p></span></button><button type="button" data-go="plan"><i>2</i><span><h4>Stops, dates and nights</h4><p>Add places in between and see miles, drive days and cost.</p></span></button><button type="button" data-go="plan"><i>3</i><span><h4>Hit the road</h4><p>Check off stops in Track trip as you drive.</p></span></button></section>
-<div class="ns-label">Your apps</div>
+<div class="ns-label" data-edit="home.apps">Your apps</div>
  <div id="nsHomeApps"></div>
  <section class="ns-near" aria-label="Trails nearby"><div class="ns-near-head"><div class="ns-label">Trails nearby</div><span id="nsNearLabel"></span><button class="ns-btn" data-go="trails" type="button">See all trails</button></div><div id="nsNearTrails"></div></section>
 </div>
@@ -978,7 +978,7 @@ window.__cs={calc,cost,parts,S,buildCar,D,lim};
  <button class="ns-tile" data-go="kit" type="button" title="Field kit"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M3 20 12 4l9 16z"/><path d="M12 4v16M9 20l3-6 3 6"/></svg></span><span class="ns-name">Field kit</span><span class="ns-desc">Campsites, free places to sleep, safety, supplies and weather.</span></button>
  <button class="ns-tile" data-go="car" type="button" title="Car studio"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M3 15l2-5c.4-1 1.3-2 3-2h8c1.7 0 2.6 1 3 2l2 5v3H3z"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/><path d="M5.5 11h13"/></svg></span><span class="ns-name">Car studio</span><span class="ns-desc">Design the Civic bed build in 3D.</span></button>
  <button class="ns-tile" data-go="settings" type="button" title="Settings"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span class="ns-name">Settings</span><span class="ns-desc">Map provider, features, data and shortcuts.</span></button>
-</nav>
+<span class="ns-dsep ns-outsep"></span><button class="ns-tile ns-out" id="nsOutTile" type="button" title="Sign out" aria-label="Sign out"><span class="ns-ico"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg></span><span class="ns-name">Sign out</span></button></nav>
 <section class="ns-page" id="ns-trips"><div class="ns-in"><h2>Your trips</h2><p class="ns-sub">Trips save on this device as you work. Download a backup now and then.</p>
  <div class="ns-btnrow" style="margin-bottom:16px"><input class="field" id="nsTripFilter" placeholder="Filter trips by name" style="max-width:300px"><button class="ns-btn ns-primary" data-proxy="newTrip" data-then="plan" type="button">New trip</button><button class="ns-btn" data-proxy="saveFileBtn" type="button">Back up all trips</button><button class="ns-btn" data-proxy="openFileBtn" type="button">Restore from backup</button></div>
  <div id="nsTripsSlot"></div></div></section>
@@ -1598,8 +1598,10 @@ body.ns-locked>*:not(script):not(style){visibility:hidden}
 .ns-imgs img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .ns-imgs figcaption{padding:7px 9px;font-size:12px;display:flex;flex-direction:column;gap:4px}.ns-imgs figcaption span{color:var(--muted)}
 .ns-imgs button{align-self:flex-start}
+.ns-edsw{display:inline-flex;gap:6px;align-items:center;white-space:nowrap;font-size:12.5px;cursor:pointer}.ns-edsw input{accent-color:var(--walnut)}.ns-edhint{font-size:12.5px;color:var(--muted);margin:10px 0 0}
 </style>
 <script src="../assets/cloud.js"></script>
+<script src="../assets/editor.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" async id="nsSbLib"></script>
 <script id="ns-accounts">
 (()=>{'use strict';
@@ -1635,7 +1637,9 @@ async function onUser(u){user=u;
  renderAccount();loadShared()}
 setInterval(()=>{if(user)push()},5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&user)push()});
-async function signOut(){await push(true);await sb.auth.signOut();applySnap({});ls.del('ns-owner');ls.del('ns-synced-at');location.replace('../')}
+async function signOut(){const t=$('nsOutTile');if(t)t.disabled=true;try{await push(true);await sb.auth.signOut()}catch(e){}applySnap({});ls.del('ns-owner');ls.del('ns-synced-at');location.replace('../')}
+ function outTile(){const t=$('nsOutTile');if(!t)return;const n=t.querySelector('.ns-name'),lbl=user?'Sign out':'Sign in';n.textContent=lbl;t.title=lbl;t.setAttribute('aria-label',lbl)}
+ {const t=$('nsOutTile');if(t)t.addEventListener('click',()=>{if(user&&sb)signOut();else{ls.del('ns-mode');location.href=SIGNIN}})}
 /* ---------- shared images (everyone sees them; only the admin can change them) ---------- */
 const PLACES={hero:'Home screen photo',gallery:'Home screen gallery',landing:'Landing page'};
 let images=[];
@@ -1670,7 +1674,7 @@ function renderImageAdmin(){const cols=document.querySelector('#ns-settings .ns-
  $('nsImgList').innerHTML=images.length?images.map(i=>`<figure><img loading="lazy" src="${esc(i.url)}" alt=""><figcaption><b>${esc(i.caption||'No caption')}</b><span>${PLACES[i.placement]||i.placement}</span><button class="ns-btn" type="button" data-rm="${i.id}">Remove</button></figcaption></figure>`).join(''):'<p class="muted">No shared photos yet.</p>'}
 /* ---------- account UI ---------- */
 function initials(){const n=(profile&&profile.display_name)||(user&&user.email)||'?';return n.trim()[0].toUpperCase()}
-function renderAccount(){const top=document.querySelector('.ns-top');
+function renderAccount(){outTile();const top=document.querySelector('.ns-top');
  if(top&&!$('nsAcct')){const b=document.createElement('button');b.className='ns-acct';b.id='nsAcct';b.type='button';b.addEventListener('click',()=>window.nsGo&&nsGo('settings'));top.appendChild(b)}
  const chip=$('nsAcct');if(chip)chip.innerHTML=user?`<span class="ns-av">${initials()}</span><span>${esc((profile&&profile.display_name)||user.email)}</span>`:`<span class="ns-av">·</span><span>Sign in</span>`;
  const cols=document.querySelector('#ns-settings .ns-cols');if(!cols)return;let c=$('nsAcctCard');if(!c){c=document.createElement('div');c.className='ns-card';c.id='nsAcctCard';cols.prepend(c)}
@@ -1685,14 +1689,15 @@ function renderAccount(){const top=document.querySelector('.ns-top');
 const fmtPhone=p=>{p=String(p||'');return p.length===11&&p[0]==='1'?`(${p.slice(1,4)}) ${p.slice(4,7)}-${p.slice(7)}`:p?'+'+p:''};
 const fmt=d=>d?new Date(d).toLocaleString(undefined,{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
 let users=[];
-async function loadUsers(){const {data,error}=await sb.from('profiles').select('email,phone,display_name,created_at,last_seen,is_admin').order('created_at',{ascending:false});
+async function loadUsers(){const {data,error}=await sb.from('profiles').select('*').order('created_at',{ascending:false});
  if(error){$('nsUsers').textContent='Could not load users: '+error.message;return}users=data||[];
- $('nsUsers').innerHTML=`<b>${users.length}</b> account${users.length===1?'':'s'}<table class="ns-utable"><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Last active</th></tr>${users.map(u=>`<tr><td>${esc(u.display_name)}${u.is_admin?' (admin)':''}</td><td>${esc(u.email)}</td><td>${esc(fmtPhone(u.phone))}</td><td>${fmt(u.created_at)}</td><td>${fmt(u.last_seen)}</td></tr>`).join('')}</table>`}
+ $('nsUsers').innerHTML=`<b>${users.length}</b> account${users.length===1?'':'s'}<table class="ns-utable"><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Last active</th><th>Editor</th></tr>${users.map(u=>`<tr><td>${esc(u.display_name)}${u.is_admin?' (admin)':''}</td><td>${esc(u.email)}</td><td>${esc(fmtPhone(u.phone))}</td><td>${fmt(u.created_at)}</td><td>${fmt(u.last_seen)}</td><td>${u.is_admin?'Always':`<label class="ns-edsw"><input type="checkbox" data-editor="${esc(u.id)}" ${u.is_editor?'checked':''}> Can edit pages</label>`}</td></tr>`).join('')}</table><p class="ns-edhint">Editors can change the landing page and home screen text and photo. Sign up as brandonfrinzi+editor@gmail.com and that account becomes an editor by itself.</p>`;
+ $('nsUsers').querySelectorAll('[data-editor]').forEach(c=>c.addEventListener('change',async()=>{c.disabled=true;const {error}=await sb.rpc('set_editor',{target:c.dataset.editor,make_editor:c.checked});c.disabled=false;if(error){c.checked=!c.checked;alert('Could not change editor access: '+error.message)}else{const u=users.find(x=>x.id===c.dataset.editor);if(u)u.is_editor=c.checked}}))}
 async function xlsx(){const b=$('nsXlsx');b.disabled=true;b.textContent='Preparing…';
  try{if(!window.XLSX)await new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=r;s.onerror=()=>j(new Error('Could not load the Excel library. Check your connection.'));document.head.appendChild(s)});
   if(!users.length)await loadUsers();
-  const rows=users.map((u,i)=>({'#':i+1,Name:u.display_name||'',Email:u.email||'',Phone:fmtPhone(u.phone),Joined:u.created_at?new Date(u.created_at):'','Last active':u.last_seen?new Date(u.last_seen):'',Admin:u.is_admin?'Yes':'No'}));
-  const ws=XLSX.utils.json_to_sheet(rows,{cellDates:true});ws['!cols']=[{wch:4},{wch:22},{wch:32},{wch:16},{wch:20},{wch:20},{wch:7}];ws['!autofilter']={ref:ws['!ref']};
+  const rows=users.map((u,i)=>({'#':i+1,Name:u.display_name||'',Email:u.email||'',Phone:fmtPhone(u.phone),Joined:u.created_at?new Date(u.created_at):'','Last active':u.last_seen?new Date(u.last_seen):'',Admin:u.is_admin?'Yes':'No',Editor:u.is_admin||u.is_editor?'Yes':'No'}));
+  const ws=XLSX.utils.json_to_sheet(rows,{cellDates:true});ws['!cols']=[{wch:4},{wch:22},{wch:32},{wch:16},{wch:20},{wch:20},{wch:7},{wch:7}];ws['!autofilter']={ref:ws['!ref']};
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Users');XLSX.writeFile(wb,`nomad-studio-users-${new Date().toISOString().slice(0,10)}.xlsx`,{cellDates:true});b.textContent='Downloaded'}
  catch(x){alert(x.message||x);b.textContent='Download users.xlsx'}finally{b.disabled=false;setTimeout(()=>{if(b.isConnected)b.textContent='Download users.xlsx'},2500)}}
 
@@ -1843,6 +1848,11 @@ const lib=$('nsSbLib');if(window.supabase)boot();else{lib.addEventListener('load
 }
 @media (pointer:coarse) and (max-width:760px){input,select,textarea{font-size:16px!important}}
 @media (max-height:560px) and (min-width:761px){.app{grid-template-rows:46px minmax(0,1fr);gap:6px;padding-top:6px}}
+
+.ns-out,.ns-outsep{display:none!important}body:not([data-app=home]) .ns-out{display:flex!important}body:not([data-app=home]) .ns-outsep{display:block!important}
+body:not([data-app=home]) .ns-out:hover .ns-name{max-width:110px;padding-right:14px}
+@media (max-width:760px){body:not([data-app=home]) .ns-ico{width:40px;height:40px}body:not([data-app=home]) .ns-out:hover .ns-name{max-width:0;padding:0}}
+@media (max-width:360px){body:not([data-app=home]) .ns-ico{width:36px;height:36px}}
 </style>
 <script id="ns-resp-js">
 (()=>{'use strict';
