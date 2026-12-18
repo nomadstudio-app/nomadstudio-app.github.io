@@ -5,6 +5,9 @@
 <title>Sign in · Nomad Studio</title>
 <meta name="description" content="Sign in to Nomad Studio, or create a free account.">
 <meta name="theme-color" content="#fbf8f3">
+<link rel="canonical" href="https://nomadstudio-app.github.io/signin.html">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:title" content="Sign in · Nomad Studio"><meta property="og:image" content="https://nomadstudio-app.github.io/assets/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght,SOFT@9..144,400;9..144,500;9..144,600,100&display=swap">
 <link rel="stylesheet" href="assets/site.css">
@@ -28,6 +31,7 @@ form .btn.primary{width:100%;margin-top:22px;padding:13px}
 .msg{min-height:22px;margin-top:12px;font-size:14px}.msg.err{color:var(--danger)}.msg.ok{color:var(--moss)}
 .hint{font-size:13px;color:var(--muted);margin-top:6px}
 .codeLinks{display:flex;gap:18px;margin-top:14px}.linkbtn{background:none;border:0;color:var(--walnut);text-decoration:underline;cursor:pointer;padding:0;font:14px var(--sans)}
+.legal{font-size:13px;color:var(--muted);margin:18px 0 0}.legal a{color:var(--muted)}
 .local{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0;font:14px var(--sans);margin-top:26px;align-self:flex-start}
 @media(max-width:860px){body{grid-template-columns:1fr}.art{display:none}}
 </style>
@@ -57,6 +61,7 @@ form .btn.primary{width:100%;margin-top:22px;padding:13px}
   <div class="msg" id="codeMsg" aria-live="polite"></div>
   <div class="codeLinks"><button type="button" class="linkbtn" id="resend">Send a new code</button><button type="button" class="linkbtn" id="back">Use a different email</button></div>
  </form>
+ <p class="legal">Your trips are private and never sold. <a href="privacy.html">Privacy</a> · <a href="mailto:brandonfrinzi@gmail.com?subject=Nomad%20Studio%20sign-in%20help">Help signing in</a></p>
  <button type="button" class="local" id="local">Continue without an account (saves on this computer only)</button>
 </main>
 <script src="assets/cloud.js"></script>

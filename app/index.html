@@ -22,9 +22,12 @@
 
 
 <meta name="app-version" content="3.4.0-live-anywhere-trails"><meta name="theme-color" content="#fbf8f3">
+<meta name="description" content="Nomad Studio app: plan road trips, find trails and places to sleep, and design a car-camping bed.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="icon" href="../assets/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght,SOFT@9..144,400;9..144,500;9..144,600,100&display=swap"><style id="hearth-css">
 /* Nomad Studio v3 "Hearth": warm white, walnut and caramel. One stylesheet replaces every earlier theme layer. */
-:root{--paper:#fbf8f3;--card:#fff;--linen:#f4ede4;--line:#e8ded2;--line2:#d9cab9;--ink:#2a211b;--ink2:#4a3d33;--muted:#8a7a6c;--walnut:#6b4429;--walnut2:#57361f;--caramel:#b07a4f;--cream:#f8f1e7;--moss:#5f6f4a;--danger:#a8432f;
+:root{--paper:#fbf8f3;--card:#fff;--linen:#f4ede4;--line:#e8ded2;--line2:#d9cab9;--ink:#2a211b;--ink2:#4a3d33;--muted:#76675b;--walnut:#6b4429;--walnut2:#57361f;--caramel:#b07a4f;--cream:#f8f1e7;--moss:#5f6f4a;--danger:#a8432f;
 --r:14px;--r-sm:9px;--sh:0 1px 2px rgba(60,40,20,.05),0 8px 24px rgba(60,40,20,.06);--sh2:0 2px 6px rgba(60,40,20,.08),0 18px 48px rgba(60,40,20,.12);
 --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--dock:84px;color-scheme:light}
 *{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:var(--paper);color:var(--ink);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
@@ -33,7 +36,7 @@ button,input,select,textarea{font:inherit;color:inherit}a{color:var(--walnut)}
 .hidden{display:none!important}.snowfall,.drag-grip,.panel-resize-handle,#hubOpen,#carOpen,#mapSettingsBtn,#hubClose,#hubDone,#closeTrips,#closeFeatures,#closeMapSettings,.hub-nav-note{display:none!important}
 ::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:var(--line2);border-radius:9px;border:2px solid var(--paper)}::-webkit-scrollbar-track{background:transparent}
 /* ---------- base controls ---------- */
-.action,.primary,.danger,.success,.iconbtn,.tiny,.panel-close,.tab,.layer-wide,.layers-launch,.ns-btn{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:500;line-height:1.2;transition:background .15s,border-color .15s,color .15s}
+.action,.primary,.danger,.success,.iconbtn,.tiny,.panel-close,.tab,.layer-wide,.layers-launch,a.ns-btn{text-decoration:none;display:inline-flex;align-items:center}.ns-btn{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:500;line-height:1.2;transition:background .15s,border-color .15s,color .15s}
 .action:hover,.iconbtn:hover,.tiny:hover,.panel-close:hover,.tab:hover,.layer-wide:hover,.layers-launch:hover,.ns-btn:hover{border-color:var(--line2);background:var(--cream)}
 .primary,.ns-primary{background:var(--walnut);border-color:var(--walnut);color:#fff}.primary:hover,.ns-primary:hover{background:var(--walnut2)!important;border-color:var(--walnut2)!important;color:#fff}
 .danger{color:var(--danger);border-color:#ecc9bf}.success{color:var(--moss)}
@@ -42,7 +45,7 @@ button,input,select,textarea{font:inherit;color:inherit}a{color:var(--walnut)}
 .field,textarea,.textarea,select.field,input[type=number],input[type=text],input[type=datetime-local]{width:100%;border:1px solid var(--line);background:var(--card);border-radius:var(--r-sm);padding:8px 11px;outline:none}
 .field:focus,textarea:focus{border-color:var(--caramel);box-shadow:0 0 0 3px rgba(176,122,79,.15)}textarea{min-height:76px;resize:vertical}
 input[type=range]{accent-color:var(--walnut)}input[type=checkbox]{accent-color:var(--walnut);width:16px;height:16px}
-.muted{color:var(--muted);font-size:13px}.eyebrow{color:var(--caramel);font-size:12px;font-weight:600;letter-spacing:.01em}.heading{font:500 19px/1.25 var(--serif);color:var(--ink)}
+.muted{color:var(--muted);font-size:13px}.eyebrow{color:#946540;font-size:12px;font-weight:600;letter-spacing:.01em}.heading{font:500 19px/1.25 var(--serif);color:var(--ink)}
 .pill,.tag{display:inline-flex;align-items:center;gap:5px;border-radius:999px;background:var(--linen);color:var(--ink2);padding:3px 10px;font-size:12px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .section{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}.sectiontitle{font:600 15px var(--serif);margin-bottom:8px}
@@ -989,7 +992,7 @@ window.__cs={calc,cost,parts,S,buildCar,D,lim};
  <div class="ns-card"><h3>Your data</h3><p>Trips save in this browser. Back up to a file before clearing browser data. Car studio designs have their own Export button inside Car studio.</p><div class="ns-btnrow"><button class="ns-btn" data-proxy="saveFileBtn" type="button">Back up trips</button><button class="ns-btn" data-proxy="openFileBtn" type="button">Restore trips</button><button class="ns-btn" data-proxy="exportMenuBtn" data-then="plan" type="button">Export current trip</button></div></div>
  <div id="nsFeatSlot"></div>
  <div class="ns-card"><h3>Keyboard shortcuts</h3><div class="ns-keys"><kbd>⌘K</kbd><span>Search apps, trips and field kit sections</span><kbd>⌥1–9</kbd><span>Jump to an app (1 is Home)</span><kbd>Esc</kbd><span>Close a page and go home</span><kbd>Double-click</kbd><span>Add a stop on the map</span><kbd>1–6, R</kbd><span>Car studio camera views and reset</span></div></div>
- <div class="ns-card"><h3>About</h3><p>Nomad Studio 3.1 “Hearth”. Accounts, sync and shared photos are free, through Supabase. Source on GitHub. Maps, routing and the 3D library need an internet connection.</p></div>
+ <div class="ns-card"><h3>About</h3><p>Nomad Studio 3.4. Free, with no ads and no tracking. Accounts and sync run on Supabase. Maps, routing, trails and the 3D car need an internet connection.</p><div class="ns-btnrow"><a class="ns-btn" href="../privacy.html">Privacy</a><a class="ns-btn" href="mailto:brandonfrinzi@gmail.com?subject=Nomad%20Studio">Contact</a><a class="ns-btn" href="https://github.com/nomadstudio-app/nomadstudio-app.github.io" target="_blank" rel="noopener">Source on GitHub</a></div></div>
 </div></div></section>
 <div class="ns-pal" id="nsPal" role="dialog" aria-label="Search"><div class="ns-pal-box"><input id="nsPalIn" placeholder="Go to an app, trip or field kit section…" autocomplete="off"><div class="ns-pal-list" id="nsPalList"></div></div></div>
 <!--/SHELL-->
@@ -1484,4 +1487,19 @@ const lib=$('nsSbLib');if(window.supabase)boot();else{lib.addEventListener('load
 </script>
 <!--/ACCOUNTS-->
 
+<!--A11Y-->
+<style>.leaflet-control-attribution a{text-decoration:underline}</style>
+<script>
+/* Give every form control a name screen readers can announce, taken from the text shown next to it. */
+(()=>{'use strict';
+function name(el){if((el.labels&&el.labels.length)||el.getAttribute('aria-label')||el.getAttribute('aria-labelledby')||el.title)return;
+ let t='';const p=el.previousElementSibling;if(p&&!/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(p.tagName))t=(p.querySelector('span')||p).textContent;
+ if(!t){const f=el.closest('.feature');if(f)t=(f.querySelector('b,strong,h4,h3')||f).textContent}
+ if(!t){const c=el.closest('.ns-card,.section,.frame');const h=c&&c.querySelector('h3,.sectiontitle');if(h)t=h.textContent}
+ t=(t||el.placeholder||'').replace(/\s+/g,' ').trim().slice(0,80);if(t)el.setAttribute('aria-label',t)}
+function run(){document.querySelectorAll('input:not([type=hidden]),select,textarea').forEach(name)}
+run();let tm;new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(run,300)}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<!--/A11Y-->
 </body></html>
