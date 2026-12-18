@@ -1358,17 +1358,21 @@ async function pull(){const {data,error}=await sb.from('user_data').select('data
 async function push(force){if(!sb||!user)return;const s=snapshot(),st=stable(s);if(!force&&st===lastSnap)return;setSync('Saving…');
  const {error}=await sb.from('user_data').upsert({user_id:user.id,data:s,updated_at:new Date().toISOString()});
  if(error){setSync('Not synced. Will retry');return}lastSnap=st;ls.set('ns-synced-at',new Date().toISOString());setSync('Synced to your account')}
-async function onUser(u){user=u;
+function takeRemote(remote){applySnap(remote?remote.data:{});if(remote&&remote.updated_at)ls.set('ns-synced-at',remote.updated_at);
+ let n=0;try{n=+(sessionStorage.getItem('ns-sync-reloads')||0)}catch(e){}
+ if(n>=2){try{sessionStorage.removeItem('ns-sync-reloads')}catch(e){}return false}
+ try{sessionStorage.setItem('ns-sync-reloads',String(n+1))}catch(e){}location.reload();return true}
+ async function onUser(u){user=u;
  try{const owner=ls.get('ns-owner'),remote=await pull();
-  if(owner&&owner!==u.id){applySnap(remote?remote.data:{});ls.set('ns-owner',u.id);location.reload();return}
-  if(!owner){ls.set('ns-owner',u.id);if(remote&&Object.keys(remote.data||{}).length&&stable(remote.data)!==stable(snapshot())){if(!Object.keys(snapshot()).length||confirm('Your account already has saved trips. Load them on this computer? (Cancel keeps this computer’s trips and uploads them instead.)')){applySnap(remote.data);location.reload();return}}await push(true)}
-  else if(remote&&stable(remote.data)!==stable(snapshot())){const localAt=ls.get('ns-synced-at')||'';if(remote.updated_at>localAt){applySnap(remote.data);location.reload();return}await push(true)}
+  if(owner&&owner!==u.id){ls.set('ns-owner',u.id);if(takeRemote(remote))return}
+  if(!owner){ls.set('ns-owner',u.id);if(remote&&Object.keys(remote.data||{}).length&&stable(remote.data)!==stable(snapshot())){if(!Object.keys(snapshot()).length||confirm('Your account already has saved trips. Load them on this computer? (Cancel keeps this computer’s trips and uploads them instead.)')){if(takeRemote(remote))return}}await push(true)}
+  else if(remote&&stable(remote.data)!==stable(snapshot())){const localAt=ls.get('ns-synced-at')||'';if(remote.updated_at>localAt){if(takeRemote(remote))return}await push(true)}
   else if(!remote)await push(true);else{lastSnap=stable(snapshot());setSync('Synced to your account')}
   const {data:p}=await sb.from('profiles').select('*').eq('id',u.id).maybeSingle();profile=p;
   sb.from('profiles').update({last_seen:new Date().toISOString()}).eq('id',u.id).then(()=>{});
   if(p&&!p.welcome_sent_at&&u.email_confirmed_at)sb.functions.invoke('welcome-email',{body:{}}).then(r=>{if(r.data&&r.data.sent&&profile)profile.welcome_sent_at=new Date().toISOString()}).catch(()=>{});
  }catch(x){setSync('Offline. Changes save on this computer')}
- ls.del('ns-mode');unlock();
+ try{sessionStorage.removeItem('ns-sync-reloads')}catch(e){}ls.del('ns-mode');unlock();
  try{const n=(profile&&profile.display_name)||u.user_metadata?.display_name;if(n&&!ls.get('ns-name')){ls.set('ns-name',n);if(window.nsGo&&document.body.dataset.app==='home')nsGo('home')}}catch(e){}
  renderAccount();loadShared()}
 setInterval(()=>{if(user)push()},5000);
